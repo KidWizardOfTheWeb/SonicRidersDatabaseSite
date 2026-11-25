@@ -9,6 +9,32 @@ description = "Mystical gemstones."
 showFullContent = false
 readingTime = false
 hideComments = true
+[stats]
+hide_table = true
+fuel_type = "Rings"
+archetype = ["High Boosting"]
+top_speed = [177]
+acceleration = "+100"
+boost_speed = [260]
+boost_cost = ["10 rings"]
+fuel_cap = ["100 rings"]
+passive_drain = ["Normal", "0.54 rings"]
+trick_modifier = []
+shortcut_modifier = []
+tornado_cost = ["5 rings"]
+drift_cost = ["0.54 rings"]
+dd_frames = ["50"]
+drift_cap = "260"
+drift_dash = ["+100"]
+weight = "0"
+flags = [
+  "Starts with 30 rings",
+  "Cannot use pits",
+]
+abilities = [
+  "Speed/Fly/Power Type",
+  "Collision Chaos"
+]
 +++
 
 ## The first super
@@ -17,33 +43,28 @@ Placeholder
 
 Placeholder
 
-Gear specific details | Special flags
-----------------------|--------------
-Fuel type             |Rings
-Shortcut type(s)      |Speed, Fly, Power
-Special flags         |Starts with 30 rings, cannot use pits
-Mechanics             |Collision Chaos
-Frames to charge drift dash|50
+Info                  | Specific details
+----------------------|----------------
+Fuel type             |{{< stat "fuel_type" >}}
+Gear archetype        |{{< stat "archetype" >}}
+Special flags         |{{< stat "flags" >}}
+Mechanics             |{{< stat "abilities" >}}
 
-## Stats
-
-Gear stats                |Super
---------------------------|---------|
-Top Speed                 |200      |
-Boost Speed               |260      |
-Drift dash Speed          |+100     |
-Drift dash speed cap      |275      |
-Acceleration (speed/sec)  |+17,700  |
-Deceleration              |-        |
-Boost Chain Multiplier    |-        |
-Boost cost                |12 rings |
-Drift cost/sec            |0.54 rings|
-Tornado cost              |5 rings  |
-Trick air gain modifier   |-        |
-Shortcut air gain modifier|-        |
-Passive fuel drain/sec    |0.54 rings|
-Weight modifier           |0.75     |
-Attack type               |Daze (100 frames)|
-Boost duration (frames)   |150      |
-
-## Footage/Tournament footage
+Gear stats                 |Super
+---------------------------|---------|
+Top speed                  |{{< stat "top_speed" >}}|
+Acceleration (speed/sec)   |{{< stat "acceleration" >}}|
+Boost speed                |{{< stat "boost_speed" >}}|
+Boost cost                 |{{< stat "boost_cost" >}}|
+Fuel cap                   |{{< stat "fuel_cap" >}}|
+Passive fuel drain/sec     |{{< stat "passive_drain" 1 >}}|
+Trick air gain modifier    |{{< stat "trick_modifier" >}}|
+Shortcut air gain modifier |{{< stat "shortcut_modifier" >}}|
+Tornado cost               |{{< stat "tornado_cost" >}}|
+Drift cost/sec             |{{< stat "drift_cost" >}}|
+Frames to charge drift dash|{{< stat "dd_frames" >}}|
+Drift dash speed           |{{< stat "drift_dash" >}}|
+Drift dash speed cap       |{{< stat "drift_cap" >}}|
+Weight modifier            |{{< stat "weight" >}}|
+Attack type                |Daze (0 frames)|
+Boost duration (frames)    |150      |

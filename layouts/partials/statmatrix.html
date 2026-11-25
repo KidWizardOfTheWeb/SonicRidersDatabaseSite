@@ -1,0 +1,214 @@
+{{/* Gear spreadsheet controls and data table. Comparison panel is a separate partial. */}}
+{{/* These assets live in static/, so Hugo copies them unhashed. Appending each
+     file's mtime makes browsers fetch the new copy when the file is edited. */}}
+<link rel="stylesheet" href="{{ "css/statmatrix.css" | relURL }}?v={{ (os.Stat "static/css/statmatrix.css").ModTime.Unix }}">
+<link rel="stylesheet" href="{{ "css/gearcompare.css" | relURL }}?v={{ (os.Stat "static/css/gearcompare.css").ModTime.Unix }}">
+
+<div class="sheet-controls-bar">
+  <input type="text" id="sheetSearch" class="sheet-filter-box" placeholder="Type a gear name, archetype, or ability to filter through rows!">
+  <div class="level-filter-group" role="group" aria-label="Level Tier Filter">
+    <button type="button" class="level-filter-btn active" data-level="all">All</button>
+    <button type="button" class="level-filter-btn" data-level="0">Lv. 1</button>
+    <button type="button" class="level-filter-btn" data-level="1">Lv. 2</button>
+    <button type="button" class="level-filter-btn" data-level="2">Lv. 3</button>
+  </div>
+  <button type="button" id="toggleColumnsBtn" class="sheet-btn" aria-expanded="false" aria-controls="columnPanel" title="Choose which stat columns are visible">Columns</button>
+  <button type="button" id="toggleCompareBtn" class="sheet-btn">Compare Gears</button>
+  <button type="button" id="copyShareUrl" class="sheet-btn" title="Copy shareable link with current filters and sort">Copy Link</button>
+  <button type="button" id="resetSheetState" class="sheet-btn" title="Clear search, level filter, sort, and hidden columns">Reset</button>
+  <span id="sheetRowCount" class="sheet-row-count"></span>
+</div>
+
+<div id="columnPanel" class="column-panel" hidden>
+  <div id="columnToggles" class="column-toggles" role="group" aria-label="Visible stat columns"></div>
+</div>
+
+{{ partial "gearcompare.html" . }}
+
+<div class="sheet-wrapper">
+  <table class="sheet-table" id="gearSheetTable">
+    <thead>
+      <tr>
+        <th class="sticky-icon">Icon</th>
+        <th class="sticky-name sortable" data-col="name" data-type="text">Name<span class="sort-indicator">⇅</span></th>
+        <th data-col="fuel_type">Fuel Type</th>
+        <th data-col="archetype">Archetype</th>
+        <th class="sortable" data-col="top_speed" data-type="num" data-sort-mode="max">Top Speed<span class="sort-indicator">⇅</span></th>
+        <th class="sortable" data-col="acceleration" data-type="num" data-sort-mode="signed">Acceleration<span class="sort-indicator">⇅</span></th>
+        <th class="sortable" data-col="boost_speed" data-type="num" data-sort-mode="max">Boost Speed<span class="sort-indicator">⇅</span></th>
+        <th class="sortable" data-col="boost_cost" data-type="num" data-sort-mode="max">Boost Cost<span class="sort-indicator">⇅</span></th>
+        <th class="sortable" data-col="fuel_cap" data-type="num" data-sort-mode="max">Fuel Cap<span class="sort-indicator">⇅</span></th>
+        <th data-col="passive_drain">Passive Drain</th>
+        <th class="sortable" data-col="trick_modifier" data-type="num" data-sort-mode="signed">Trick Air Gain<span class="sort-indicator">⇅</span></th>
+        <th class="sortable" data-col="shortcut_modifier" data-type="num" data-sort-mode="signed">Shortcut Air Gain<span class="sort-indicator">⇅</span></th>
+        <th class="sortable" data-col="tornado_cost" data-type="num" data-sort-mode="max">Tornado Cost<span class="sort-indicator">⇅</span></th>
+        <th class="sortable" data-col="drift_cost" data-type="num" data-sort-mode="max">Drift Cost (Per Sec)<span class="sort-indicator">⇅</span></th>
+        <th class="sortable" data-col="dd_frames" data-type="num">Drift Charge Frames<span class="sort-indicator">⇅</span></th>
+        <th class="sortable" data-col="drift_cap" data-type="num" data-sort-mode="max">Drift Cap<span class="sort-indicator">⇅</span></th>
+        <th class="sortable" data-col="drift_dash" data-type="num" data-sort-mode="max">Drift Dash Speed<span class="sort-indicator">⇅</span></th>
+        <th class="sortable" data-col="weight" data-type="num" data-sort-mode="signed">Weight<span class="sort-indicator">⇅</span></th>
+        <th class="text-left" data-col="flags">Special Flags</th>
+        <th class="text-left last-col" data-col="details">Gear Specific Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{ $gears := where .Site.RegularPages "Section" "gears" }}
+      {{ range $gears }}
+        {{ $gear := . }}
+        {{ with .Params.stats }}
+          {{ if isset . "top_speed" }}
+            {{ $fullTopSpeed := "-" }}
+            {{ if reflect.IsSlice .top_speed }}
+              {{ $fullTopSpeed = delimit .top_speed " / " | default "-" }}
+            {{ else if .top_speed }}
+              {{ $fullTopSpeed = printf "%v" .top_speed }}
+            {{ end }}
+            {{ $fullDriftCap := "-" }}
+            {{ if reflect.IsSlice .drift_cap }}
+              {{ $fullDriftCap = delimit .drift_cap " / " | default "-" }}
+            {{ else if .drift_cap }}
+              {{ $fullDriftCap = printf "%v" .drift_cap }}
+            {{ end }}
+            <tr class="sheet-row"
+                data-slug="{{ $gear.File.ContentBaseName }}"
+                data-name="{{ $gear.Title }}"
+                data-url="{{ $gear.Permalink }}"
+                data-icon="{{ with $gear.Params.cover }}{{ . | relURL }}{{ end }}"
+                data-full-top-speed="{{ $fullTopSpeed }}"
+                data-full-drift-cap="{{ $fullDriftCap }}">
+              <!-- Icon (tooltip shows the gear's front-matter description) -->
+              <td class="sticky-icon">
+                {{ with $gear.Params.cover }}
+                  <img src="{{ . | relURL }}" class="gear-sheet-icon" alt="" loading="lazy" decoding="async" width="90" height="60"
+                       {{ with $gear.Params.description }}title="{{ . | plainify }}"{{ end }}>
+                {{ else }}
+                  -
+                {{ end }}
+              </td>
+
+              <!-- Name -->
+              <td class="sticky-name"><a href="{{ $gear.Permalink }}">{{ $gear.Title }}</a></td>
+
+              <!-- Fuel Type -->
+              <td>{{ .fuel_type | default "Air" }}</td>
+
+              <!-- Archetype -->
+              <td class="cell-archetype">
+                {{ with .archetype }}
+                  {{ if reflect.IsSlice . }}{{ delimit . "<br>" | safeHTML }}{{ else }}{{ . }}{{ end }}
+                {{ else }}-{{ end }}
+              </td>
+
+              <!-- Top Speed -->
+              <td class="level-cell">{{ $fullTopSpeed }}</td>
+
+              <!-- Acceleration -->
+              <td class="level-cell">
+                {{ with .acceleration }}
+                  {{ if reflect.IsSlice . }}{{ delimit . " / " }}{{ else }}{{ . }}{{ end }}
+                {{ else }}-{{ end }}
+              </td>
+
+              <!-- Boost Speed -->
+              <td class="level-cell">
+                {{ with .boost_speed }}
+                  {{ if reflect.IsSlice . }}{{ delimit . " / " }}{{ else }}{{ . }}{{ end }}
+                {{ else }}-{{ end }}
+              </td>
+
+              <!-- Boost Cost -->
+              <td class="level-cell">
+                {{ with .boost_cost }}
+                  {{ if reflect.IsSlice . }}{{ delimit . " / " }}{{ else }}{{ . }}{{ end }}
+                {{ else }}-{{ end }}
+              </td>
+
+              <!-- Fuel Cap (the tank grows with each level) -->
+              <td class="level-cell">
+                {{ with .fuel_cap }}
+                  {{ if reflect.IsSlice . }}{{ delimit . " / " }}{{ else }}{{ . }}{{ end }}
+                {{ else }}-{{ end }}
+              </td>
+
+              <!-- Passive Drain (hovering the rating shows the measured drain) -->
+              <td>
+                {{ with .passive_drain }}
+                  {{ if reflect.IsSlice . }}
+                    {{ if gt (len .) 1 }}
+                      <span title="{{ index . 1 }}">{{ index . 0 }}</span>
+                    {{ else }}{{ index . 0 }}{{ end }}
+                  {{ else }}{{ . }}{{ end }}
+                {{ else }}-{{ end }}
+              </td>
+
+              <!-- Trick Air Gain Multiplier -->
+              <td>
+                {{ $value := "-" }}
+                {{ with .trick_modifier }}{{ if reflect.IsSlice . }}{{ if gt (len .) 0 }}{{ $value = index . 0 }}{{ end }}{{ else }}{{ $value = printf "%v" . }}{{ end }}{{ end }}
+                {{ $value }}
+              </td>
+
+              <!-- Shortcut Air Gain Multiplier -->
+              <td>
+                {{ $value := "-" }}
+                {{ with .shortcut_modifier }}{{ if reflect.IsSlice . }}{{ if gt (len .) 0 }}{{ $value = index . 0 }}{{ end }}{{ else }}{{ $value = printf "%v" . }}{{ end }}{{ end }}
+                {{ $value }}
+              </td>
+
+              <!-- Tornado Cost -->
+              <td class="level-cell">
+                {{ with .tornado_cost }}
+                  {{ if reflect.IsSlice . }}{{ delimit . " / " }}{{ else }}{{ . }}{{ end }}
+                {{ else }}-{{ end }}
+              </td>
+
+              <!-- Drift Cost -->
+              <td class="level-cell">
+                {{ with .drift_cost }}
+                  {{ if reflect.IsSlice . }}{{ delimit . " / " }}{{ else }}{{ . }}{{ end }}
+                {{ else }}-{{ end }}
+              </td>
+
+              <!-- Drift Charge Frames -->
+              <td>
+                {{ $value := "-" }}
+                {{ with .dd_frames }}{{ if reflect.IsSlice . }}{{ if gt (len .) 0 }}{{ $value = index . 0 }}{{ end }}{{ else }}{{ $value = printf "%v" . }}{{ end }}{{ end }}
+                {{ $value }}
+              </td>
+
+              <!-- Drift Cap -->
+              <td class="level-cell">{{ $fullDriftCap }}</td>
+
+              <!-- Drift Dash -->
+              <td class="level-cell">
+                {{ with .drift_dash }}
+                  {{ if reflect.IsSlice . }}{{ delimit . " / " }}{{ else }}{{ . }}{{ end }}
+                {{ else }}-{{ end }}
+              </td>
+
+              <!-- Weight -->
+              <td>{{ .weight | default "0" }}</td>
+
+              <!-- Special Flags -->
+              <td class="cell-details">
+                {{ with .flags }}
+                  {{ range $i, $flag := . }}{{ if $i }}<br>{{ end }}• {{ $flag | markdownify | replaceRE "^<p>(.*)</p>\n?$" "$1" | safeHTML }}{{ end }}
+                {{ else }}-{{ end }}
+              </td>
+
+              <!-- Gear Specific Details (Abilities) -->
+              <td class="cell-details last-col">
+                {{ with .abilities }}
+                  {{ range $i, $ability := . }}{{ if $i }}<br>{{ end }}• {{ $ability | markdownify | replaceRE "^<p>(.*)</p>\n?$" "$1" | safeHTML }}{{ end }}
+                {{ else }}-{{ end }}
+              </td>
+            </tr>
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    </tbody>
+  </table>
+</div>
+
+<script src="{{ "js/gearcompare.js" | relURL }}?v={{ (os.Stat "static/js/gearcompare.js").ModTime.Unix }}" defer></script>
+<script src="{{ "js/statmatrix.js" | relURL }}?v={{ (os.Stat "static/js/statmatrix.js").ModTime.Unix }}" defer></script>

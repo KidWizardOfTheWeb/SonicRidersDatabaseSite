@@ -1,0 +1,38 @@
+<!-- Side-by-Side Gear Comparison Panel -->
+<div id="comparePanel" class="compare-panel">
+  <div class="compare-selectors">
+    <div class="compare-select-group">
+      <label for="compareSelectA">Gear A:</label>
+      <select id="compareSelectA" class="compare-select"></select>
+    </div>
+    <div class="compare-tier-group" role="group" aria-label="Compare level tier">
+      <button type="button" class="compare-tier-btn active" data-level="all">All</button>
+      <button type="button" class="compare-tier-btn" data-level="0">Lv. 1</button>
+      <button type="button" class="compare-tier-btn" data-level="1">Lv. 2</button>
+      <button type="button" class="compare-tier-btn" data-level="2">Lv. 3</button>
+    </div>
+    <div class="compare-select-group">
+      <label for="compareSelectB">Gear B:</label>
+      <select id="compareSelectB" class="compare-select"></select>
+    </div>
+    <button type="button" id="closeCompareBtn" class="sheet-btn" title="Close comparison panel">✕ Close</button>
+  </div>
+  <div class="compare-table-wrap">
+    <table class="compare-table" id="compareTable">
+      <thead>
+        <tr>
+          <th class="compare-th-stat">Stats</th>
+          <th class="compare-th-gear">
+            <div id="compareHeaderA"></div>
+            <button type="button" id="compareVsSwap" class="compare-vs" title="Click to swap Gear A and Gear B" aria-label="Swap Gear A and Gear B"><span class="compare-vs-top">VS</span><span class="compare-vs-sub">swap</span></button>
+          </th>
+          <th class="compare-th-gear">
+            <div id="compareHeaderB"></div>
+          </th>
+          <th class="compare-th-diff">Diff (A to B)</th>
+        </tr>
+      </thead>
+      <tbody id="compareBody"></tbody>
+    </table>
+  </div>
+</div>

@@ -3,12 +3,39 @@
 draft = false
 title = 'Advantage-F'
 cover = "/img/gears/advantage-f.png"
-tags = ["Gear", "Skates", "Ring Gear", "Variable Boosting"]
+tags = ["Gear", "Skates", "Ring Gear", "Standard"]
 #keywords = ["", ""]
 description = "The efficient ring gear."
 showFullContent = false
 readingTime = false
 hideComments = true
+[stats]
+fuel_type = "Rings"
+archetype = ["Standard"]
+top_speed = [200]
+acceleration = "+20"
+boost_speed = ["220 - 235 - 250"]
+boost_cost = ["5 rings"]
+fuel_cap = ["100 rings"]
+passive_drain = ["Normal", "0.54 rings"]
+trick_modifier = []
+shortcut_modifier = []
+tornado_cost = ["5 rings"]
+drift_cost = ["1.92 rings"]
+dd_frames = ["60"]
+drift_cap = "260"
+drift_dash = ["+100"]
+weight = "-0.25"
+flags = [
+  "Starts with 30 rings",
+  "Cannot use pits",
+  "Sticky Fingers",
+  "Immune to ice terrain"
+]
+abilities = [
+  "Lap leveling",
+  "Boost speed depends on ring count"
+]
 +++
 
 ## Keep up your ring count
@@ -17,31 +44,9 @@ Placeholder
 
 Placeholder
 
-Gear specific details | Special flags
-----------------------|--------------
-Fuel type             |Rings
-Special flags         |Starts with 50 rings, cannot use pits, Sticky Fingers, immune to ice terrain
-Mechanics             |Trick Payout, dynamic boost based off ring amount
-Frames to charge drift dash|60
-
-## Stats
-
-Gear stats                |Lvl 1-3
---------------------------|---------|
-Top Speed                 |205      |
-Boost Speed               |200-255  |
-Drift dash Speed          |+100     |
-Drift dash speed cap      |260      |
-Acceleration (speed/sec)  |+20      |
-Deceleration              |-        |
-Boost Chain Multiplier    |+5       |
-Boost cost                |5 rings  |
-Drift cost/sec            |1.92 rings|
-Tornado cost              |5 rings  |
-Trick air gain modifier   |-        |
-Shortcut air gain modifier|-        |
-Passive fuel drain/sec    |0.54 rings|
-Weight modifier           |-0.4     |
-
-
-## Footage/Tournament footage
+Info                  | Specific details
+----------------------|----------------
+Fuel type             |{{< stat "fuel_type" >}}
+Gear archetype        |{{< stat "archetype" >}}
+Special flags         |{{< stat "flags" >}}
+Mechanics             |{{< stat "abilities" >}}

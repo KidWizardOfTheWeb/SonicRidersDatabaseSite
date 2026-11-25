@@ -9,6 +9,29 @@ description = "So much air."
 showFullContent = false
 readingTime = false
 hideComments = true
+[stats]
+fuel_type = "Air"
+archetype = ["Standard"]
+top_speed = [162, 175, 188]
+acceleration = "-5"
+boost_speed = [200, 230, 250]
+boost_cost = ["31.2 air", "36 air", "48 air"]
+fuel_cap = ["200 air", "250 air", "300 air"]
+passive_drain = ["Low", "1.92 air"]
+trick_modifier = []
+shortcut_modifier = []
+tornado_cost = ["45 air", "55 air", "65 air"]
+drift_cost = ["12 air", "15.96 air", "24 air"]
+dd_frames = ["60"]
+drift_cap = ["250", "260", "270"]
+drift_dash = ["+40", "+60", "+80"]
+weight = "0.3"
+flags = [
+]
+abilities = [
+  "Passive air gain tripled while charging jump",
+  "Air Crisis",
+]
 +++
 
 ## Fill that tank up
@@ -17,93 +40,9 @@ Placeholder
 
 Placeholder
 
-Gear specific details | Special flags
-----------------------|--------------
-Fuel type             |Air
-Special flags         |
-Mechanics             |Air Crisis
-Frames to charge drift dash|45-60
-
-## Stats
-
-<table><thead>
-  <tr>
-    <th>Gear stats</th>
-    <th>Lvl 1</th>
-    <th>Lvl 2</th>
-    <th>Lvl 3</th>
-  </tr></thead>
-<tbody>
-  <tr>
-    <td>Top Speed</td>
-    <td>162-&gt;192</td>
-    <td>175-&gt;205</td>
-    <td>188-&gt;218</td>
-  </tr>
-  <tr>
-    <td>Boost Speed</td>
-    <td>200</td>
-    <td>230</td>
-    <td>250</td>
-  </tr>
-  <tr>
-    <td>Drift dash Speed</td>
-    <td>+50</td>
-    <td>+80</td>
-    <td>+100</td>
-  </tr>
-  <tr>
-    <td>Drift dash speed cap</td>
-    <td>250-&gt;260</td>
-    <td>260-&gt;270</td>
-    <td>270-&gt;280</td>
-  </tr>
-  <tr>
-    <td>Acceleration (speed/sec)</td>
-    <td colspan="3">0 -&gt; +16.7</td>
-  </tr>
-  <tr>
-    <td>Deceleration</td>
-    <td colspan="3">0 -&gt; -2%</td>
-  </tr>
-  <tr>
-    <td>Boost Chain Multiplier</td>
-    <td colspan="3">0 -&gt; +3%</td>
-  </tr>
-  <tr>
-    <td>Boost cost</td>
-    <td>24</td>
-    <td>36</td>
-    <td>48</td>
-  </tr>
-  <tr>
-    <td>Drift cost/sec</td>
-    <td>12 air</td>
-    <td>15.96 air</td>
-    <td>24 air</td>
-  </tr>
-  <tr>
-    <td>Tornado cost</td>
-    <td>30</td>
-    <td>40</td>
-    <td>50</td>
-  </tr>
-  <tr>
-    <td>Trick air gain modifier</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Shortcut air gain modifier</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Passive fuel drain/sec</td>
-    <td colspan="3">19.2 air</td>
-  </tr>
-  <tr>
-    <td>Weight modifier</td>
-    <td colspan="3">0.35</td>
-  </tr>
-</tbody></table>
-
-## Footage/Tournament footage
+Info                  | Specific details
+----------------------|----------------
+Fuel type             |{{< stat "fuel_type" >}}
+Gear archetype        |{{< stat "archetype" >}}
+Special flags         |{{< stat "flags" >}}
+Mechanics             |{{< stat "abilities" >}}

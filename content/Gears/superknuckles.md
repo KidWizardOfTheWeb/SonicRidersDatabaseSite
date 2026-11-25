@@ -3,12 +3,39 @@
 draft = false
 title = 'Super Knuckles'
 cover = "/img/gears/superknuckles.png"
-tags = ["Gear", "Super", "Ring Gear", "Combat Gear", "Drifting"]
+tags = ["Gear", "Super", "Ring Gear", "Standard"]
 #keywords = ["", ""]
 description = "Protector of the emeralds and gems."
 showFullContent = false
 readingTime = false
 hideComments = true
+[stats]
+hide_table = true
+fuel_type = "Rings"
+archetype = ["Standard"]
+top_speed = [177]
+acceleration = "+80"
+boost_speed = [250]
+boost_cost = ["10 rings"]
+fuel_cap = ["100 rings"]
+passive_drain = ["Normal", "0.54 rings"]
+trick_modifier = []
+shortcut_modifier = []
+tornado_cost = ["5 rings"]
+drift_cost = ["0.54 rings"]
+dd_frames = ["60"]
+drift_cap = "260"
+drift_dash = ["+100"]
+weight = "0"
+flags = [
+  "Starts with 30 rings",
+  "Cannot use pits",
+]
+abilities = [
+  "Fly/Power Type",
+  "+0.3 Speed/frame while drifting",
+  "Tornado Boost while boosting"
+]
 +++
 
 ## The combat super
@@ -17,33 +44,28 @@ Placeholder
 
 Placeholder
 
-Gear specific details | Special flags
-----------------------|--------------
-Fuel type             |Rings
-Shortcut type(s)      |Fly, Power
-Special flags         |Starts with 30 rings, cannot use pits       
-Mechanics             |Level 3 tornados, +0.3 Speed/frame while drifting, Tornado Boost while boosting
-Frames to charge drift dash|60
+Info                  | Specific details
+----------------------|----------------
+Fuel type             |{{< stat "fuel_type" >}}
+Gear archetype        |{{< stat "archetype" >}}
+Special flags         |{{< stat "flags" >}}
+Mechanics             |{{< stat "abilities" >}}
 
-## Stats
-
-Gear stats                |Super
---------------------------|---------|
-Top Speed                 |195      |
-Boost Speed               |250      |
-Drift dash Speed          |+100     |
-Drift dash speed cap      |260      |
-Acceleration (speed/sec)  |+80      |
-Deceleration              |-        |
-Boost Chain Multiplier    |-        |
-Boost cost                |10 rings |
-Drift cost/sec            |0.54 rings|
-Tornado cost              |5 rings  |
-Trick air gain modifier   |-        |
-Shortcut air gain modifier|-        |
-Passive fuel drain/sec    |0.54 rings|
-Weight modifier           |0.75     |
-Attack type               |Twist (150 frames)|
-Boost duration (frames)   |240      |
-
-## Footage/Tournament footage
+Gear stats                 |Super
+---------------------------|---------|
+Top speed                  |{{< stat "top_speed" >}}|
+Acceleration (speed/sec)   |{{< stat "acceleration" >}}|
+Boost speed                |{{< stat "boost_speed" >}}|
+Boost cost                 |{{< stat "boost_cost" >}}|
+Fuel cap                   |{{< stat "fuel_cap" >}}|
+Passive fuel drain/sec     |{{< stat "passive_drain" 1 >}}|
+Trick air gain modifier    |{{< stat "trick_modifier" >}}|
+Shortcut air gain modifier |{{< stat "shortcut_modifier" >}}|
+Tornado cost               |{{< stat "tornado_cost" >}}|
+Drift cost/sec             |{{< stat "drift_cost" >}}|
+Frames to charge drift dash|{{< stat "dd_frames" >}}|
+Drift dash speed           |{{< stat "drift_dash" >}}|
+Drift dash speed cap       |{{< stat "drift_cap" >}}|
+Weight modifier            |{{< stat "weight" >}}|
+Attack type                |Twist (90 frames)|
+Boost duration (frames)    |240      |

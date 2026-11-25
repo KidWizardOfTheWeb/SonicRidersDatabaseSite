@@ -3,12 +3,34 @@
 draft = false
 title = 'Gambler'
 cover = "/img/gears/gambler.png"
-tags = ["Gear", "Board", "Air Gear", "Variable Boosting",]
+tags = ["Gear", "Board", "Air Gear", "Standard"]
 #keywords = ["", ""]
 description = "You'll hit big."
 showFullContent = false
 readingTime = false
 hideComments = true
+[stats]
+fuel_type = "Air"
+archetype = ["Standard"]
+top_speed = [167, 180, 193]
+acceleration = "+0"
+boost_speed = [200, 230, 250]
+boost_cost = ["22 air", "27 air", "37 air"]
+fuel_cap = ["100 air", "150 air", "200 air"]
+passive_drain = ["Low", "0.48 air"]
+trick_modifier = []
+shortcut_modifier = []
+tornado_cost = ["22 air", "27 air", "37 air"]
+drift_cost = ["6.96 air", "12 air", "16.98 air"]
+dd_frames = ["60"]
+drift_cap = ["250", "260", "270"]
+drift_dash = ["+50", "+80", "+100"]
+weight = "0.2"
+flags = []
+abilities = [
+  "Bankroll",
+  "Coin flip"
+]
 +++
 
 ## Wannabe ring gear
@@ -17,98 +39,9 @@ Placeholder
 
 Placeholder
 
-Gear specific details | Special flags
-----------------------|--------------
-Fuel type             |Air
-Special flags         |Trick Payout, Trick of Greed, Sticky Fingers
-Mechanics             |Level 4, 150 ring cap, all boxes are random
-Frames to charge drift dash|60
-
-## Stats
-
-<table><thead>
-  <tr>
-    <th>Gear stats</th>
-    <th>Lvl 1</th>
-    <th>Lvl 2</th>
-    <th>Lvl 3</th>
-    <th>Lvl 4</th>
-  </tr></thead>
-<tbody>
-  <tr>
-    <td>Top Speed</td>
-    <td>185</td>
-    <td>198</td>
-    <td colspan="2">213</td>
-  </tr>
-  <tr>
-    <td>Boost Speed</td>
-    <td>200</td>
-    <td>230</td>
-    <td>250</td>
-    <td>260</td>
-  </tr>
-  <tr>
-    <td>Drift dash Speed</td>
-    <td>+50</td>
-    <td>+80</td>
-    <td colspan="2">+100</td>
-  </tr>
-  <tr>
-    <td>Drift dash speed cap</td>
-    <td>250</td>
-    <td>260</td>
-    <td>270</td>
-    <td>280</td>
-  </tr>
-  <tr>
-    <td>Acceleration (speed/sec)</td>
-    <td colspan="4">+5</td>
-  </tr>
-  <tr>
-    <td>Deceleration</td>
-    <td colspan="4">-</td>
-  </tr>
-  <tr>
-    <td>Boost Chain Multiplier</td>
-    <td colspan="4">-</td>
-  </tr>
-  <tr>
-    <td>Boost cost</td>
-    <td>30</td>
-    <td>40</td>
-    <td>40 air</td>
-    <td>40 air + 5 rings</td>
-  </tr>
-  <tr>
-    <td>Drift cost/sec</td>
-    <td>9.96 air</td>
-    <td>15 air</td>
-    <td colspan="2">19.9 air</td>
-  </tr>
-  <tr>
-    <td>Tornado cost</td>
-    <td>35</td>
-    <td>45</td>
-    <td colspan="2">60</td>
-  </tr>
-  <tr>
-    <td>Trick air gain modifier</td>
-    <td colspan="4">-</td>
-  </tr>
-  <tr>
-    <td>Shortcut air gain modifier</td>
-    <td colspan="4">-</td>
-  </tr>
-  <tr>
-    <td>Passive fuel drain/sec</td>
-    <td colspan="4">9.6 air</td>
-  </tr>
-  <tr>
-    <td>Weight modifier</td>
-    <td colspan="4">0</td>
-  </tr>
-</tbody></table>
-
-
-## Footage/Tournament footage
+Info                  | Specific details
+----------------------|----------------
+Fuel type             |{{< stat "fuel_type" >}}
+Gear archetype        |{{< stat "archetype" >}}
+Special flags         |{{< stat "flags" >}}
+Mechanics             |{{< stat "abilities" >}}

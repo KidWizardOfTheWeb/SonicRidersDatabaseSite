@@ -1,0 +1,179 @@
+{{ define "statRow" }}
+  {{ $val := . }}
+  {{ if not $val }}
+    <td colspan="3">-</td>
+  {{ else if not (reflect.IsSlice $val) }}
+    <td colspan="3">{{ $val }}</td>
+  {{ else if eq (len $val) 1 }}
+    <td colspan="3">{{ index $val 0 }}</td>
+  {{ else if eq (len $val) 2 }}
+    <td>{{ index $val 0 }}</td>
+    <td colspan="2">{{ index $val 1 }}</td>
+  {{ else }}
+    <td>{{ index $val 0 | default "-" }}</td>
+    <td>{{ index $val 1 | default "-" }}</td>
+    <td>{{ index $val 2 | default "-" }}</td>
+  {{ end }}
+{{ end }}
+
+{{/* Level 4 gears hold a fourth reading in their stat arrays. Shorter arrays
+     repeat their last reading for the extra level, and readings that did not
+     change are merged into one cell so only the stats that grow at level 4
+     take up their own column. */}}
+{{ define "statRow4" }}
+  {{ $val := . }}
+  {{ $raw := slice }}
+  {{ if reflect.IsSlice $val }}
+    {{ range $val }}{{ $raw = $raw | append (string .) }}{{ end }}
+  {{ else if $val }}
+    {{ $raw = slice (string $val) }}
+  {{ end }}
+  {{ if not $raw }}
+    <td colspan="4">-</td>
+  {{ else }}
+    {{ $n := len $raw }}
+    {{ $last := index $raw (sub $n 1) }}
+    {{ $cells := slice }}
+    {{ range $idx := seq 0 3 }}
+      {{ if lt $idx $n }}
+        {{ $cells = $cells | append (index $raw $idx) }}
+      {{ else }}
+        {{ $cells = $cells | append $last }}
+      {{ end }}
+    {{ end }}
+    {{ $html := "" }}
+    {{ $next := 0 }}
+    {{ range $idx := seq 0 3 }}
+      {{ if eq $idx $next }}
+        {{ $value := index $cells $idx }}
+        {{ $span := 1 }}
+        {{ $after := add $idx 1 }}
+        {{ if le $after 3 }}
+          {{ range $j := seq $after 3 }}
+            {{ if eq (index $cells $j) $value }}{{ $span = add $span 1 }}{{ end }}
+          {{ end }}
+        {{ end }}
+        {{ $next = add $idx $span }}
+        {{ $html = printf "%s<td colspan=\"%d\">%s</td>" $html $span $value }}
+      {{ end }}
+    {{ end }}
+    {{ $html | safeHTML }}
+  {{ end }}
+{{ end }}
+
+{{ define "statRowLevels" }}
+  {{ if eq .levels 4 }}{{ template "statRow4" .val }}{{ else }}{{ template "statRow" .val }}{{ end }}
+{{ end }}
+
+{{ define "main" }}
+<article class="post">
+  <h1 class="post-title">{{ .Title }}</h1>
+
+  <div class="post-meta">
+    {{ if .Date }}<time class="post-date">{{ .Date.Format "2006-01-02" }}</time>{{ end }}
+  </div>
+
+  {{ if .Params.tags }}
+    <span class="post-tags">
+      {{ range .Params.tags }}
+        #<a href="{{ (urlize (printf "tags/%s/" .)) | absLangURL }}">{{ . }}</a>&nbsp;
+      {{ end }}
+    </span>
+  {{ end }}
+
+  <div class="post-content">
+    {{- with .Content -}}
+      <div>
+        {{ . | replaceRE "(<h[1-9] id=\"([^\"]+)\".+)(</h[1-9]+>)" `${1}<a href="#${2}" class="hanchor" ariaLabel="Anchor">#</a> ${3}` | safeHTML }}
+      </div>
+    {{- end -}}
+
+    {{ if and (isset .Params "stats") (not .Params.stats.hide_table) }}
+      {{ $stats := .Params.stats }}
+      {{/* Any stat array long enough for a fourth reading means a level 4 gear.
+             Flags, abilities and archetypes are prose lists, not level ladders,
+             so they never count. */}}
+      {{ $levels := 3 }}
+      {{ range $key, $val := $stats }}
+        {{ if and (reflect.IsSlice $val) (ge (len $val) 4) (not (in (slice "flags" "abilities" "archetype") $key)) }}
+          {{ $levels = 4 }}
+        {{ end }}
+      {{ end }}
+      {{ $row := dict "levels" $levels }}
+      <table>
+        <thead>
+          <tr>
+            <th>STATS</th>
+            <th>Lvl 1</th>
+            <th>Lvl 2</th>
+            <th>Lvl 3</th>
+            {{ if eq $levels 4 }}<th>Lvl 4</th>{{ end }}
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Top speed</td>
+            {{ template "statRowLevels" (merge $row (dict "val" $stats.top_speed)) }}
+          </tr>
+          <tr>
+            <td>Acceleration (speed/sec)</td>
+            {{ template "statRowLevels" (merge $row (dict "val" $stats.acceleration)) }}
+          </tr>
+          <tr>
+            <td>Boost speed</td>
+            {{ template "statRowLevels" (merge $row (dict "val" $stats.boost_speed)) }}
+          </tr>
+          <tr>
+            <td>Boost cost</td>
+            {{ template "statRowLevels" (merge $row (dict "val" $stats.boost_cost)) }}
+          </tr>
+          <tr>
+            <td>Fuel cap</td>
+            {{ template "statRowLevels" (merge $row (dict "val" $stats.fuel_cap)) }}
+          </tr>
+          <tr>
+            <td>Passive fuel drain/sec</td>
+            <td colspan="{{ $levels }}">
+              {{ if isset $stats "passive_drain" }}
+                {{ if reflect.IsSlice $stats.passive_drain }}{{ index $stats.passive_drain 1 | default (index $stats.passive_drain 0) }}{{ else }}{{ $stats.passive_drain }}{{ end }}
+              {{ else }}-{{ end }}
+            </td>
+          </tr>
+          <tr>
+            <td>Trick air gain modifier</td>
+            {{ template "statRowLevels" (merge $row (dict "val" $stats.trick_modifier)) }}
+          </tr>
+          <tr>
+            <td>Shortcut air gain modifier</td>
+            {{ template "statRowLevels" (merge $row (dict "val" $stats.shortcut_modifier)) }}
+          </tr>
+          <tr>
+            <td>Tornado cost</td>
+            {{ template "statRowLevels" (merge $row (dict "val" $stats.tornado_cost)) }}
+          </tr>
+          <tr>
+            <td>Drift cost/sec</td>
+            {{ template "statRowLevels" (merge $row (dict "val" $stats.drift_cost)) }}
+          </tr>
+          <tr>
+            <td>Frames to charge drift dash</td>
+            {{ template "statRowLevels" (merge $row (dict "val" $stats.dd_frames)) }}
+          </tr>
+          <tr>
+            <td>Drift dash speed cap</td>
+            {{ template "statRowLevels" (merge $row (dict "val" $stats.drift_cap)) }}
+          </tr>
+          <tr>
+            <td>Drift dash speed</td>
+            {{ template "statRowLevels" (merge $row (dict "val" $stats.drift_dash)) }}
+          </tr>
+          <tr>
+            <td>Weight modifier</td>
+            <td colspan="{{ $levels }}">{{ $stats.weight | default "0" }}</td>
+          </tr>
+        </tbody>
+      </table>
+    {{ end }}
+  </div>
+</article>
+{{ end }}

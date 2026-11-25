@@ -3,24 +3,51 @@
 draft = false
 title = 'Hang-On'
 cover = "/img/gears/hangon.png"
-tags = ["Gear", "Bike", "Ring Gear", "Variable Boosting"]
+tags = ["Gear", "Bike", "Ring Gear", "Standard", "High Boosting"]
 #keywords = ["", ""]
 description = "Let's go away."
 showFullContent = false
 readingTime = false
 hideComments = true
+[stats]
+fuel_type = "Rings"
+archetype = ["Standard", "High Boosting"]
+top_speed = [185, 215, 235]
+acceleration = "+0"
+boost_speed = [230, 250, 265]
+boost_cost = ["5 rings", "10 rings", "15 rings"]
+fuel_cap = ["100 rings"]
+passive_drain = ["Normal", "0.54 rings"]
+trick_modifier = []
+shortcut_modifier = []
+tornado_cost = ["5 rings", "7 rings", "10 rings"]
+drift_cost = ["0.25 rings", "0.3 rings", "0.5 rings"]
+dd_frames = ["60"]
+drift_cap = ["260", "270", "280"]
+drift_dash = ["+50", "+80", "+100"]
+weight = "0.3"
+flags = [
+  "Starts with 50 rings",
+  "Cannot use pits",
+  "Sticky Fingers",
+  "No speed loss while charging jump",
+]
+abilities = [
+  "Manual Transmission",
+  "Tornado Tank (at level 3)",
+]
 +++
 
 ## Better start learning manual buddy
 
 A high-maintennance gear, based on Daytona USA's gear shifting mechanic. Shift your current gear level based on the situation to take advantage of different speeds, proportional to your ring drain.
 
-Gear specific details | Special flags
-----------------------|--------------
-Fuel type             |Rings
-Special flags         |Starts with 50 rings, No speed loss while charging jump, Cannot use pits
-Mechanics             |Manual Transmission System, Golden Experience
-Frames to charge drift dash|60
+Info                  | Specific details
+----------------------|----------------
+Fuel type             |{{< stat "fuel_type" >}}
+Gear archetype        |{{< stat "archetype" >}}
+Special flags         |{{< stat "flags" >}}
+Mechanics             |{{< stat "abilities" >}}
 
 ## Manual Transmission System
 Hang-On's claim to fame is it's *Manual Transmission System*. Instead of leveling up through the race based on laps or ring count, you can shift Hang-On's level from 1 to 3 using the D-Pad.
@@ -58,88 +85,4 @@ When you shift up, you will consume more rings, but your ring cap will also incr
   
 This may not be apparent until you shift levels, if you were to have 50 rings in level 3, shifting down to level 1 would give you 100 rings.  
 This also applies to ring boxes. A common strategy is to collect 30 ring boxes exclsuively in level 3, which gives your level 1 ring count 60 apparent rings.  
-Your ring costs for boosts, etc remain accordant to the numeric value of your current level.   
-
-## Stats
-
-<table><thead>
-  <tr>
-    <th>Gear stats</th>
-    <th>Lvl 1</th>
-    <th>Lvl 2</th>
-    <th>Lvl 3</th>
-  </tr></thead>
-<tbody>
-  <tr>
-    <td>Top Speed</td>
-    <td>185</td>
-    <td>215</td>
-    <td>235</td>
-  </tr>
-  <tr>
-    <td>Boost Speed</td>
-    <td>230</td>
-    <td>250</td>
-    <td>265</td>
-  </tr>
-  <tr>
-    <td>Drift dash Speed</td>
-    <td>+50</td>
-    <td>+80</td>
-    <td>+100</td>
-  </tr>
-  <tr>
-    <td>Drift dash speed cap</td>
-    <td>260</td>
-    <td>270</td>
-    <td>280</td>
-  </tr>
-  <tr>
-    <td>Acceleration (speed/sec)</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Deceleration</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Boost Chain Multiplier</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Boost cost</td>
-    <td>5 rings</td>
-    <td>10 rings</td>
-    <td>15 rings</td>
-  </tr>
-  <tr>
-    <td>Drift cost/sec</td>
-    <td>0.25 rings</td>
-    <td>0.3 rings</td>
-    <td>0.5 rings</td>
-  </tr>
-  <tr>
-    <td>Tornado cost</td>
-    <td>25</td>
-    <td>30</td>
-    <td>40</td>
-  </tr>
-  <tr>
-    <td>Trick air gain modifier</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Shortcut air gain modifier</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Passive fuel drain/sec</td>
-    <td>0.45 rings</td>
-    <td>0.981 rings</td>
-    <td>3.763 rings</td>
-  </tr>
-  <tr>
-    <td>Weight modifier</td>
-    <td colspan="3">0.4</td>
-  </tr>
-</tbody></table>
+Your ring costs for boosts, etc remain accordant to the numeric value of your current level.

@@ -3,12 +3,40 @@
 draft = false
 title = 'Super Shadow'
 cover = "/img/gears/supershadow.png"
-tags = ["Gear", "Super", "Ring Gear", "Variable Boosting", "Cruising"]
+tags = ["Gear", "Super", "Ring Gear", "Combat"]
 #keywords = ["", ""]
 description = "Chaos Control."
 showFullContent = false
 readingTime = false
 hideComments = true
+[stats]
+hide_table = true
+fuel_type = "Rings"
+archetype = ["Combat"]
+top_speed = ["180 -> 230"]
+acceleration = "+100"
+boost_speed = ["270 -> 260"]
+boost_cost = ["15 -> 0 rings"]
+fuel_cap = ["100 rings"]
+passive_drain = ["Normal", "0.54 rings"]
+trick_modifier = []
+shortcut_modifier = []
+tornado_cost = ["7 rings"]
+drift_cost = ["0.54 rings"]
+dd_frames = ["50"]
+drift_cap = "260 -> 270"
+drift_dash = ["+100"]
+weight = "0"
+flags = [
+  "Starts with 50 rings",
+  "Cannot use pits",
+  "Sticky Fingers"
+]
+abilities = [
+  "Speed/Fly/Power Type",
+  "Level 3 attack and tornados",
+  "Chaos Blast"
+]
 +++
 
 ## The first super
@@ -17,33 +45,28 @@ Placeholder
 
 Placeholder
 
-Gear specific details | Special flags
-----------------------|--------------
-Fuel type             |Rings
-Shortcut type(s)      |Speed, Fly, Power
-Special flags         |Starts with 30 rings, cannot use pits
-Mechanics             |Level 3 tornados, Chaos Blast 
-Frames to charge drift dash|50
+Info                  | Specific details
+----------------------|----------------
+Fuel type             |{{< stat "fuel_type" >}}
+Gear archetype        |{{< stat "archetype" >}}
+Special flags         |{{< stat "flags" >}}
+Mechanics             |{{< stat "abilities" >}}
 
-## Stats
-
-Gear stats                |Super
---------------------------|---------|
-Top Speed                 |180->230 |
-Boost Speed               |260->280 |
-Drift dash Speed          |+100     |
-Drift dash speed cap      |260      |
-Acceleration (speed/sec)  |+17,700  |
-Deceleration              |-        |
-Boost Chain Multiplier    |-        |
-Boost cost                |20->0 rings|
-Drift cost/sec            |0.54 rings|
-Tornado cost              |7 rings  |
-Trick air gain modifier   |-        |
-Shortcut air gain modifier|-        |
-Passive fuel drain/sec    |0.54 rings|
-Weight modifier           |0.75     |
-Attack type               |Orb (130 frames)|
-Boost duration (frames)   |50       |
-
-## Footage/Tournament footage
+Gear stats                 |Super
+---------------------------|---------|
+Top speed                  |{{< stat "top_speed" >}}|
+Acceleration (speed/sec)   |{{< stat "acceleration" >}}|
+Boost speed                |{{< stat "boost_speed" >}}|
+Boost cost                 |{{< stat "boost_cost" >}}|
+Fuel cap                   |{{< stat "fuel_cap" >}}|
+Passive fuel drain/sec     |{{< stat "passive_drain" 1 >}}|
+Trick air gain modifier    |{{< stat "trick_modifier" >}}|
+Shortcut air gain modifier |{{< stat "shortcut_modifier" >}}|
+Tornado cost               |{{< stat "tornado_cost" >}}|
+Drift cost/sec             |{{< stat "drift_cost" >}}|
+Frames to charge drift dash|{{< stat "dd_frames" >}}|
+Drift dash speed           |{{< stat "drift_dash" >}}|
+Drift dash speed cap       |{{< stat "drift_cap" >}}|
+Weight modifier            |{{< stat "weight" >}}|
+Attack type                |Orb (90 frames)|
+Boost duration (frames)    |180      |

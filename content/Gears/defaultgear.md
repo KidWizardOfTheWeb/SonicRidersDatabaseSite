@@ -10,13 +10,29 @@ description = "General/All-Round gear for all skill levels."
 showFullContent = false
 readingTime = false
 hideComments = true
+[stats]
+fuel_type = "Air"
+archetype = ["Standard"]
+top_speed = [185, 198, 211]
+acceleration = "+0"
+boost_speed = [200, 230, 250]
+boost_cost = ["25 air", "30 air", "40 air"]
+fuel_cap = ["100 air", "150 air", "200 air"]
+passive_drain = ["Normal", "9.6 air"]
+trick_modifier = []
+shortcut_modifier = ["+10%"]
+tornado_cost = ["25 air", "30 air", "40 air"]
+drift_cost = ["9.96 air", "15 air", "19.98 air"]
+dd_frames = ["60"]
+drift_cap = ["250", "260", "270"]
+drift_dash = ["+50", "+80", "+100"]
+weight = "0"
+flags = [
+  "No speed loss while charging jump",
+  "Immune to ice terrain"
+]
+abilities = []
 +++
-
-<!-- These two lines are for adding images, use the cover option at the top instead and check the "static/img" folder for images and their paths -->
-
-<!-- {{< image src="/images/bluestar.png" alt="Blue Star" position="center" style="border-radius: 8px;" >}} -->
-
-<!-- ![Blue Star](/img/bluestar.png) -->
 
 ## Standard Gear of many looks
 
@@ -30,97 +46,9 @@ Default also has higher air gain while using type shortcuts, an uncommon trait f
 
 Speed and fly gain air per frame during their shortcut, meaning that each frame of air gain is multiplied by 10% more air. This adds up quickly over a short span of time, giving more opportunity to flex the air gained from type shortcuts in air-consuming mechanics.
 
-Gear specific details | Special flags
-----------------------|--------------
-Fuel type             |Air
-Special flags         |No speed loss while charging jump, immune to ice terrain
-Mechanics             |None
-Frames to charge drift dash|60
-
-
-## Stats
-<!-- To generate this table,
-https://www.tablesgenerator.com/html_tables#
-Make sure to not generate css (turn that toggle on) -->
-<table><thead>
-  <tr>
-    <th>Gear Stats</th>
-    <th>Lvl 1</th>
-    <th>Lvl 2</th>
-    <th>Lvl 3</th>
-  </tr></thead>
-<tbody>
-  <tr>
-    <td>Top Speed</td>
-    <td>195</td>
-    <td>208</td>
-    <td>221</td>
-  </tr>
-  <tr>
-    <td>Boost Speed</td>
-    <td>200</td>
-    <td>230</td>
-    <td>250</td>
-  </tr>
-  <tr>
-    <td>Drift Dash speed</td>
-    <td>+50</td>
-    <td>+80</td>
-    <td>+100</td>
-  </tr>
-  <tr>
-    <td>Drift dash speed cap</td>
-    <td>250</td>
-    <td>260</td>
-    <td>270</td>
-  </tr>
-  <tr>
-    <td>Acceleration (speed/sec)</td>
-    <td colspan="3">+9.93</td>
-  </tr>
-  <tr>
-    <td>Deceleration</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Boost Chain Multiplier</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Boost cost</td>
-    <td>25</td>
-    <td>30</td>
-    <td>40</td>
-  </tr>
-  <tr>
-    <td>Drift cost/sec</td>
-    <td>9.96 air</td>
-    <td>15 air</td>
-    <td>19.9 air</td>
-  </tr>
-  <tr>
-    <td>Tornado cost</td>
-    <td>25</td>
-    <td>30</td>
-    <td>40</td>
-  </tr>
-  <tr>
-    <td>Trick air gain modifier</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Shortcut air gain modifier</td>
-    <td colspan="3">+10%</td>
-  </tr>
-  <tr>
-    <td>Passive fuel drain/sec</td>
-    <td colspan="3">9.6 air</td>
-  </tr>
-  <tr>
-    <td>Weight modifier</td>
-    <td colspan="3">0</td>
-  </tr>
-</tbody></table>
-
-
-## Footage/Tournament footage
+Info                  | Specific details
+----------------------|----------------
+Fuel type             |{{< stat "fuel_type" >}}
+Gear archetype        |{{< stat "archetype" >}}
+Special flags         |{{< stat "flags" >}}
+Mechanics             |{{< stat "abilities" >}}

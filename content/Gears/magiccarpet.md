@@ -3,12 +3,36 @@
 draft = false
 title = 'Magic Carpet'
 cover = "/img/gears/magiccarpet.png"
-tags = ["Gear", "Board", "Air Gear", "Cruising"]
+tags = ["Gear", "Board", "Air Gear", "Standard"]
 #keywords = ["", ""]
 description = "The prototype of all Extreme Gear."
 showFullContent = false
 readingTime = false
 hideComments = true
+[stats]
+fuel_type = "Air"
+archetype = ["Standard"]
+top_speed = [172, 185, 198]
+acceleration = "+0"
+boost_speed = [197, 227, 247]
+boost_cost = ["25 air", "30 air", "40 air"]
+fuel_cap = ["100 air", "150 air", "200 air"]
+passive_drain = ["Low", "0.48 air"]
+trick_modifier = []
+shortcut_modifier = []
+tornado_cost = ["25 air", "30 air", "40 air"]
+drift_cost = ["9 air", "12 air", "12 air"]
+dd_frames = ["60"]
+drift_cap = ["250", "260", "270"]
+drift_dash = ["+30", "+60", "+80"]
+weight = "-0.35"
+flags = [
+  "Various flags depending on mode"
+]
+abilities = [
+  "Boost Cancel",
+  "Wish Granter"
+]
 +++
 
 ## A magical ride
@@ -17,94 +41,10 @@ Placeholder
 
 Placeholder
 
-Gear specific details | Special flags
-----------------------|--------------
-Fuel type             |Air
-Special flags         |Cruise Control, Legend Effect, Tornado Boost, Low Traction, Berserker Effect, No speed loss while turning
-Mechanics             |
-Frames to charge drift dash|70
-
-## Stats
-
-<table><thead>
-  <tr>
-    <th>Gear stats</th>
-    <th>Lvl 1</th>
-    <th>Lvl 2</th>
-    <th>Lvl 3</th>
-  </tr></thead>
-<tbody>
-  <tr>
-    <td>Top Speed</td>
-    <td>162</td>
-    <td>175</td>
-    <td>188</td>
-  </tr>
-  <tr>
-    <td>Boost Speed</td>
-    <td>195</td>
-    <td>225</td>
-    <td>245</td>
-  </tr>
-  <tr>
-    <td>Drift dash Speed</td>
-    <td>+50</td>
-    <td>+80</td>
-    <td>+100</td>
-  </tr>
-  <tr>
-    <td>Drift dash speed cap</td>
-    <td>260</td>
-    <td>270</td>
-    <td>280</td>
-  </tr>
-  <tr>
-    <td>Acceleration (speed/sec)</td>
-    <td colspan="3">-5</td>
-  </tr>
-  <tr>
-    <td>Deceleration</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Boost Chain Multiplier</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Boost cost</td>
-    <td>28</td>
-    <td>33</td>
-    <td>43</td>
-  </tr>
-  <tr>
-    <td>Drift cost/sec</td>
-    <td>9.96 air</td>
-    <td>15 air</td>
-    <td>19.9 air</td>
-  </tr>
-  <tr>
-    <td>Tornado cost</td>
-    <td>25</td>
-    <td>30</td>
-    <td>40</td>
-  </tr>
-  <tr>
-    <td>Trick air gain modifier</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Shortcut air gain modifier</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Passive fuel drain/sec</td>
-    <td colspan="3">9.6 air</td>
-  </tr>
-  <tr>
-    <td>Weight modifier</td>
-    <td colspan="3">-0.45</td>
-  </tr>
-</tbody></table>
-
-
-## Footage/Tournament footage
+Info                  | Specific details
+----------------------|----------------
+Fuel type             |{{< stat "fuel_type" >}}
+Gear archetype        |{{< stat "archetype" >}}
+Special flags         |{{< stat "flags" >}}
+Mechanics             |{{< stat "abilities" >}}
+Usage Restriction     |Only typed characters can use this

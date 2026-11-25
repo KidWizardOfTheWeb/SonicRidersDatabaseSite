@@ -3,12 +3,36 @@
 draft = false
 title = 'Berserker'
 cover = "/img/gears/berserker.png"
-tags = ["Gear", "Board", "Air Gear", "Combat Gear"]
+tags = ["Gear", "Board", "Air Gear", "Combat"]
 #keywords = ["", ""]
 description = "Peak offensive prowess."
 showFullContent = false
 readingTime = false
 hideComments = true
+[stats]
+fuel_type = "Air"
+archetype = ["Combat"]
+top_speed = [177, 190, 203]
+acceleration = "+0"
+boost_speed = [197, 227, 247]
+boost_cost = ["25 air", "30 air", "40 air"]
+fuel_cap = ["100 air", "150 air", "200 air"]
+passive_drain = ["Normal", "0.96 air"]
+trick_modifier = []
+shortcut_modifier = []
+tornado_cost = ["25 air", "30 air", "40 air"]
+drift_cost = ["9.96 air", "15 air", "19.98 air"]
+dd_frames = ["60"]
+drift_cap = ["250", "260", "270"]
+drift_dash = ["+50", "+80", "+100"]
+weight = "0.25"
+flags = [
+  "No speed loss while turning"
+]
+abilities = [
+  "Attack Veil",
+  "Power Dance: Gain stats per hit"
+]
 +++
 
 ## Its a fighting game
@@ -17,94 +41,9 @@ Placeholder
 
 Placeholder
 
-Gear specific details | Special flags
-----------------------|--------------
-Fuel type             |Air
-Special flags         |Berserker effect, No speed loss while turning
-Mechanics             |Power dance, Increased attack range at level 3
-Frames to charge drift dash|60
-
-## Stats
-
-<table><thead>
-  <tr>
-    <th>Gear stats</th>
-    <th>Lvl 1</th>
-    <th>Lvl 2</th>
-    <th>Lvl 3</th>
-  </tr></thead>
-<tbody>
-  <tr>
-    <td>Top Speed</td>
-    <td>180</td>
-    <td>193</td>
-    <td>206</td>
-  </tr>
-  <tr>
-    <td>Boost Speed</td>
-    <td>197</td>
-    <td>227</td>
-    <td>247</td>
-  </tr>
-  <tr>
-    <td>Drift dash Speed</td>
-    <td>+50</td>
-    <td>+80</td>
-    <td>+100</td>
-  </tr>
-  <tr>
-    <td>Drift dash speed cap</td>
-    <td>250</td>
-    <td>260</td>
-    <td>270</td>
-  </tr>
-  <tr>
-    <td>Acceleration (speed/sec)</td>
-    <td colspan="3">0</td>
-  </tr>
-  <tr>
-    <td>Deceleration</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Boost Chain Multiplier</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Boost cost</td>
-    <td>25</td>
-    <td>30</td>
-    <td>40</td>
-  </tr>
-  <tr>
-    <td>Drift cost/sec</td>
-    <td>9.96 air</td>
-    <td>15 air</td>
-    <td>19.9 air</td>
-  </tr>
-  <tr>
-    <td>Tornado cost</td>
-    <td>25</td>
-    <td>30</td>
-    <td>40</td>
-  </tr>
-  <tr>
-    <td>Trick air gain modifier</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Shortcut air gain modifier</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Passive fuel drain/sec</td>
-    <td colspan="3">9.6 air</td>
-  </tr>
-  <tr>
-    <td>Weight modifier</td>
-    <td colspan="3">0.3</td>
-  </tr>
-</tbody></table>
-
-
-## Footage/Tournament footage
+Info                  | Specific details
+----------------------|----------------
+Fuel type             |{{< stat "fuel_type" >}}
+Gear archetype        |{{< stat "archetype" >}}
+Special flags         |{{< stat "flags" >}}
+Mechanics             |{{< stat "abilities" >}}

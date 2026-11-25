@@ -3,12 +3,38 @@
 draft = false
 title = 'Super Neo Metal Sonic'
 cover = "/img/gears/superneometalsonic.png"
-tags = ["Gear", "Super", "Air Gear", "Transformation"]
+tags = ["Gear", "Super", "Air Gear", "Transforming"]
 #keywords = ["", ""]
 description = "Metal overlord."
 showFullContent = false
 readingTime = false
 hideComments = true
+[stats]
+hide_table = true
+fuel_type = "Air"
+archetype = ["Transforming"]
+top_speed = ["190 | 230"]
+acceleration = "+80"
+boost_speed = ["230 | 260"]
+boost_cost = ["33 | 55 air"]
+fuel_cap = ["100 air", "150 air", "200 air"]
+passive_drain = ["Normal", "0.96 air"]
+trick_modifier = ["-15%"]
+shortcut_modifier = ["-25% | -30%"]
+tornado_cost = ["30 air"]
+drift_cost = ["12 air"]
+dd_frames = ["50"]
+drift_cap = "250 | 260"
+drift_dash = ["+100"]
+weight = "0"
+flags = []
+abilities = [
+  "Speed type in positive form",
+  "Copied type in negative form",
+  "Speed/copied type in super form",
+  "Chaos Polarity",
+]
+# warning: this gear has some magic numbers in its specialized graph, make sure to change them aswell!
 +++
 
 ## Absorb the chaos energy
@@ -17,39 +43,71 @@ Placeholder
 
 Placeholder
 
-Gear specific details | Special flags
-----------------------|--------------
-Fuel type             |Air
-Shortcut type(s)      |Speed, Copied type
-Special flags         |
-Mechanics             |
-Frames to charge drift dash|50
+Info                  | Specific details
+----------------------|----------------
+Fuel type             |{{< stat "fuel_type" >}}
+Gear archetype        |{{< stat "archetype" >}}
+Special flags         |{{< stat "flags" >}}
+Mechanics             |{{< stat "abilities" >}}
 
-## Stats
 
 <table><thead>
   <tr>
-    <th>Gear stats</th>
-    <th>Base</th>
-    <th>Burn</th>
+    <th>STATS</th>
+    <th>Positive</th>
+    <th>Negative</th>
     <th>Super</th>
-  </tr></thead>
+  </tr>
+</thead>
 <tbody>
   <tr>
-    <td>Top Speed</td>
-    <td>190</td>
-    <td>180</td>
+    <td>Top speed</td>
+    <td colspan="2">190</td>
     <td>230</td>
   </tr>
   <tr>
-    <td>Boost Speed</td>
-    <td>230</td>
-    <td>240</td>
+    <td>Acceleration (speed/sec)</td>
+    <td colspan="3">{{< stat "acceleration" >}}</td>
+  </tr>
+  <tr>
+    <td>Boost speed</td>
+    <td colspan="2">230</td>
     <td>260</td>
   </tr>
   <tr>
-    <td>Drift dash Speed</td>
-    <td colspan="3">+100</td>
+    <td>Boost cost</td>
+    <td colspan="2">33 air</td>
+    <td>55 air</td>
+  </tr>
+  <tr>
+    <td>Fuel cap</td>
+    <td colspan="3">{{< stat "fuel_cap" >}}</td>
+  </tr>
+  <tr>
+    <td>Passive fuel drain/sec</td>
+    <td colspan="3">{{< stat "passive_drain" 1 >}}</td>
+  </tr>
+  <tr>
+    <td>Trick air gain modifier</td>
+    <td colspan="3">{{< stat "trick_modifier" >}}</td>
+  </tr>
+  <tr>
+    <td>Shortcut air gain modifier</td>
+    <td>-25%</td>
+    <td>-</td>
+    <td>-30%</td>
+  </tr>
+  <tr>
+    <td>Tornado cost</td>
+    <td colspan="3">{{< stat "tornado_cost" >}}</td>
+  </tr>
+  <tr>
+    <td>Drift cost/sec</td>
+    <td colspan="3">{{< stat "drift_cost" >}}</td>
+  </tr>
+  <tr>
+    <td>Frames to charge drift dash</td>
+    <td colspan="3">{{< stat "dd_frames" >}}</td>
   </tr>
   <tr>
     <td>Drift dash speed cap</td>
@@ -58,47 +116,20 @@ Frames to charge drift dash|50
     <td>250</td>
   </tr>
   <tr>
-    <td>Acceleration (speed/sec)</td>
-    <td colspan="3">+80</td>
-  </tr>
-  <tr>
-    <td>Deceleration</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Boost Chain Multiplier</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Boost cost</td>
-    <td colspan="2">33 air</td>
-    <td>55 air</td>
-  </tr>
-  <tr>
-    <td>Drift cost/sec</td>
-    <td colspan="3">12 air</td>
-  </tr>
-  <tr>
-    <td>Tornado cost</td>
-    <td colspan="3">30 air</td>
-  </tr>
-  <tr>
-    <td>Trick air gain modifier</td>
-    <td colspan="3">-15%</td>
-  </tr>
-  <tr>
-    <td>Shortcut air gain modifier</td>
-    <td>-25%</td>
-    <td>-</td>
-    <td>-50%</td>
-  </tr>
-  <tr>
-    <td>Passive fuel drain/sec</td>
-    <td colspan="3">9.6 air</td>
+    <td>Drift dash speed</td>
+    <td colspan="3">{{< stat "drift_dash" >}}</td>
   </tr>
   <tr>
     <td>Weight modifier</td>
-    <td colspan="3">0.75</td>
+    <td colspan="3">{{< stat "weight" >}}</td>
   </tr>
-</tbody></table>
-## 
+  <tr>
+    <td>Attack type</td>
+    <td colspan="3">Daze (0 frames)</td>
+  </tr>
+  <tr>
+    <td>Boost duration (frames)</td>
+    <td colspan="3">180</td>
+  </tr>
+</tbody>
+</table>

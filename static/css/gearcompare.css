@@ -1,0 +1,461 @@
+/* Gear comparison panel — visually aligned with the stat spreadsheet. */
+.compare-panel {
+  display: none;
+  margin: 0 0 18px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.compare-panel.open {
+  display: block;
+}
+
+/* Gear selectors */
+.compare-selectors {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+}
+
+.compare-select-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 220px;
+  min-width: 220px;
+}
+
+.compare-select-group label {
+  font-family: monospace;
+  font-weight: 700;
+  font-size: 15px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.compare-select {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  background: #202020 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 2px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.compare-select:hover,
+.compare-select:focus {
+  background: #292929 !important;
+  border-color: #1BA39C;
+  outline: none;
+}
+
+.compare-select option {
+  background: #202020;
+  color: #fff;
+}
+
+/* Tier selector: mirrors the spreadsheet level filter. */
+.compare-tier-group {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.compare-tier-btn {
+  padding: 12px 16px;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
+  color: inherit;
+  font-family: monospace;
+  font-size: 14px;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.compare-tier-btn:last-child {
+  border-right: 0;
+}
+
+.compare-tier-btn:hover {
+  color: #1BA39C;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.compare-tier-btn.active {
+  color: #1BA39C;
+  background: rgba(27, 163, 156, 0.16);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compare-tier-btn { transition: none; }
+}
+
+/* Spreadsheet button language for the close control, sized to match the
+   selectors it sits beside. */
+.compare-panel .sheet-btn {
+  padding: 12px 16px;
+  border-radius: 2px;
+  font-size: 15px;
+}
+
+/* Comparison grid */
+.compare-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.compare-table {
+  width: 100%;
+  min-width: 620px;
+  margin: 0 !important;
+  /* The site theme pads tables by 10px, which shows as dead space between
+     this table's frame and its cells; only the cells keep their padding. */
+  padding: 0 !important;
+  box-sizing: border-box;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: inherit;
+  font-size: 14px;
+  text-align: center;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 5px 10px;
+  border: 0 !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.11) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11) !important;
+  vertical-align: middle;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.compare-table th:last-child,
+.compare-table td:last-child {
+  border-right: 0 !important;
+}
+
+.compare-table tbody tr:last-child td {
+  border-bottom: 0 !important;
+}
+
+.compare-table thead th {
+  background: #1BA39C !important;
+  color: #fff !important;
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.compare-table th.compare-th-stat,
+.compare-table th.compare-th-diff {
+  font-size: 13px !important;
+  padding: 6px 10px !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+.compare-table tbody tr:nth-child(odd) td {
+  background: #191919;
+}
+
+.compare-table tbody tr:nth-child(even) td {
+  background: #202020;
+}
+
+.compare-table tbody tr:hover td {
+  background: #292929;
+}
+
+.compare-table td.compare-stat-label {
+  width: 190px;
+  color: #fff;
+  font-family: monospace;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-size: 12px;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.compare-table td.compare-val {
+  width: 28%;
+  font-family: monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The winning side stays at full strength; the other recedes without losing
+   legibility. Ties, text rows, and neutral readings keep both sides equal. */
+.compare-table td.compare-val.losing {
+  opacity: 0.78;
+}
+
+.compare-table td.compare-diff {
+  width: 24%;
+  padding: 5px 10px !important;
+  font-family: monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 13px;
+  text-align: center !important;
+}
+
+.compare-table .diff-val {
+  display: block;
+}
+
+/* Every delta is drawn against one shared scale: the largest change in the
+   table fills half the track, so a +2 and a +45 read as different sizes. */
+.compare-table .diff-bar {
+  display: block;
+  position: relative;
+  height: 3px;
+  margin-top: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 1px;
+}
+
+/* Zero axis: advantages grow to the right of it, drawbacks to the left. */
+.compare-table .diff-bar::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  bottom: -2px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.compare-table .diff-bar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 1px;
+}
+
+.compare-table .diff-bar-fill.bar-pos {
+  left: 50%;
+  background: #4ade80;
+}
+
+.compare-table .diff-bar-fill.bar-neg {
+  right: 50%;
+  background: #f87171;
+}
+
+.compare-table tbody.is-empty td {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.compare-table a,
+.compare-table a:visited {
+  color: #fff !important;
+  font-weight: 700 !important;
+  text-decoration: none;
+}
+
+.compare-table a:hover {
+  color: #fff !important;
+  text-decoration: underline !important;
+}
+
+.compare-th-gear {
+  position: relative;
+}
+
+/* The pill hangs over the seam into Gear B's cell, so Gear A's header cell has
+   to win the paint order against its neighbour or the right half of the pill
+   gets covered by the next cell's background. */
+.compare-table thead th.compare-th-gear:nth-child(2) {
+  z-index: 2;
+}
+
+.compare-gear-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  min-height: 0;
+}
+
+/* Fuel type and archetype ride with each gear instead of taking rows. */
+.compare-gear-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+}
+
+.compare-chip {
+  padding: 0 5px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 2px;
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Sits on the seam between the two gear columns and swaps them. The arrows and
+   the "swap" caption are what make it read as a button rather than a heading. */
+.compare-vs {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  z-index: 10;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transform: translate(50%, -50%);
+  padding: 5px 9px;
+  background: #191919;
+  border: 1px solid #1BA39C;
+  border-radius: 6px;
+  color: #1BA39C;
+  font-family: monospace;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  /* The theme transitions `background` on every button; only the hover scale
+     should ease here, so the fill and border stay as they are. */
+  transition: transform 120ms ease;
+}
+
+/* `hidden` comes from the UA sheet, which loses to the `display: inline-flex`
+   above, so the empty state has to be spelled out. */
+.compare-vs[hidden] {
+  display: none;
+}
+
+.compare-vs-top {
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.compare-vs-sub {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+/* Hover only glows: the pill keeps its size and colours so it never looks
+   like a different control mid-click. The fill has to be re-stated here
+   because the theme's `button:hover` (specificity 0,1,1) replaces it with a
+   15%-alpha accent wash, which outranks the plain `.compare-vs` rule. Without
+   it the pill turns see-through on hover and its teal text vanishes into the
+   teal header row, leaving only the border visible. */
+.compare-vs:hover,
+.compare-vs:focus-visible {
+  background-color: #191919;
+  background-image: radial-gradient(ellipse at center, rgba(27, 163, 156, 0.3), rgba(27, 163, 156, 0) 68%);
+  border-color: #2fd6cd;
+  /* Nudged up from its resting offset rather than replaced, or the pill would
+     jump back onto the seam centre. */
+  transform: translate(50%, -50%) scale(1.08);
+}
+
+.compare-vs:focus-visible {
+  outline: none;
+}
+
+.compare-gear-header img {
+  width: 96px !important;
+  height: 56px !important;
+  min-width: 96px !important;
+  min-height: 56px !important;
+  object-fit: contain !important;
+  image-rendering: pixelated !important;
+  display: block !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  background: transparent !important;
+}
+
+.compare-gear-title {
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: none;
+  font-family: inherit;
+}
+
+/* Readings that span levels use the spreadsheet's ladder: one slot for each
+   level shown, with a hairline between them instead of slash-separated
+   numbers. */
+.compare-table .tier-list {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.compare-table .tier-val {
+  display: inline-block;
+  min-width: 3ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  /* Slots never shrink below their content, so a reading such as "10 rings"
+     cannot be squeezed into the divider beside it. */
+  flex: 0 0 auto;
+}
+
+/* One divider for the whole panel. Value columns and the diff column both hold
+   adjacent slots, so the last level (a gear's Lv. 4) is spaced exactly like the
+   levels before it. */
+.compare-table .tier-val + .tier-val {
+  margin-left: 7px;
+  padding-left: 7px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.diff-pos { color: #4ade80; }
+.diff-neg { color: #f87171; }
+.diff-neu { color: #a3a3a3; }
+
+@media (max-width: 760px) {
+  .compare-panel { padding: 8px; }
+  .compare-select-group { min-width: 100%; }
+  .compare-gear-header img {
+    width: 84px !important;
+    min-width: 84px !important;
+    height: 54px !important;
+    min-height: 54px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compare-select { transition: none; }
+  .compare-vs { transition: none; }
+}

@@ -3,12 +3,40 @@
 draft = false
 title = 'Accelerator'
 cover = "/img/gears/accelerator.png"
-tags = ["Gear", "Board", "Ring Gear", "Combat Gear"]
+tags = ["Gear", "Board", "Ring Gear", "Combat"]
 #keywords = ["", ""]
 description = "The REV Chain gear."
 showFullContent = false
 readingTime = false
 hideComments = true
+[stats]
+fuel_type = "Rings"
+archetype = ["Combat"]
+top_speed = [177]
+acceleration = "+46.328"
+boost_speed = [245]
+boost_cost = ["7 rings"]
+fuel_cap = ["100 rings"]
+passive_drain = ["Normal", "0.54 rings"]
+trick_modifier = []
+shortcut_modifier = []
+tornado_cost = ["5 rings"]
+drift_cost = ["3 rings"]
+dd_frames = ["60"]
+drift_cap = "270"
+drift_dash = ["+100"]
+weight = "-0.05"
+flags = [
+  "Starts with 50 rings",
+  "Cannot use pits",
+  "Sticky Fingers"
+]
+abilities = [
+  "Lap leveling",
+  "REV-Gauge",
+  "REV-chain",
+  "Overheat"
+]
 +++
 
 ## Don't overheat
@@ -17,31 +45,9 @@ Placeholder
 
 Placeholder
 
-Gear specific details | Special flags
-----------------------|--------------
-Fuel type             |Rings
-Special flags         |Starts with 50 rings, cannot use pits, Sticky Fingers
-Mechanics             |REV-Gauge, REV-Chain, Overheat
-Frames to charge drift dash|60
-
-## Stats
-
-Gear stats                |Lvl 1-3
---------------------------|---------|
-Top Speed                 |175      |
-Boost Speed               |240      |
-Drift dash Speed          |+100     |
-Drift dash speed cap      |260      |
-Acceleration (speed/sec)  |+46.328  |
-Deceleration              |-        |
-Boost Chain Multiplier    |-        |
-Boost cost                |7 rings  |
-Drift cost/sec            |3 rings  |
-Tornado cost              |5 rings  |
-Trick air gain modifier   |-        |
-Shortcut air gain modifier|-        |
-Passive fuel drain/sec    |0.54 rings|
-Weight modifier           |0.15     |
-
-
-## Footage/Tournament footage
+Info                  | Specific details
+----------------------|----------------
+Fuel type             |{{< stat "fuel_type" >}}
+Gear archetype        |{{< stat "archetype" >}}
+Special flags         |{{< stat "flags" >}}
+Mechanics             |{{< stat "abilities" >}}

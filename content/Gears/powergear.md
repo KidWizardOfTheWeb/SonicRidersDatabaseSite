@@ -9,90 +9,39 @@ description = "The Power Slide gear."
 showFullContent = false
 readingTime = false
 hideComments = true
+[stats]
+fuel_type = "Air"
+archetype = ["Drifting"]
+top_speed = [152, 165, 178]
+acceleration = "-7"
+boost_speed = [185, 210, 235]
+boost_cost = ["25 air", "40 air", "50 air"]
+fuel_cap = ["100 air", "150 air", "200 air"]
+passive_drain = ["Normal", "0.96 air"]
+trick_modifier = []
+shortcut_modifier = []
+tornado_cost = ["25 air", "30 air", "40 air"]
+drift_cost = ["8.7 air", "15 air", "18.9 air"]
+dd_frames = []
+drift_cap = []
+drift_dash = []
+weight = "0.2"
+flags = [
+  "No speed loss offroad",
+]
+abilities = [
+  "Power Slide: Gain speed while drifting",
+  "Cannot drift dash",
+  "No speed loss on wall bonk",
+]
 +++
 
 ## Slide to the finish line
 
-Gear specific details | Special flags
-----------------------|--------------
-Fuel type             |Air
-Special flags         |No speed loss on wall bonk, no speed loss offroad
-Mechanics             |Power Slide, cannot drift dash, Boost Control
+Info                  | Specific details
+----------------------|----------------
+Fuel type             |{{< stat "fuel_type" >}}
+Gear archetype        |{{< stat "archetype" >}}
+Special flags         |{{< stat "flags" >}}
+Mechanics             |{{< stat "abilities" >}}
 Archetype Support     |Drift archetypes get an extra -5% drift cost modifier
-
-## Stats
-
-<table><thead>
-  <tr>
-    <th>Gear stats</th>
-    <th>Lvl 1</th>
-    <th>Lvl 2</th>
-    <th>Lvl 3</th>
-  </tr></thead>
-<tbody>
-  <tr>
-    <td>Top Speed</td>
-    <td>151</td>
-    <td>164</td>
-    <td>177</td>
-  </tr>
-  <tr>
-    <td>Boost Speed</td>
-    <td>185</td>
-    <td>210</td>
-    <td>230</td>
-  </tr>
-  <tr>
-    <td>Speed while drfting (per frame)</td>
-    <td colspan="3">1.4 speed</td>
-  </tr>
-  <tr>
-    <td>Acceleration (speed/sec)</td>
-    <td colspan="3">-7</td>
-  </tr>
-  <tr>
-    <td>Deceleration</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Boost Chain Multiplier</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Boost cost</td>
-    <td>25</td>
-    <td>40</td>
-    <td>50</td>
-  </tr>
-  <tr>
-    <td>Drift cost/sec</td>
-    <td>9.5 air</td>
-    <td>14.25 air</td>
-    <td>19 air</td>
-  </tr>
-  <tr>
-    <td>Tornado cost</td>
-    <td>25</td>
-    <td>30</td>
-    <td>40</td>
-  </tr>
-  <tr>
-    <td>Trick air gain modifier</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Shortcut air gain modifier</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Passive fuel drain/sec</td>
-    <td colspan="3">9.6 air</td>
-  </tr>
-  <tr>
-    <td>Weight modifier</td>
-    <td colspan="3">0.25</td>
-  </tr>
-</tbody></table>
-
-
-## Footage/Tournament footage

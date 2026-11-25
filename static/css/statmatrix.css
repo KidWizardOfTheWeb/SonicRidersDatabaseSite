@@ -1,0 +1,799 @@
+/* Spreadsheet controls and table styles; scoped to sheet components. */
+.sheet-controls-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  /* The search box carries the only visible prompt for how to use the sheet,
+     so it gets a fill and a stronger border than the surrounding controls. */
+  .sheet-filter-box {
+    flex: 1;
+    min-width: 240px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 4px;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    box-sizing: border-box;
+    margin: 0;
+  }
+
+  .sheet-filter-box::placeholder {
+    color: rgba(255, 255, 255, 0.66);
+    opacity: 1;
+  }
+
+  .sheet-filter-box:focus {
+    border-color: var(--theme-color);
+    background: rgba(255, 255, 255, 0.10);
+    outline: none;
+  }
+
+  .sheet-btn {
+    padding: 11px 14px;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: inherit;
+    font-family: monospace;
+    font-size: 13px;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .sheet-btn:hover,
+  .sheet-btn.active {
+    border-color: var(--theme-color);
+    color: var(--theme-color);
+  }
+
+  .sheet-btn.active {
+    background: rgba(255, 255, 255, 0.06);
+    font-weight: bold;
+  }
+
+  /* Level Filter Segmented Toggle */
+  .level-filter-group {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border-color);
+  }
+
+  .level-filter-btn {
+    padding: 11px 12px;
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--border-color);
+    color: inherit;
+    font-family: monospace;
+    font-size: 13px;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .level-filter-btn:last-child {
+    border-right: none;
+  }
+
+  .level-filter-btn:hover {
+    color: var(--theme-color);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .level-filter-btn.active {
+    color: var(--theme-color);
+    background: rgba(255, 255, 255, 0.08);
+    font-weight: bold;
+  }
+
+  .sheet-row-count {
+    font-family: monospace;
+    font-size: 12px;
+    opacity: 0.75;
+    padding: 0 4px;
+    white-space: nowrap;
+  }
+
+  /* Column chooser panel */
+  .column-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0 0 14px;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 12px;
+  }
+
+  .column-panel[hidden] {
+    display: none;
+  }
+
+  .column-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .column-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 2px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .column-toggle:hover {
+    border-color: var(--theme-color);
+  }
+
+  .column-toggle input {
+    margin: 0;
+    accent-color: #1BA39C;
+    cursor: pointer;
+  }
+
+  .column-toggle input:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  /* Hidden columns keep their cells in the DOM so index lookups stay stable. */
+  .sheet-wrapper .sheet-table th.sheet-col-hidden,
+  .sheet-wrapper .sheet-table td.sheet-col-hidden {
+    display: none !important;
+  }
+
+  /* Tier values as aligned slots: every level gets its own narrow column with
+     a hairline divider, so "177 / 190 / 210" becomes a small readable ladder
+     instead of a run of slashes. */
+  .sheet-wrapper .sheet-table .level-text.tier-list {
+    display: inline-flex;
+    align-items: baseline;
+  }
+
+  .sheet-wrapper .sheet-table .tier-val {
+    min-width: 3ch;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    /* Slots never shrink below their content, so a range such as "171-245"
+       cannot be squeezed into the divider beside it. */
+    flex: 0 0 auto;
+  }
+
+  .sheet-wrapper .sheet-table .tier-val + .tier-val {
+    margin-left: 7px;
+    padding-left: 7px;
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  /* Lv1 -> Lv3 progression sparkline inside a stat cell. It is absolutely
+     positioned so it never widens the column or shifts the number off-centre. */
+  .sheet-wrapper .sheet-table td.level-cell {
+    position: relative;
+  }
+
+  .tier-spark {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  /* Only meaningful once a single tier is shown; in "All" the cell already
+     lists every tier, and the overlay would collide with that longer text. */
+  .sheet-wrapper .sheet-table.tier-all .tier-spark {
+    display: none;
+  }
+
+  .tier-spark i {
+    display: block;
+    width: 4px;
+    min-height: 2px;
+    background: var(--theme-color);
+    opacity: 0.5;
+    transition: opacity 0.15s ease;
+  }
+
+  .sheet-wrapper .sheet-table tbody tr:hover .tier-spark i {
+    opacity: 0.95;
+  }
+
+  @media (max-width: 760px) {
+    .tier-spark { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tier-spark i { transition: none; }
+  }
+
+  /* Main Datasheet Table Styles */
+  .sheet-wrapper {
+    overflow: auto;
+    max-height: 75vh;
+    margin: 15px 0 25px 0;
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: inherit;
+    contain: content;
+  }
+
+  .sheet-wrapper .sheet-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: inherit;
+    text-align: left;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .sheet-wrapper .sheet-table th,
+  .sheet-wrapper .sheet-table td {
+    padding: 4px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    border-right: 0;
+    text-align: center;
+    background: transparent;
+    font-family: inherit;
+    vertical-align: middle;
+    margin: 0;
+  }
+
+  .sheet-wrapper .sheet-table td.cell-archetype {
+    text-align: center !important;
+  }
+
+  /* Sticky Top Headers with Box-Shadow to prevent border bleed-through */
+  .sheet-wrapper .sheet-table th {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    background: var(--background, #111);
+    padding: 10px 14px;
+    color: var(--theme-color);
+    font-weight: bold;
+    font-family: monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 13px;
+    border-top: 1px solid var(--border-color);
+    border-bottom: none;
+    box-shadow: inset 0 -2px 0 var(--theme-color);
+    user-select: none;
+  }
+
+  /* Sortable Header Styling */
+  .sheet-wrapper .sheet-table th.sortable {
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .sheet-wrapper .sheet-table th.sortable:hover {
+    background: #1b1b1b;
+  }
+
+  .sheet-wrapper .sheet-table th .sort-indicator {
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 16px;
+    line-height: 1;
+    vertical-align: -1px;
+    opacity: 0.4;
+  }
+
+  .sheet-wrapper .sheet-table th.sort-asc .sort-indicator,
+  .sheet-wrapper .sheet-table th.sort-desc .sort-indicator {
+    opacity: 1;
+  }
+
+  .sheet-wrapper .sheet-table th:first-child,
+  .sheet-wrapper .sheet-table td:first-child {
+    border-left: 0;
+  }
+
+  /* Sticky Left Columns */
+  .sheet-wrapper .sheet-table th.sticky-icon,
+  .sheet-wrapper .sheet-table td.sticky-icon {
+    position: sticky;
+    left: 0;
+    background: var(--background, #111);
+    z-index: 10;
+    width: 110px;
+    min-width: 110px;
+    max-width: 110px;
+    padding: 2px;
+    will-change: transform;
+  }
+
+  .sheet-wrapper .sheet-table th.sticky-name,
+  .sheet-wrapper .sheet-table td.sticky-name {
+    position: sticky;
+    left: 110px;
+    background: var(--background, #111);
+    z-index: 10;
+    border-right: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 5px 0 9px -7px rgba(255, 255, 255, 0.45);
+    text-align: center;
+    will-change: transform;
+  }
+
+  /* Highest z-index for top-left sticky corners */
+  .sheet-wrapper .sheet-table th.sticky-name,
+  .sheet-wrapper .sheet-table th.sticky-icon {
+    z-index: 20;
+    color: var(--theme-color);
+    font-weight: bold;
+  }
+
+  .sheet-wrapper .sheet-table tr:hover td {
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .sheet-wrapper .sheet-table tr:hover td.sticky-icon,
+  .sheet-wrapper .sheet-table tr:hover td.sticky-name {
+    background: var(--background, #111);
+  }
+
+
+  /* Open table grid: quiet horizontal rules instead of boxed-in cells. */
+  .sheet-wrapper .sheet-table tbody tr:nth-child(even) td:not(.sticky-icon):not(.sticky-name) {
+    background: rgba(255, 255, 255, 0.018);
+  }
+
+  .sheet-wrapper .sheet-table tbody tr:hover td:not(.sticky-icon):not(.sticky-name) {
+    background: rgba(255, 255, 255, 0.055);
+    border-bottom-color: rgba(255, 255, 255, 0.24);
+  }
+
+  .sheet-wrapper .sheet-table tbody tr:hover td.sticky-name {
+    border-right-color: var(--theme-color);
+  }
+
+  .sheet-wrapper .sheet-table td a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .sheet-wrapper .sheet-table td a:hover {
+    text-decoration: underline;
+    color: #fff;
+  }
+
+  /* Wrapping cells for Flags and Abilities */
+  .sheet-wrapper .sheet-table td.cell-details {
+    text-align: left;
+    white-space: normal;
+    min-width: 340px;
+    line-height: 1.4;
+    padding: 6px 14px;
+  }
+
+  .sheet-wrapper .sheet-table th.last-col,
+  .sheet-wrapper .sheet-table td.last-col {
+    border-right: 0;
+  }
+
+  .text-left {
+    text-align: left !important;
+  }
+
+  .gear-sheet-icon {
+    width: 90px;
+    height: 60px;
+    display: block;
+    margin: 0 auto;
+    object-fit: contain;
+    image-rendering: pixelated;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    padding: 0;
+    background: transparent;
+  }
+
+  @media (max-width: 760px) {
+    .sheet-controls-bar { gap: 7px; }
+    .sheet-filter-box { min-width: 100%; }
+    .sheet-wrapper .sheet-table th.sticky-icon,
+    .sheet-wrapper .sheet-table td.sticky-icon {
+      width: 76px; min-width: 76px; max-width: 76px;
+    }
+    .sheet-wrapper .sheet-table th.sticky-name,
+    .sheet-wrapper .sheet-table td.sticky-name { left: 76px; }
+    .gear-sheet-icon { width: 68px; height: 46px; }
+  }
+
+/* Refined spreadsheet borders: subtle row guides and deliberate column grouping. */
+.sheet-wrapper {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.10);
+}
+
+.sheet-wrapper .sheet-table {
+  border: 0;
+}
+
+.sheet-wrapper .sheet-table th,
+.sheet-wrapper .sheet-table td {
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.085);
+}
+
+.sheet-wrapper .sheet-table thead th {
+  border-bottom: 2px solid var(--theme-color);
+  box-shadow: none;
+}
+
+/* Light vertical rules separate information groups, not every single cell. */
+.sheet-wrapper .sheet-table th:nth-child(3),
+.sheet-wrapper .sheet-table td:nth-child(3),
+.sheet-wrapper .sheet-table th:nth-child(5),
+.sheet-wrapper .sheet-table td:nth-child(5),
+.sheet-wrapper .sheet-table th:nth-child(14),
+.sheet-wrapper .sheet-table td:nth-child(14),
+.sheet-wrapper .sheet-table th:nth-child(15),
+.sheet-wrapper .sheet-table td:nth-child(15) {
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Stronger but restrained divider after the two sticky identity columns. */
+.sheet-wrapper .sheet-table th.sticky-name,
+.sheet-wrapper .sheet-table td.sticky-name {
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 4px 0 8px -7px rgba(255, 255, 255, 0.55);
+}
+
+.sheet-wrapper .sheet-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.sheet-wrapper .sheet-table tbody tr:hover td {
+  border-bottom-color: rgba(255, 255, 255, 0.20);
+}
+
+.sheet-wrapper .sheet-table tbody tr:hover td.sticky-name {
+  border-right-color: var(--theme-color);
+}
+
+@media (max-width: 760px) {
+  .sheet-wrapper { border-radius: 3px; }
+}
+
+/* Consistent spreadsheet grid: every column and row gets the same separators. */
+.sheet-wrapper .sheet-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.sheet-wrapper .sheet-table th,
+.sheet-wrapper .sheet-table td {
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.11);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+/* Remove the earlier selective group dividers; all columns now share a grid. */
+.sheet-wrapper .sheet-table th:nth-child(3),
+.sheet-wrapper .sheet-table td:nth-child(3),
+.sheet-wrapper .sheet-table th:nth-child(5),
+.sheet-wrapper .sheet-table td:nth-child(5),
+.sheet-wrapper .sheet-table th:nth-child(14),
+.sheet-wrapper .sheet-table td:nth-child(14),
+.sheet-wrapper .sheet-table th:nth-child(15),
+.sheet-wrapper .sheet-table td:nth-child(15) {
+  border-left: 0;
+}
+
+.sheet-wrapper .sheet-table th:last-child,
+.sheet-wrapper .sheet-table td:last-child {
+  border-right: 0;
+}
+
+.sheet-wrapper .sheet-table thead th {
+  border-top: 0;
+  border-bottom: 2px solid var(--theme-color);
+  box-shadow: none;
+}
+
+/* Keep the sticky identity columns in sync with the alternating row colors. */
+.sheet-wrapper .sheet-table tbody tr:nth-child(odd) > td {
+  background-color: rgba(255, 255, 255, 0.012);
+}
+
+.sheet-wrapper .sheet-table tbody tr:nth-child(even) > td {
+  background-color: rgba(255, 255, 255, 0.045);
+}
+
+.sheet-wrapper .sheet-table tbody tr:hover > td {
+  background-color: rgba(255, 255, 255, 0.085);
+  border-bottom-color: rgba(255, 255, 255, 0.22);
+}
+
+.sheet-wrapper .sheet-table tbody tr > td.sticky-icon,
+.sheet-wrapper .sheet-table tbody tr > td.sticky-name {
+  background-color: inherit;
+}
+
+.sheet-wrapper .sheet-table tbody tr:nth-child(odd) > td.sticky-icon,
+.sheet-wrapper .sheet-table tbody tr:nth-child(odd) > td.sticky-name {
+  background-color: rgba(255, 255, 255, 0.012);
+}
+
+.sheet-wrapper .sheet-table tbody tr:nth-child(even) > td.sticky-icon,
+.sheet-wrapper .sheet-table tbody tr:nth-child(even) > td.sticky-name {
+  background-color: rgba(255, 255, 255, 0.045);
+}
+
+.sheet-wrapper .sheet-table tbody tr:hover > td.sticky-icon,
+.sheet-wrapper .sheet-table tbody tr:hover > td.sticky-name {
+  background-color: rgba(255, 255, 255, 0.085);
+}
+
+/* A slightly clearer edge after the frozen gear name column. */
+.sheet-wrapper .sheet-table th.sticky-name,
+.sheet-wrapper .sheet-table td.sticky-name {
+  border-right: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 4px 0 8px -7px rgba(255, 255, 255, 0.5);
+}
+
+.sheet-wrapper .sheet-table tbody tr:last-child > td {
+  border-bottom: 0;
+}
+
+/* Distinct teal category header row, including the sticky Icon and Name headers. */
+.sheet-wrapper .sheet-table thead th,
+.sheet-wrapper .sheet-table thead th.sticky-icon,
+.sheet-wrapper .sheet-table thead th.sticky-name {
+  background: #1BA39C;
+  color: #ffffff;
+  border-bottom: 2px solid #1BA39C;
+  border-right-color: rgba(255, 255, 255, 0.24);
+  font-weight: 700;
+}
+
+.sheet-wrapper .sheet-table thead th.sortable:hover {
+  background: #168780;
+}
+
+.sheet-wrapper .sheet-table thead th .sort-indicator {
+  color: #ffffff;
+  opacity: 0.75;
+}
+
+.sheet-wrapper .sheet-table thead th.sort-asc .sort-indicator,
+.sheet-wrapper .sheet-table thead th.sort-desc .sort-indicator {
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* Final sticky-column and category-header refinements. */
+.sheet-wrapper .sheet-table tbody tr:nth-child(odd) > td,
+.sheet-wrapper .sheet-table tbody tr:nth-child(odd) > td.sticky-icon,
+.sheet-wrapper .sheet-table tbody tr:nth-child(odd) > td.sticky-name {
+  /* Fully opaque so horizontally scrolling cells cannot show through. */
+  background-color: #2C2C2C;
+}
+
+.sheet-wrapper .sheet-table tbody tr:nth-child(even) > td,
+.sheet-wrapper .sheet-table tbody tr:nth-child(even) > td.sticky-icon,
+.sheet-wrapper .sheet-table tbody tr:nth-child(even) > td.sticky-name {
+  background-color: #000000;
+}
+
+.sheet-wrapper .sheet-table tbody tr:hover > td,
+.sheet-wrapper .sheet-table tbody tr:hover > td.sticky-icon,
+.sheet-wrapper .sheet-table tbody tr:hover > td.sticky-name {
+  /* Keep the frozen cells opaque on hover as well. */
+  background-color: #3A3A3A;
+}
+
+.sheet-wrapper .sheet-table thead th,
+.sheet-wrapper .sheet-table thead th.sticky-icon,
+.sheet-wrapper .sheet-table thead th.sticky-name {
+  background-color: #1BA39C;
+  color: #ffffff;
+  border-bottom-color: #1BA39C;
+}
+
+/* Keep every header cell visually consistent with the sticky Icon and Name headers. */
+.sheet-wrapper .sheet-table thead th:not(.sticky-icon):not(.sticky-name) {
+  background-color: #1BA39C;
+  color: #ffffff;
+}
+
+.sheet-wrapper .sheet-table thead th.sortable:hover {
+  background-color: #168780;
+  color: #ffffff;
+}
+
+.sheet-wrapper .sheet-table thead th .sort-indicator,
+.sheet-wrapper .sheet-table thead th.sort-asc .sort-indicator,
+.sheet-wrapper .sheet-table thead th.sort-desc .sort-indicator {
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1;
+  vertical-align: -1px;
+}
+
+/* Unified, subtle row striping across every column, including the sticky gear cells. */
+.sheet-wrapper .sheet-table tbody tr:nth-child(odd) > td,
+.sheet-wrapper .sheet-table tbody tr:nth-child(odd) > td.sticky-icon,
+.sheet-wrapper .sheet-table tbody tr:nth-child(odd) > td.sticky-name {
+  background-color: #191919 !important;
+}
+
+.sheet-wrapper .sheet-table tbody tr:nth-child(even) > td,
+.sheet-wrapper .sheet-table tbody tr:nth-child(even) > td.sticky-icon,
+.sheet-wrapper .sheet-table tbody tr:nth-child(even) > td.sticky-name {
+  background-color: #202020 !important;
+}
+
+.sheet-wrapper .sheet-table tbody tr:hover > td,
+.sheet-wrapper .sheet-table tbody tr:hover > td.sticky-icon,
+.sheet-wrapper .sheet-table tbody tr:hover > td.sticky-name {
+  background-color: #292929 !important;
+}
+
+/* Tighten the frame around the table: the site theme adds vertical table
+   margins globally, which otherwise create empty space inside this wrapper. */
+.sheet-wrapper {
+  box-sizing: border-box;
+  height: auto;
+  padding: 0;
+}
+
+.sheet-wrapper > .sheet-table {
+  margin: 0 !important;
+}
+
+/* Remove the corner-only gap around the scrollable spreadsheet. The scroll
+   viewport must have no inner padding, and the table must start at its exact
+   top-left corner while retaining its natural content height/width. */
+.sheet-wrapper {
+  padding: 0 !important;
+  margin: 15px 0 25px 0;
+  overflow: auto;
+  vertical-align: top;
+}
+
+.sheet-wrapper > .sheet-table {
+  display: table;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: max-content;
+  height: auto;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-spacing: 0 !important;
+  vertical-align: top;
+}
+
+.sheet-wrapper > .sheet-table > thead,
+.sheet-wrapper > .sheet-table > tbody {
+  margin: 0;
+  padding: 0;
+}
+
+
+/* Restore a close-fitting outer frame without adding space around the table.
+   An outline does not take up layout space, so the frame hugs the scroll viewport. */
+.sheet-wrapper {
+  border: 0 !important;
+  outline: 1px solid rgba(255, 255, 255, 0.16);
+  outline-offset: -1px;
+  border-radius: 4px !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.sheet-wrapper .sheet-table {
+  border: 0 !important;
+}
+
+/* Subtle gear-icon lift and glow when its spreadsheet row is hovered. */
+.sheet-wrapper .gear-sheet-icon {
+  position: relative;
+  z-index: 1;
+  transform: scale(1);
+  transform-origin: center;
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+.sheet-wrapper .sheet-table tbody tr:hover .gear-sheet-icon {
+  transform: scale(1.12);
+  filter:
+    drop-shadow(0 0 3px rgba(27, 163, 156, 0.75))
+    drop-shadow(0 0 7px rgba(27, 163, 156, 0.4));
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-wrapper .gear-sheet-icon {
+    transition: none;
+  }
+}
+
+/* Slightly compact the spreadsheet, similar to viewing the browser at 90% zoom.
+   The table is sized to its content instead of being stretched to the viewport,
+   so every column keeps the width its own content needs and hiding columns in
+   the column chooser does not widen the remaining ones. */
+.sheet-wrapper > .sheet-table {
+  zoom: 0.9;
+  table-layout: auto;
+  width: auto;
+  min-width: max-content;
+}
+
+
+/* Restore the missing left edge beside the sticky gear-icon column. */
+.sheet-wrapper .sheet-table {
+  border-left: 0;
+}
+
+.sheet-wrapper .sheet-table th:first-child,
+.sheet-wrapper .sheet-table td:first-child {
+  border-left: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+/* Rank badge beside the gear name, shown only while a stat column is sorted.
+   Smaller, dimmer, and set off from the name so the leaderboard order reads at
+   a glance, with the top three taking medal colors. The colors are marked
+   important so no broader sheet rule can flatten them back to plain text. */
+.rank-badge {
+  display: inline-block;
+  min-width: 2ch;
+  margin-right: 14px;
+  font-family: monospace;
+  font-size: 0.72em;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: right;
+  color: rgba(255, 255, 255, 0.52) !important;
+}
+
+.rank-badge.rank-1,
+.rank-badge.rank-2,
+.rank-badge.rank-3 {
+  font-weight: 700;
+}
+
+.rank-badge.rank-1 {
+  color: #ffd34d !important;
+}
+
+.rank-badge.rank-2 {
+  color: #dfe6f0 !important;
+}
+
+.rank-badge.rank-3 {
+  color: #e08a3c !important;
+}

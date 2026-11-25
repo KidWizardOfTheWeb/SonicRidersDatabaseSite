@@ -1,7 +1,7 @@
 baseURL = 'https://sonicriders.info/'
 languageCode = 'en-us'
 title = 'Sonic Riders Database'
-"theme" = 'terminal' 
+"theme" = 'terminal'
 pagination.pagerSize = 10
 
 # Required for Chroma and the custom syntax highlighting.
@@ -25,7 +25,7 @@ pagination.pagerSize = 10
   contentTypeName = "posts"
 
   # if you set this to 0, only submenu trigger will be visible
-  showMenuItems = 8
+  showMenuItems = 9
 
   # show selector to switch language
   showLanguageSelector = false
@@ -83,7 +83,7 @@ pagination.pagerSize = 10
 
 [languages]
   [languages.en]
-    languageName = "English"
+    label = "English"
     title = "Sonic Riders Database"
 
     [languages.en.params]
@@ -110,32 +110,44 @@ pagination.pagerSize = 10
           identifier = "about"
           name = "About"
           url = "/about"
+          weight = 10
         [[languages.en.menu.main]]
           identifier = "characters"
           name = "Characters"
           url = "/characters"
+          weight = 20
         [[languages.en.menu.main]]
           identifier = "gears"
           name = "Gears"
           url = "/gears"
+          weight = 30
+        [[languages.en.menu.main]]
+          identifier = "gear matrix"
+          name = "Gear Matrix"
+          url = "/stats"
+          weight = 40
         [[languages.en.menu.main]]
           identifier = "glossary"
           name = "Glossary"
           url = "/glossary"
+          weight = 50
         [[languages.en.menu.main]]
           identifier = "netplay"
           name = "Netplay"
           url = "/netplay"
+          weight = 60
         [[languages.en.menu.main]]
           identifier = "tournament rules"
           name = "Tournament rules"
           url = "/tournamentrules"
+          weight = 70
         [[languages.en.menu.main]]
           identifier = "tournament footage"
           name = "Tournament footage"
           url = "/tournamentfootage"
+          weight = 80
         [[languages.en.menu.main]]
           identifier = "patch notes"
           name = "Patch Notes"
           url = "/patchnotes"
-        
+          weight = 90

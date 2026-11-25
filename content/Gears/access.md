@@ -3,12 +3,35 @@
 draft = false
 title = 'Access'
 cover = "/img/gears/access.png"
-tags = ["Gear", "Board", "Air Gear", "Type Granting", "Cruising"]
+tags = ["Gear", "Board", "Air Gear", "Standard", "Type Granting"]
 #keywords = ["", ""]
 description = "Grants fly type."
 showFullContent = false
 readingTime = false
 hideComments = true
+[stats]
+fuel_type = "Air"
+archetype = ["Standard", "Type Granting"]
+top_speed = [185, 198, 211]
+acceleration = "+0"
+boost_speed = [200, 230, 250]
+boost_cost = ["25 air", "30 air", "40 air"]
+fuel_cap = ["100 air", "150 air", "200 air"]
+passive_drain = ["Normal", "0.96 air"]
+trick_modifier = []
+shortcut_modifier = ["-10%"]
+tornado_cost = ["25 air", "30 air", "40 air"]
+drift_cost = ["9.96 air", "15 air", "19.98 air"]
+dd_frames = ["60"]
+drift_cap = ["250", "260", "270"]
+drift_dash = ["+50", "+80", "+100"]
+weight = "-0.15"
+flags = [
+]
+abilities = [
+  "Grants Fly Type",
+  "Monotype-Exclusive: +7.5% Speed from Fly Shortcuts",
+]
 +++
 
 ## The dual type board gear
@@ -16,98 +39,14 @@ hideComments = true
 Even without wings, you can still fly with the Access gear! Trade some stats for the ability to grant your rider fly type in addition to their base type.  
 Picking Access on a character who is already fly type will gain extra speed from fly type shortcuts.  
 
-Gear specific details | Special flags
-----------------------|--------------
-Fuel type             |Air
-Special flags         |
-Mechanics             |Grants fly type, Monotype-Exclusive: +8.5% Speed from Fly Shortcuts
-Frames to charge drift dash|50
+Info                  | Specific details
+----------------------|----------------
+Fuel type             |{{< stat "fuel_type" >}}
+Gear archetype        |{{< stat "archetype" >}}
+Special flags         |{{< stat "flags" >}}
+Mechanics             |{{< stat "abilities" >}}
 Usage Restriction     |Only typed characters can use this
 
 Access is suited for cruising with higher top speed and acceleration, excelling on stages with long straightaways and giving some extra speed to your flight capabilities.  
 
-Pick Access on stages where you might want some extra flexibility with your routing; or to surprise your opponents by mixing up your position.  
-
-## Stats
-
-<table><thead>
-  <tr>
-    <th>Gear stats</th>
-    <th>Lvl 1</th>
-    <th>Lvl 2</th>
-    <th>Lvl 3</th>
-  </tr></thead>
-<tbody>
-  <tr>
-    <td>Top Speed</td>
-    <td>175</td>
-    <td>188</td>
-    <td>201</td>
-  </tr>
-  <tr>
-    <td>Boost Speed</td>
-    <td>200</td>
-    <td>230</td>
-    <td>250</td>
-  </tr>
-  <tr>
-    <td>Drift dash Speed</td>
-    <td>+50</td>
-    <td>+80</td>
-    <td>+100</td>
-  </tr>
-  <tr>
-    <td>Drift dash speed cap</td>
-    <td>250</td>
-    <td>260</td>
-    <td>270</td>
-  </tr>
-  <tr>
-    <td>Acceleration (speed/sec)</td>
-    <td colspan="3">+5.003</td>
-  </tr>
-  <tr>
-    <td>Deceleration</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Boost Chain Multiplier</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Boost cost</td>
-    <td>25</td>
-    <td>30</td>
-    <td>40</td>
-  </tr>
-  <tr>
-    <td>Drift cost/sec</td>
-    <td>9.96 air</td>
-    <td>15 air</td>
-    <td>19.9 air</td>
-  </tr>
-  <tr>
-    <td>Tornado cost</td>
-    <td>25</td>
-    <td>30</td>
-    <td>40</td>
-  </tr>
-  <tr>
-    <td>Trick air gain modifier</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Shortcut air gain modifier</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Passive fuel drain/sec</td>
-    <td colspan="3">9.6 air</td>
-  </tr>
-  <tr>
-    <td>Weight modifier</td>
-    <td colspan="3">0.2</td>
-  </tr>
-</tbody></table>
-
-## Footage/Tournament footage
+Pick Access on stages where you might want some extra flexibility with your routing; or to surprise your opponents by mixing up your position.

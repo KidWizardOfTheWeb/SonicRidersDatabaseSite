@@ -9,6 +9,30 @@ description = "The pinnacle of cruising gears."
 showFullContent = false
 readingTime = false
 hideComments = true
+[stats]
+fuel_type = "Air"
+archetype = ["Cruising"]
+top_speed = [205, 218, 231]
+acceleration = "+38.88"
+boost_speed = [210, 220, 240]
+boost_cost = ["25 air", "30 air", "40 air"]
+fuel_cap = ["100 air", "150 air", "200 air"]
+passive_drain = ["High", "3.9 air"]
+trick_modifier = []
+shortcut_modifier = ["+15%"]
+tornado_cost = ["25 air", "30 air", "40 air"]
+drift_cost = ["8.46 air", "13.5 air", "18.48 air"]
+dd_frames = ["50"]
+drift_cap = ["250", "260", "270"]
+drift_dash = ["+70", "+100", "+120"]
+weight = "-0.05"
+flags = [
+  "No speed loss while charging jump",
+  "Immune to ice terrain"
+]
+abilities = [
+  "Charge Boost"
+]
 +++
 
 ## Cruising, perfected
@@ -23,90 +47,9 @@ Placeholder
   width="800"
 >}}
 
-Gear specific details | Special flags
-----------------------|--------------
-Fuel type             |Air
-Special flags         |No speed loss while charging jump, immune to ice terrain, No boosting/No boost chain
-Mechanics             |Supercruise
-Frames to charge drift dash|50
-Archetype support     |Late Boosters/Combat characters gain -30%/-20% supercruise cost reduction respectively, Boost archetypes gain +5 supercruise speed.
-
-## Stats
-
-<table><thead>
-  <tr>
-    <th>Gear stats</th>
-    <th>Lvl 1</th>
-    <th>Lvl 2</th>
-    <th>Lvl 3</th>
-  </tr></thead>
-<tbody>
-  <tr>
-    <td>Top Speed</td>
-    <td>210</td>
-    <td>223</td>
-    <td>236</td>
-  </tr>
-  <tr>
-    <td>Boost Speed</td>
-    <td>240</td>
-    <td>250</td>
-    <td>260</td>
-  </tr>
-  <tr>
-    <td>Drift dash Speed</td>
-    <td>+50</td>
-    <td>+80</td>
-    <td>+100</td>
-  </tr>
-  <tr>
-    <td>Drift dash speed cap</td>
-    <td>260</td>
-    <td>270</td>
-    <td>280</td>
-  </tr>
-  <tr>
-    <td>Acceleration (speed/sec)</td>
-    <td colspan="3">+38.88</td>
-  </tr>
-  <tr>
-    <td>Deceleration</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Boost Chain Multiplier</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Boost cost</td>
-    <td colspan="3">300 air/sec</td>
-  </tr>
-  <tr>
-    <td>Drift cost/sec</td>
-    <td>12.96 air</td>
-    <td>18 air</td>
-    <td>22.98 air</td>
-  </tr>
-  <tr>
-    <td>Tornado cost</td>
-    <td>25</td>
-    <td>30</td>
-    <td>40</td>
-  </tr>
-  <tr>
-    <td>Trick air gain modifier</td>
-    <td colspan="3">-</td>
-  </tr>
-  <tr>
-    <td>Shortcut air gain modifier</td>
-    <td colspan="3">+15%</td>
-  </tr>
-  <tr>
-    <td>Passive fuel drain/sec</td>
-    <td colspan="3">21 air</td>
-  </tr>
-  <tr>
-    <td>Weight modifier</td>
-    <td colspan="3">-0.05</td>
-  </tr>
-</tbody></table>
+Info                  | Specific details
+----------------------|----------------
+Fuel type             |{{< stat "fuel_type" >}}
+Gear archetype        |{{< stat "archetype" >}}
+Special flags         |{{< stat "flags" >}}
+Mechanics             |{{< stat "abilities" >}}
