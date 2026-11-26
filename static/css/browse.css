@@ -1,0 +1,227 @@
+/* Browse index for /gears/ and /characters/: a searchable A–Z grid of icon
+   cards. Colours come from the theme's variables so the page follows the rest
+   of the site. */
+.browse {
+  --browse-accent: var(--theme-color, #1ba39c);
+  --browse-line: var(--border-color, rgba(255, 255, 255, 0.18));
+}
+
+/* Group anchors sit right under the sticky search bar, so they only need to
+   clear it — the site-wide fifth-of-the-window offset would drop the letter
+   heading halfway down the page. */
+html:has([data-browse]) {
+  --anchor-offset: 96px;
+}
+
+.browse-group {
+  scroll-margin-top: 104px;
+}
+
+/* Search and count stay reachable while scrolling the grid. */
+.browse-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+  padding: 12px 0;
+  background: var(--background, #1a170f);
+  border-bottom: 1px solid var(--browse-line);
+}
+
+.browse-search {
+  flex: 1 1 280px;
+  display: block;
+  margin: 0;
+}
+
+/* The visible label would only repeat the placeholder, so it stays for screen
+   readers. */
+.browse-search__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.browse-search__input {
+  width: 100%;
+  margin: 0;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 4px;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  box-sizing: border-box;
+}
+
+.browse-search__input::placeholder {
+  color: rgba(255, 255, 255, 0.62);
+  opacity: 1;
+}
+
+.browse-search__input:focus {
+  border-color: var(--browse-accent);
+  background: rgba(255, 255, 255, 0.10);
+  outline: none;
+}
+
+/* Chrome's own clear affordance would sit next to the explicit button. */
+.browse-search__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.browse-clear {
+  padding: 11px 14px;
+  background: transparent;
+  border: 1px solid var(--browse-line);
+  color: inherit;
+  font-family: monospace;
+  font-size: 13px;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.browse-clear:hover,
+.browse-clear:focus-visible {
+  border-color: var(--browse-accent);
+  color: var(--browse-accent);
+}
+
+.browse-count {
+  font-family: monospace;
+  font-size: 12px;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+.browse-group__title {
+  margin: 18px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--browse-line);
+  font-family: monospace;
+  font-size: calc(var(--font-size, 1rem) * 1.1);
+  color: var(--browse-accent);
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+}
+
+.browse-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr));
+  gap: 12px;
+}
+
+.browse-card {
+  margin: 0;
+}
+
+/* The icon carries the recognition, so it sits beside the name rather than
+   above it: two or three cards fit per row and the whole cast stays scannable. */
+.browse-card__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid var(--browse-line);
+  border-radius: 4px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.browse-card__link:hover,
+.browse-card__link:focus-visible {
+  border-color: var(--browse-accent);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.browse-card__thumb {
+  flex: 0 0 112px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  background: transparent;
+  border: 0;
+}
+
+.browse-card__thumb img {
+  display: block;
+  max-width: 108px;
+  max-height: 80px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: contain;
+}
+
+.browse-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.browse-card__name {
+  font-size: 1.1rem;
+  line-height: 1.25;
+}
+
+/* The one-line summary from each entry's front matter: it says what the gear
+   or character does, which the type tags alone do not. */
+.browse-card__desc {
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  opacity: 0.82;
+}
+
+.browse-card__meta {
+  margin-top: 4px;
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 1.3;
+  opacity: 0.65;
+}
+
+.browse-empty {
+  margin: 12px 0 0;
+  font-family: monospace;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+  .browse-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .browse-toolbar {
+    padding: 10px 0;
+  }
+}

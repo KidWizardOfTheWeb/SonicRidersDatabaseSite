@@ -1,0 +1,68 @@
+{{/* Shared index for /gears/ and /characters/. Both sections hold enough
+     entries (64 and 32) that the theme's paginated post list — ten text cards
+     per page — put a name four to seven page loads away. Here every entry is on
+     one page as a small icon-and-name card, grouped A–Z, with a search box that
+     matches names and tags. Call it with: (dict "page" . "noun" "gear" "nouns"
+     "gears"). */}}
+{{ $page := .page }}
+{{ $noun := .noun }}
+{{ $nouns := .nouns }}
+{{ $items := $page.Pages.ByTitle }}
+
+<link rel="stylesheet" href="{{ "css/browse.css" | relURL }}?v={{ (os.Stat "static/css/browse.css").ModTime.Unix }}">
+
+{{ $letters := slice }}
+{{ $byLetter := dict }}
+{{ range $items }}
+  {{ $letter := upper (substr .Title 0 1) }}
+  {{ $bucket := index $byLetter $letter | default slice }}
+  {{ $byLetter = merge $byLetter (dict $letter ($bucket | append .)) }}
+  {{ if not (in $letters $letter) }}{{ $letters = $letters | append $letter }}{{ end }}
+{{ end }}
+{{ $letters = sort $letters }}
+
+<div class="browse" data-browse>
+  <h1 class="post-title">{{ $page.Title }}</h1>
+
+  {{ with $page.Content }}<div class="browse-intro">{{ . }}</div>{{ end }}
+
+  <div class="browse-toolbar">
+    <label class="browse-search" for="browseSearch">
+      <span class="browse-search__label">Search</span>
+      <input type="search" id="browseSearch" class="browse-search__input" autocomplete="off" spellcheck="false"
+             placeholder="Type a {{ $noun }} name or a tag — {{ len $items }} {{ $nouns }}">
+    </label>
+    <button type="button" id="browseClear" class="browse-clear" hidden>Clear</button>
+    <span id="browseCount" class="browse-count">{{ len $items }} {{ $nouns }}</span>
+  </div>
+
+  <p id="browseEmpty" class="browse-empty" hidden>No {{ $nouns }} match that search.</p>
+
+  {{ range $letter := $letters }}
+    <section class="browse-group" id="letter-{{ $letter }}" data-letter="{{ $letter }}">
+      <h2 class="browse-group__title">{{ $letter }}</h2>
+      <ul class="browse-grid">
+        {{ range $items := index $byLetter $letter }}
+          {{/* The section tag ("Gear" / "Character") is true of every card and
+               so carries no information about the one being looked at. */}}
+          {{ $tags := slice }}
+          {{ range .Params.tags }}{{ if not (in (slice "Gear" "Character") .) }}{{ $tags = $tags | append . }}{{ end }}{{ end }}
+          <li class="browse-card" data-name="{{ .Title | lower }}" data-tags="{{ delimit $tags " " | lower }}">
+            <a class="browse-card__link" href="{{ .RelPermalink }}">
+              {{ with .Params.cover }}
+                <span class="browse-card__thumb"><img src="{{ . | relURL }}" alt="" loading="lazy" decoding="async"></span>
+              {{ end }}
+              <span class="browse-card__text">
+                <span class="browse-card__name">{{ .Title }}</span>
+                {{ with .Description }}<span class="browse-card__desc">{{ . }}</span>{{ end }}
+                {{ with $tags }}<span class="browse-card__meta">{{ delimit . " · " }}</span>{{ end }}
+              </span>
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
+</div>
+
+<script src="{{ "js/browse.js" | relURL }}?v={{ (os.Stat "static/js/browse.js").ModTime.Unix }}" defer></script>

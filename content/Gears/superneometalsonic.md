@@ -43,13 +43,6 @@ Placeholder
 
 Placeholder
 
-Info                  | Specific details
-----------------------|----------------
-Fuel type             |{{< stat "fuel_type" >}}
-Gear archetype        |{{< stat "archetype" >}}
-Special flags         |{{< stat "flags" >}}
-Mechanics             |{{< stat "abilities" >}}
-
 
 <table><thead>
   <tr>

@@ -3,7 +3,7 @@
 draft = false
 title = 'Cover-S'
 cover = "/img/gears/cover-s.png"
-tags = ["Gear", "Bike", "Air Gear", "Standard", "Transforming", "Level Locked"]
+tags = ["Gear", "Bike", "Air Gear", "Transforming", "Level Locked"]
 #keywords = ["", ""]
 description = "The type switching gear."
 showFullContent = false
@@ -12,7 +12,8 @@ hideComments = true
 [stats]
 hide_table = true
 fuel_type = "Air"
-archetype = ["Standard", "Transforming", "Level Locked"]
+usage_restriction = "Only typed characters can use this"
+archetype = ["Transforming", "Level Locked"]
 top_speed = [175]
 acceleration = "+5"
 boost_speed = [240]
@@ -40,14 +41,6 @@ abilities = [
 ## Switch for the Situation
 
 Placeholder.
-
-Info                  | Specific details
-----------------------|----------------
-Fuel type             |{{< stat "fuel_type" >}}
-Gear archetype        |{{< stat "archetype" >}}
-Special flags         |{{< stat "flags" >}}
-Mechanics             |{{< stat "abilities" >}}
-Usage Restriction     |Only typed characters can use this
 
 Stats                      | Lvl 2
 ---------------------------|---------|

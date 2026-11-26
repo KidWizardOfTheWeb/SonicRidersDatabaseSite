@@ -21,6 +21,4 @@ How much a follower can gain is set by how far behind the generating racer they 
 
 The max speed cap for slipstream is a soft cap, not a hard limit. Crossing it does not stop the gain, it slows it down: below the cap slipstream adds 36.86 speed per second, and above the cap it adds 14 speed per second. In practice, this limits the average amount of speed you can go at inside of slipstream.
 
-## Drift overcharge
-
-[Drift overcharge](/glossary/drift-overcharge/) gains 4% more speed while in slipstream.
+> **Note:** [Drift overcharge](/glossary/drift-overcharge/) gains 4% more speed while in slipstream.

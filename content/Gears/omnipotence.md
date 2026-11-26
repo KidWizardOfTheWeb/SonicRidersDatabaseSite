@@ -11,6 +11,7 @@ readingTime = false
 hideComments = true
 [stats]
 fuel_type = "Air"
+usage_restriction = "Only typed characters can use this"
 archetype = ["Standard", "Type Granting"]
 top_speed = [172, 185, 198]
 acceleration = "+0"
@@ -37,14 +38,6 @@ abilities = [
 ## Why not have them all
 
 Become a true master with Ominpotence! Boasting the ability to take **all** type shortcuts, every stage will completely open up to you. Despite having less than stellar stas, omnipotence gets a bonus from using alternating type shortcuts, some extra speed from dash panels, and the obvious boon of the best routing from each type.  
-
-Info                  | Specific details
-----------------------|----------------
-Fuel type             |{{< stat "fuel_type" >}}
-Gear archetype        |{{< stat "archetype" >}}
-Special flags         |{{< stat "flags" >}}
-Mechanics             |{{< stat "abilities" >}}
-Usage Restriction     |Only typed characters can use this
 
 Because Omnipotence can use every shortcut, it benefits players who have already mastered all types on a track and can expertly weave between each shortcut. You can even follow your opponent into their natural type path for a surprise attack!
 

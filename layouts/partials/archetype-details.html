@@ -1,0 +1,34 @@
+{{/* The archetype a character page names in front matter. Effects live in
+     data/archetypes.toml, so a page only has to say which archetype it uses and
+     only the stats that archetype changes are printed — no "None" rows for the
+     stats it leaves alone. */}}
+{{ $wanted := .Params.archetype }}
+{{ if $wanted }}
+  {{ $key := urlize (lower (string $wanted)) }}
+  {{ $entry := false }}
+  {{ range hugo.Data.archetypes.archetypes }}
+    {{ $names := slice (urlize (lower .name)) }}
+    {{ range (default (slice) .aka) }}{{ $names = $names | append (urlize (lower .)) }}{{ end }}
+    {{ if in $names $key }}{{ $entry = . }}{{ end }}
+  {{ end }}
+  {{ with $entry }}
+    {{ $anchor := .glossary_anchor | default (urlize (lower .name)) }}
+    <section class="detail-panel archetype-detail" id="archetype-details">
+      <h2 class="detail-panel__title">Archetype Details</h2>
+      <p class="detail-panel__name">
+        <a href="{{ "glossary/archetype/" | relURL }}#{{ $anchor }}">{{ $wanted }}</a>
+      </p>
+      {{ with .summary }}<p class="detail-panel__summary">{{ . | markdownify }}</p>{{ end }}
+      <dl class="detail-panel__rows">
+        {{ range .effects }}
+          <div class="detail-row">
+            <dt class="detail-row__label">{{ .stat }}</dt>
+            <dd class="detail-row__value">{{ .value }}{{ with .when }} <span class="detail-row__scope">{{ . }}</span>{{ end }}</dd>
+          </div>
+        {{ end }}
+      </dl>
+      {{ with .note }}<p class="detail-panel__note">{{ . }}</p>{{ end }}
+      <p class="detail-panel__foot">Only the stats listed above are changed by this archetype; everything else is what the character has on its own.</p>
+    </section>
+  {{ end }}
+{{ end }}

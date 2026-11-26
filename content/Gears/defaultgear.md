@@ -45,10 +45,3 @@ Most other gears lose speed while charging jump, meaning that they will slow dow
 Default also has higher air gain while using type shortcuts, an uncommon trait for most gears that means better fuel economy for good shortcut usage during the race. 10% may seem small on paper, but that extra 10% means a lot for all shortcut types.
 
 Speed and fly gain air per frame during their shortcut, meaning that each frame of air gain is multiplied by 10% more air. This adds up quickly over a short span of time, giving more opportunity to flex the air gained from type shortcuts in air-consuming mechanics.
-
-Info                  | Specific details
-----------------------|----------------
-Fuel type             |{{< stat "fuel_type" >}}
-Gear archetype        |{{< stat "archetype" >}}
-Special flags         |{{< stat "flags" >}}
-Mechanics             |{{< stat "abilities" >}}

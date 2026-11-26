@@ -46,10 +46,3 @@ Placeholder
   src="/mp4/supercruise.mp4"
   width="800"
 >}}
-
-Info                  | Specific details
-----------------------|----------------
-Fuel type             |{{< stat "fuel_type" >}}
-Gear archetype        |{{< stat "archetype" >}}
-Special flags         |{{< stat "flags" >}}
-Mechanics             |{{< stat "abilities" >}}

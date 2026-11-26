@@ -44,13 +44,6 @@ abilities = [
 
 The Crazy is all about maximizing it's ring gain abilities in order to cash out on high speed boosts from Limiter Cut. Armed with a bevy of actions to build these rings, it can become extremely fuel efficient in some cases. However, it's high costs also can affect it, as you'll need to constantly be utilizing these mechanics in order to keep the pace up.
 
-Info                  | Specific details
-----------------------|----------------
-Fuel type             |{{< stat "fuel_type" >}}
-Gear archetype        |{{< stat "archetype" >}}
-Special flags         |{{< stat "flags" >}}
-Mechanics             |{{< stat "abilities" >}}
-
 ### Crazy moves
 **Limiter Cut** is a mechanic where, the slower you go, the faster you'll boost. At first glance, it doesn't seem very applicable to the pace of Sonic Riders. However, when you pair this with the next mechanic, you'll be able to execute these flawlessly.
 

@@ -2,6 +2,7 @@
 #date = '2026-01-08T21:38:43-05:00'
 draft = false
 title = 'EX-Load'
+aka = ['Exload']
 #description = " "
 showFullContent = false
 see_also = ["Character Archetypes", "Public Test Release Mode", "Level Up"]
@@ -17,18 +18,19 @@ While on the character select screen, if you press L or move the C-Stick while s
 - **Extreme Riders Sonic** over Sonic
 - **Jet Set Sonic** over Sonic
 - **Extreme Riders Tails** over Tails
-- **Sir Gawain** over Knuckles
 - **Extreme Riders Amy** over Amy
-- **Sir Lamorak** over Jet
-- **Sir Lancelot** over Shadow
 - **Seelkadoom** over Shadow
 - **Reala** over Nights
 - **Jackle** over Nights
 - **Neo Metal Sonic** over Metal Sonic
 - **Metal Sonic (No scarf)** over Metal Sonic
-- **Sir Percival** over Blaze
 - **SK8 Blaze** over Blaze
 - **Sonic Miku** over Hatsune Miku
+- **Sir Gawain** over Knuckles
+- **Sir Galahad** over Silver
+- **Sir Percival** over Blaze
+- **Sir Lamorak** over Jet
+- **Sir Lancelot** over Shadow
 
 ## Gameplay-altering
 

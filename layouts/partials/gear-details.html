@@ -1,0 +1,59 @@
+{{/* A gear's own properties, read from the page's [stats] front matter so the
+     page never has to repeat them in a table. Empty values simply have no line,
+     and flags and mechanics keep their glossary links. */}}
+{{ $page := . }}
+{{ $stats := .Params.stats }}
+{{ if $stats }}
+  <section class="detail-panel gear-detail" id="gear-details">
+    <h2 class="detail-panel__title">Gear Details</h2>
+    {{ with $stats.archetype }}
+      <p class="detail-panel__name">
+        {{ if reflect.IsSlice . }}{{ delimit . " · " }}{{ else }}{{ . }}{{ end }}
+      </p>
+    {{ end }}
+    {{ with $page.Params.description }}
+      <p class="detail-panel__summary">{{ . }}</p>
+    {{ end }}
+    <dl class="detail-panel__rows">
+      {{ with $stats.fuel_type }}
+        <div class="detail-row">
+          <dt class="detail-row__label">Fuel type</dt>
+          <dd class="detail-row__value">{{ . }}</dd>
+        </div>
+      {{ end }}
+      {{ with $stats.usage_restriction }}
+        <div class="detail-row">
+          <dt class="detail-row__label">Usage restriction</dt>
+          <dd class="detail-row__value">{{ . }}</dd>
+        </div>
+      {{ end }}
+      {{ with $stats.flags }}
+        {{ if gt (len .) 0 }}
+          <div class="detail-row">
+            <dt class="detail-row__label">Special flags</dt>
+            <dd class="detail-row__value">
+              {{- range $i, $item := . }}{{ if $i }}<br>{{ end }}• {{ $item | markdownify | replaceRE `(?s)^<p>(.*)</p>\s*$` "$1" | safeHTML }}{{ end -}}
+            </dd>
+          </div>
+        {{ end }}
+      {{ end }}
+      {{ with $stats.abilities }}
+        {{ if gt (len .) 0 }}
+          <div class="detail-row">
+            <dt class="detail-row__label">Mechanics</dt>
+            <dd class="detail-row__value">
+              {{- range $i, $item := . }}{{ if $i }}<br>{{ end }}• {{ $item | markdownify | replaceRE `(?s)^<p>(.*)</p>\s*$` "$1" | safeHTML }}{{ end -}}
+            </dd>
+          </div>
+        {{ end }}
+      {{ end }}
+      {{ with $stats.archetype_support }}
+        <div class="detail-row">
+          <dt class="detail-row__label">Archetype support</dt>
+          <dd class="detail-row__value">{{ . }}</dd>
+        </div>
+      {{ end }}
+    </dl>
+    <p class="detail-panel__foot">These are the gear's own properties; its level-by-level numbers are listed separately.</p>
+  </section>
+{{ end }}

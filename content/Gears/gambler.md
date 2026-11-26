@@ -5,7 +5,7 @@ title = 'Gambler'
 cover = "/img/gears/gambler.png"
 tags = ["Gear", "Board", "Air Gear", "Standard"]
 #keywords = ["", ""]
-description = "You'll hit big."
+description = "The Bankroll gear."
 showFullContent = false
 readingTime = false
 hideComments = true
@@ -38,10 +38,3 @@ abilities = [
 Placeholder
 
 Placeholder
-
-Info                  | Specific details
-----------------------|----------------
-Fuel type             |{{< stat "fuel_type" >}}
-Gear archetype        |{{< stat "archetype" >}}
-Special flags         |{{< stat "flags" >}}
-Mechanics             |{{< stat "abilities" >}}

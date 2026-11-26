@@ -11,6 +11,7 @@ readingTime = false
 hideComments = true
 [stats]
 fuel_type = "Air"
+archetype_support = "Drift archetypes get an extra -5% drift cost modifier"
 archetype = ["Drifting"]
 top_speed = [152, 165, 178]
 acceleration = "-7"
@@ -37,11 +38,3 @@ abilities = [
 +++
 
 ## Slide to the finish line
-
-Info                  | Specific details
-----------------------|----------------
-Fuel type             |{{< stat "fuel_type" >}}
-Gear archetype        |{{< stat "archetype" >}}
-Special flags         |{{< stat "flags" >}}
-Mechanics             |{{< stat "abilities" >}}
-Archetype Support     |Drift archetypes get an extra -5% drift cost modifier

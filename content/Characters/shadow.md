@@ -4,72 +4,18 @@ draft = false
 title = 'Shadow the Hedgehog'
 cover = "/img/chr/shadow.png"
 tags = ["Character", "Speed Type", "Combat", "Midweight", "Orb"]
+archetype = "Combat"
 description = "The ultimate life form."
 showFullContent = false
 +++
 
-## Details
+## Character Specific Details
 
-Character Details         |  
+Info                      |Specific details
 --------------------------|---------
-Shortcut type (Type Skill)|Speed Type      
-Archetype                 |Combat     
+Shortcut type (Type Skill)|Speed Type
+Weight                    |1.15, Midweight
+Attack Type               |Basic at level 1, Spinout at level 2, Orb at level 3 (90 stun frames)
+Attack Range              |3 range
 Usage restrictions        |None
 Gear restrictions         |None
-
-## Stats
-
-<table><thead>
-  <tr>
-    <th>Character stats</th>
-    <th>Lvl 1</th>
-    <th>Lvl 2</th>
-    <th>Lvl 3</th>
-  </tr></thead>
-<tbody>
-  <tr>
-    <td>Top speed bonus</td>
-    <td colspan="3">None</td>
-  </tr>
-  <tr>
-    <td>Acceleration bonus</td>
-    <td colspan="3">None</td>
-  </tr>
-  <tr>
-    <td>Deceleration bonus</td>
-    <td colspan="3">None</td>
-  </tr>
-  <tr>
-    <td>Drift bonus</td>
-    <td colspan="3">None</td>
-  </tr>
-  <tr>
-    <td>Boost duration bonus</td>
-    <td>+70</td>
-    <td>+70</td>
-    <td>None</td>
-  </tr>
-  <tr>
-    <td>Boost speed bonus</td>
-    <td colspan="3">None</td>
-  </tr>
-  <tr>
-    <td>Boost Chain Modifier (BCM)</td>
-    <td colspan="3">+3%</td>
-  </tr>
-  <tr>
-    <td>Attack Type</td>
-    <td>Basic</td>
-    <td>Spinout</td>
-    <td>Orb<br>(130 stun frames)</td>
-  </tr>
-  <tr>
-    <td>Attack range</td>
-    <td colspan="3">3 (4 attack range at level 3)</td>
-  </tr>
-  <tr>
-    <td>Weight value</td>
-    <td colspan="3">1.15</td>
-  </tr>
-</tbody>
-</table>

@@ -3,73 +3,19 @@
 draft = false
 title = 'Nights'
 cover = "/img/chr/nights.png"
-tags = ["Character", "Fly Type", "Top Speed", "Lightweight", "Daze"]
+tags = ["Character", "Fly Type", "Boost", "Lightweight", "Daze"]
+archetype = "Boost"
 description = "Dreams come true."
 showFullContent = false
 +++
 
-## Details
+## Character Specific Details
 
-Character Details         |  
+Info                      |Specific details
 --------------------------|---------
-Shortcut type (Type Skill)|Fly Type      
-Archetype                 |Top Speed     
+Shortcut type (Type Skill)|Fly Type
+Weight                    |0.9, Lightweight
+Attack Type               |Basic at level 1, Spinout at level 2, Daze at level 3 (90 frames)
+Attack Range              |2.5 range
 Usage restrictions        |None
 Gear restrictions         |None
-
-## Stats
-
-<table><thead>
-  <tr>
-    <th>Character stats</th>
-    <th>Lvl 1</th>
-    <th>Lvl 2</th>
-    <th>Lvl 3</th>
-  </tr></thead>
-<tbody>
-  <tr>
-    <td>Top speed bonus</td>
-    <td colspan="3">+3</td>
-  </tr>
-  <tr>
-    <td>Acceleration bonus</td>
-    <td>+15%</td>
-    <td>+25%</td>
-    <td>+35%</td>
-  </tr>
-  <tr>
-    <td>Deceleration bonus</td>
-    <td colspan="3">-1%</td>
-  </tr>
-  <tr>
-    <td>Drift bonus</td>
-    <td colspan="3">None</td>
-  </tr>
-  <tr>
-    <td>Boost duration bonus</td>
-    <td colspan="3">+30</td>
-  </tr>
-  <tr>
-    <td>Boost speed bonus</td>
-    <td colspan="3">None</td>
-  </tr>
-  <tr>
-    <td>Boost Chain Modifier (BCM)</td>
-    <td colspan="3">None</td>
-  </tr>
-  <tr>
-    <td>Attack Type</td>
-    <td>Basic</td>
-    <td>Spinout</td>
-    <td>Daze<br>(150 frames)</td>
-  </tr>
-  <tr>
-    <td>Attack range</td>
-    <td colspan="3">3</td>
-  </tr>
-  <tr>
-    <td>Weight value</td>
-    <td colspan="3">0.85</td>
-  </tr>
-</tbody>
-</table>

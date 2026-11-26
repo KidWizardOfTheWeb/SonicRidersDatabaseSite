@@ -3,77 +3,19 @@
 draft = false
 title = 'Rouge the Bat'
 cover = "/img/chr/rouge.png"
-tags = ["Character", "Fly Type", "Boost", "Heavyweight", "Shock"]
+tags = ["Character", "Fly Type", "Combat", "Heavyweight", "Shock"]
+archetype = "Combat"
 description = "Cunning jewel thief."
 showFullContent = false
 +++
 
-## Details
+## Character Specific Details
 
-Character Details         |  
+Info                      |Specific details
 --------------------------|---------
-Shortcut type (Type Skill)|Fly Type      
-Archetype                 |Boost     
-Archetype Abilities       |Boost Retention
+Shortcut type (Type Skill)|Fly Type
+Weight                    |1.24, Heavyweight
+Attack Type               |Basic at level 1, Spinout at level 2, Shock at level 3 (90 stun frames)
+Attack Range              |3 range
 Usage restrictions        |None
 Gear restrictions         |None
-
-## Stats
-
-<table><thead>
-  <tr>
-    <th>Character stats</th>
-    <th>Lvl 1</th>
-    <th>Lvl 2</th>
-    <th>Lvl 3</th>
-  </tr></thead>
-<tbody>
-  <tr>
-    <td>Top speed bonus</td>
-    <td colspan="3">-7</td>
-  </tr>
-  <tr>
-    <td>Acceleration bonus</td>
-    <td colspan="3">None</td>
-  </tr>
-  <tr>
-    <td>Deceleration bonus</td>
-    <td colspan="3">None</td>
-  </tr>
-  <tr>
-    <td>Drift bonus</td>
-    <td colspan="3">None</td>
-  </tr>
-  <tr>
-    <td>Boost duration bonus</td>
-    <td colspan="3">None</td>
-  </tr>
-  <tr>
-    <td>Boost speed bonus</td>
-    <td>+1</td>
-    <td>+2</td>
-    <td>+3</td>
-  </tr>
-  <tr>
-    <td>Boost Acceleration</td>
-    <td colspan="3">+375%</td>
-  </tr>
-  <tr>
-    <td>Boost Chain Modifier (BCM)</td>
-    <td colspan="3">None</td>
-  </tr>
-  <tr>
-    <td>Attack Type</td>
-    <td>Basic</td>
-    <td>Spinout</td>
-    <td>Shock<br>(150 stun frames)</td>
-  </tr>
-  <tr>
-    <td>Attack range</td>
-    <td colspan="3">3</td>
-  </tr>
-  <tr>
-    <td>Weight value</td>
-    <td colspan="3">1.3</td>
-  </tr>
-</tbody></table>

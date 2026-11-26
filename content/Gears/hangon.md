@@ -42,13 +42,6 @@ abilities = [
 
 A high-maintennance gear, based on Daytona USA's gear shifting mechanic. Shift your current gear level based on the situation to take advantage of different speeds, proportional to your ring drain.
 
-Info                  | Specific details
-----------------------|----------------
-Fuel type             |{{< stat "fuel_type" >}}
-Gear archetype        |{{< stat "archetype" >}}
-Special flags         |{{< stat "flags" >}}
-Mechanics             |{{< stat "abilities" >}}
-
 ## Manual Transmission System
 Hang-On's claim to fame is it's *Manual Transmission System*. Instead of leveling up through the race based on laps or ring count, you can shift Hang-On's level from 1 to 3 using the D-Pad.
 

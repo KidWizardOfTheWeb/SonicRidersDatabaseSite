@@ -11,6 +11,7 @@ readingTime = false
 hideComments = true
 [stats]
 fuel_type = "Air"
+usage_restriction = "Only typed characters can use this"
 archetype = ["Standard"]
 top_speed = [172, 185, 198]
 acceleration = "+0"
@@ -40,11 +41,3 @@ abilities = [
 Placeholder
 
 Placeholder
-
-Info                  | Specific details
-----------------------|----------------
-Fuel type             |{{< stat "fuel_type" >}}
-Gear archetype        |{{< stat "archetype" >}}
-Special flags         |{{< stat "flags" >}}
-Mechanics             |{{< stat "abilities" >}}
-Usage Restriction     |Only typed characters can use this

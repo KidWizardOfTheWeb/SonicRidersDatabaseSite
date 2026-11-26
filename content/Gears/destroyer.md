@@ -11,6 +11,7 @@ readingTime = false
 hideComments = true
 [stats]
 fuel_type = "Air"
+usage_restriction = "Only typed characters can use this"
 archetype = ["Standard", "Type Granting"]
 top_speed = [167, 180, 193]
 acceleration = "+0"
@@ -38,14 +39,6 @@ abilities = [
 
 Break through the compeition with Destroyer! Forgo some top speed and increase your weight in order to gain the power type in addition to your character's base type.
 Picking Destroyer on a character who is already power type will gain extra speed from power type objects.  
-
-Info                  | Specific details
-----------------------|----------------
-Fuel type             |{{< stat "fuel_type" >}}
-Gear archetype        |{{< stat "archetype" >}}
-Special flags         |{{< stat "flags" >}}
-Mechanics             |{{< stat "abilities" >}}
-Usage Restriction     |Only typed characters can use this
 
 Destroyer is suited for high boosting, having a higher than normal boost speed, with lower top speed and heavier weight. Use this in conjunction with the air gained from power objects to blow past your competition.  
 

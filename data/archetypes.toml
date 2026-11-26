@@ -1,0 +1,144 @@
+# Archetype effects, transcribed from content/Glossary/archetype.md.
+#
+# A character page names its archetype in front matter (`archetype = "Late Booster"`);
+# layouts/partials/archetype-details.html looks it up here and prints the effects as a
+# short list on that character's page. Only the stats an archetype actually changes are
+# listed, so an archetype that ignores drift or top speed never produces an empty row.
+#
+#   name             display name, matched against the page's front-matter value
+#   aka              other spellings a page may use for the same archetype
+#   glossary_anchor  heading id on /glossary/archetype/ that the name links to
+#   summary          one line on what the archetype is for
+#   note             optional caveat printed under the effect list
+#   effects.stat     the stat or rule the archetype touches
+#   effects.value    the number or rule itself
+#   effects.when     optional scope: which levels, or what triggers it
+
+[[archetypes]]
+name = "Combat"
+summary = "An archetype suited for player interaction."
+effects = [
+  { stat = "Boost duration", value = "+70 frames", when = "at Levels 1 and 2" },
+  { stat = "Attack range", value = "+0.5", when = "at Level 3" },
+  { stat = "Stamina damage", value = "2 tallies", when = "when landing a hit" },
+]
+
+[[archetypes]]
+name = "Late Booster"
+summary = "An archetype focused on long boost duration."
+effects = [
+  { stat = "Boost duration", value = "+60 frames", when = "at Levels 2 and 3" },
+  { stat = "Acceleration", value = "+275%", when = "when boosting" },
+]
+
+[[archetypes]]
+name = "Top Speed"
+summary = "The highest top speed of any archetype, with acceleration that climbs each level."
+effects = [
+  { stat = "Top speed", value = "+10" },
+  { stat = "Boost duration", value = "+30 frames", when = "at all levels" },
+  { stat = "Acceleration", value = "+15% / +25% / +35%", when = "at Levels 1 / 2 / 3" },
+]
+
+[[archetypes]]
+name = "Drift"
+summary = "An archetype focused on drifting."
+effects = [
+  { stat = "Drift cap", value = "+15" },
+  { stat = "Drift cost", value = "-5%" },
+]
+
+[[archetypes]]
+name = "All-Rounder"
+aka = ["All-Round"]
+summary = "A little of everything: boost duration, top speed and drift cap."
+effects = [
+  { stat = "Boost duration", value = "+20 frames", when = "at all levels" },
+  { stat = "Top speed", value = "+5" },
+  { stat = "Drift cap", value = "+10" },
+]
+
+[[archetypes]]
+name = "Trickster"
+summary = "An archetype built around tricks."
+effects = [
+  { stat = "Trick rotation", value = "Faster", when = "when above normal jump charge" },
+  { stat = "L-Cancel window", value = "+2 frames leniency" },
+  { stat = "Landing speed", value = "+8 landing speed", when = "when overtricking" },
+]
+
+[[archetypes]]
+name = "Boost"
+summary = "An archetype focused on maintaining boosts."
+note = "Boost time is still lost on a C-rank ramp landing, or when the ramp is left without releasing A."
+effects = [
+  { stat = "Acceleration", value = "+375%", when = "when boosting" },
+  { stat = "Boost retention", value = "Retained", when = "when jumping, using type shortcuts, jumping off ramps or dropping tornados" },
+]
+
+[[archetypes]]
+name = "Collector"
+summary = "Turns stray rings into speed."
+effects = [
+  { stat = "Speed", value = "+3", when = "when collecting a stray ring" },
+]
+
+[[archetypes]]
+name = "Deceleration"
+aka = ["Decelerator", "Decel"]
+glossary_anchor = "deceleration-decel"
+summary = "An archetype that focuses on holding speed for longer."
+effects = [
+  { stat = "Boost duration", value = "+15 frames", when = "at all levels" },
+  { stat = "Deceleration", value = "-2%", when = "when boosting" },
+]
+
+[[archetypes]]
+name = "Omni-Rounder"
+glossary_anchor = "omni-rounder"
+summary = "Exclusive to E-10000G: the largest boost-duration bonus of any archetype, plus top speed and drift cap."
+effects = [
+  { stat = "Boost duration", value = "+70 frames", when = "at all levels" },
+  { stat = "Top speed", value = "+10" },
+  { stat = "Drift cap", value = "+15" },
+]
+
+[[archetypes]]
+name = "Gizoid"
+aka = ["Wildcard"]
+glossary_anchor = "gizoid"
+summary = "Exclusive to Emerl: copies a rival's type and gains charges from interactions."
+effects = [
+  { stat = "Boost duration", value = "+20 frames", when = "at all levels" },
+  { stat = "Top speed", value = "+5" },
+  { stat = "Drift cap", value = "+10" },
+  { stat = "Type", value = "Copies the opponent's type", when = "when interacting with players" },
+  { stat = "Charges", value = "More per level", when = "when interacting with players" },
+]
+
+[[archetypes]]
+name = "Omni-Rounder V2"
+aka = ["Omni-Rounder v2"]
+glossary_anchor = "omni-rounder-v2"
+summary = "Exclusive to Gemerl: trick-focused, with boost retention and the strongest boost acceleration."
+note = "Boost time is still lost on a C-rank ramp landing, or when the ramp is left without releasing A."
+effects = [
+  { stat = "Trick rotation", value = "Faster", when = "when above normal jump charge" },
+  { stat = "L-Cancel window", value = "+2 frames leniency" },
+  { stat = "Landing speed", value = "+8 landing speed", when = "when overtricking" },
+  { stat = "Boost duration", value = "Retained", when = "when jumping, using type shortcuts, jumping off ramps or dropping tornados" },
+  { stat = "Acceleration", value = "+417%", when = "when boosting" },
+]
+
+[[archetypes]]
+name = "Viper"
+summary = "Exclusive to Honey: landing hits powers her up for a limited time."
+effects = [
+  { stat = "Boost duration", value = "+70 frames", when = "at Levels 1 and 2" },
+  { stat = "Boost chain modifier", value = "+2%" },
+  { stat = "Air boxes", value = "+5% extra air", when = "when using Fuelmire" },
+  { stat = "Attack range", value = "+0.5", when = "at Level 3" },
+  { stat = "Stamina damage", value = "2 tallies", when = "when landing a hit" },
+  { stat = "Boost duration", value = "+20 frames", when = "when landing a hit at level 3" },
+  { stat = "Boost chain modifier", value = "+2%", when = "when landing a hit" },
+]

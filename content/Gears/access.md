@@ -11,6 +11,7 @@ readingTime = false
 hideComments = true
 [stats]
 fuel_type = "Air"
+usage_restriction = "Only typed characters can use this"
 archetype = ["Standard", "Type Granting"]
 top_speed = [185, 198, 211]
 acceleration = "+0"
@@ -38,14 +39,6 @@ abilities = [
 
 Even without wings, you can still fly with the Access gear! Trade some stats for the ability to grant your rider fly type in addition to their base type.  
 Picking Access on a character who is already fly type will gain extra speed from fly type shortcuts.  
-
-Info                  | Specific details
-----------------------|----------------
-Fuel type             |{{< stat "fuel_type" >}}
-Gear archetype        |{{< stat "archetype" >}}
-Special flags         |{{< stat "flags" >}}
-Mechanics             |{{< stat "abilities" >}}
-Usage Restriction     |Only typed characters can use this
 
 Access is suited for cruising with higher top speed and acceleration, excelling on stages with long straightaways and giving some extra speed to your flight capabilities.  
 

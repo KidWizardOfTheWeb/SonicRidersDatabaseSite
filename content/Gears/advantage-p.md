@@ -38,13 +38,6 @@ abilities = [
 
 Placeholder
 
-Info                  | Specific details
-----------------------|----------------
-Fuel type             |{{< stat "fuel_type" >}}
-Gear archetype        |{{< stat "archetype" >}}
-Special flags         |{{< stat "flags" >}}
-Mechanics             |{{< stat "abilities" >}}
-
 T.O.P. - Unique to Advantage-P, T.O.P. (Tactical Offensive Position) grants stat boosts while your air gauge is at a certain range. On the start line, press a D-pad to apply a position:
   D-Pad left: Position 1 (0% - 40% air)
   D-Pad up: Position 2 (33% - 66% air)

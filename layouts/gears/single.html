@@ -66,6 +66,7 @@
 {{ end }}
 
 {{ define "main" }}
+<link rel="stylesheet" href="{{ "css/detail-panel.css" | relURL }}?v={{ (os.Stat "static/css/detail-panel.css").ModTime.Unix }}">
 <article class="post">
   <h1 class="post-title">{{ .Title }}</h1>
 
@@ -80,6 +81,14 @@
       {{ end }}
     </span>
   {{ end }}
+
+  {{/* The gear's render and its details belong together at the top of the
+       page, the way a character's portrait sits beside its archetype; the
+       stylesheet puts them side by side when there is room. */}}
+  <div class="detail-top detail-top--gear">
+    {{ partial "cover.html" . }}
+    {{ partial "gear-details.html" . }}
+  </div>
 
   <div class="post-content">
     {{- with .Content -}}

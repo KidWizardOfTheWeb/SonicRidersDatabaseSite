@@ -46,13 +46,6 @@ Placeholder
 
 Placeholder
 
-Info                  | Specific details
-----------------------|----------------
-Fuel type             |{{< stat "fuel_type" >}}
-Gear archetype        |{{< stat "archetype" >}}
-Special flags         |{{< stat "flags" >}}
-Mechanics             |{{< stat "abilities" >}}
-
 Gear stats                 |LVL 2
 ---------------------------|---------|
 Top speed                  |{{< stat "top_speed" >}}|

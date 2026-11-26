@@ -4,76 +4,18 @@ draft = false
 title = 'Blaze the Cat'
 cover = "/img/chr/blaze.png"
 tags = ["Character", "Speed Type", "Trickster", "Midweight", "Shock"]
+archetype = "Trickster"
 description = "Power of the flames."
 showFullContent = false
 +++
 
-## Details
+## Character Specific Details
 
-Character Details         |  
+Info                      |Specific details
 --------------------------|---------
-Shortcut type (Type Skill)|Speed Type      
-Archetype                 |Trickster      
-Archetype abilities       |Afterburner, increased trick speed past max jump charge
+Shortcut type (Type Skill)|Speed Type
+Weight                    |1.05, Midweight
+Attack Type               |Basic at level 1, Spinout at level 2, Shock at level 3 (90 stun frames)
+Attack Range              |3 range
 Usage restrictions        |None
 Gear restrictions         |None
-
-## Stats
-
-<table><thead>
-  <tr>
-    <th>Character stats</th>
-    <th>Lvl 1</th>
-    <th>Lvl 2</th>
-    <th>Lvl 3</th>
-  </tr></thead>
-<tbody>
-  <tr>
-    <td>Top speed bonus</td>
-    <td colspan="3">None</td>
-  </tr>
-  <tr>
-    <td>Acceleration bonus</td>
-    <td colspan="3">None</td>
-  </tr>
-  <tr>
-    <td>Deceleration bonus</td>
-    <td colspan="3">None</td>
-  </tr>
-  <tr>
-    <td>Drift bonus</td>
-    <td colspan="3">None</td>
-  </tr>
-  <tr>
-    <td>Boost duration bonus</td>
-    <td colspan="3">None</td>
-  </tr>
-  <tr>
-    <td>Boost speed bonus</td>
-    <td colspan="3">None</td>
-  </tr>
-  <tr>
-    <td>Boost Chain Modifier (BCM)</td>
-    <td colspan="3">None</td>
-  </tr>
-  <tr>
-    <td>Fastfall cost</td>
-    <td colspan="3">-75%</td>
-  </tr>
-  <tr>
-    <td>Attack Type</td>
-    <td>Basic</td>
-    <td>Spinout</td>
-    <td>Shock<br>(80 stun frames)</td>
-  </tr>
-  <tr>
-    <td>Attack range</td>
-    <td colspan="3">3</td>
-  </tr>
-  <tr>
-    <td>Weight value</td>
-    <td colspan="3">1.05</td>
-  </tr>
-</tbody>
-</table>
-

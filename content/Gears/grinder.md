@@ -11,6 +11,7 @@ readingTime = false
 hideComments = true
 [stats]
 fuel_type = "Air"
+usage_restriction = "Only typed characters can use this"
 archetype = ["Standard", "Type Granting"]
 top_speed = [162, 175, 188]
 acceleration = "+0"
@@ -38,14 +39,6 @@ abilities = [
 
 Style on your opponents with Grinder! Specialize in drifting and rail grinding to gain the speed type in addition to your character's base type.
 Picking Grinder on a character who is already speed type will gain extra speed from speed type rails.  
-
-Info                  | Specific details
-----------------------|----------------
-Fuel type             |{{< stat "fuel_type" >}}
-Gear archetype        |{{< stat "archetype" >}}
-Special flags         |{{< stat "flags" >}}
-Mechanics             |{{< stat "abilities" >}}
-Usage Restriction     |Only typed characters can use this
 
 Grinder is suited for drifting, boasting an increased drift speed, cap, and charge, but lower top speed and boost potential. Combine this with the natural high speeds coming off of grind rails to leverage breakneck burst speed and overwhelm your other racers.  
 
