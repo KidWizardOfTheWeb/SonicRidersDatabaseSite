@@ -28,7 +28,7 @@ drift_dash = ["+50", "+80", "+100"]
 weight = "-0.35"
 flags = [
   "No speed loss while turning",
-  "No speed loss while charging jump"
+  "[No speed loss while charging jump](/glossary/nslojc/)"
 ]
 abilities = [
   "Low traction",

@@ -29,7 +29,7 @@ drift_dash = ["+100"]
 weight = "0"
 flags = [
   "Starts with 30 rings",
-  "Cannot use pits",
+  "Cannot use [pits](/glossary/air-pit/)",
 ]
 abilities = [
   "Speed/Fly/Power Type",

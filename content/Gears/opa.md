@@ -27,12 +27,12 @@ drift_cap = ["250", "260", "270"]
 drift_dash = ["+50", "+80", "+100"]
 weight = "-0.2"
 flags = [
-  "No speed loss while charging jump"
+  "[No speed loss while charging jump](/glossary/nslojc/)"
 ]
 abilities = [
   "Boost Control",
   "Powerful attack at every level",
-  "Halved boost duration"
+  "Halved [boost duration](/glossary/boost-duration/)"
 ]
 +++
 

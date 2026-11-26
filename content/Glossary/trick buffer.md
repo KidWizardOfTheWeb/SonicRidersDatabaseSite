@@ -4,6 +4,7 @@ draft = false
 title = 'Trick Buffer'
 #description = " "
 showFullContent = false
+see_also = ["Tricking", "Ramps", "Jump Charge"]
 +++
 
 

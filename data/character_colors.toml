@@ -1,0 +1,190 @@
+# Names match whole words and longest first
+# Colors based off HUD color from the game
+
+[[character]]
+name = ["Speed Type"]
+color = "#0083FF"
+
+[[character]]
+name = ["Sonic", "Extreme Riders Sonic"]
+color = "#5A7AFF"
+
+[[character]]
+name = ["Tails", "Extreme Riders Tails", "Super Tails"]
+color = "#d2c864"
+
+[[character]]
+name = ["Knuckles", "Sir Gawain"]
+color = "#aa2828"
+
+[[character]]
+name = "Super Knuckles"
+color = "#F372F8"
+
+[[character]]
+name = ["Amy", "Extreme Riders Amy", "Speed Amy"]
+color = "#d22064"
+
+[[character]]
+name = ["Jet", "Sir Lamorak"]
+color = "#00c800"
+
+[[character]]
+name = "Storm"
+color = "#808080"
+
+[[character]]
+name = "Wave"
+color = "#d240d2"
+
+[[character]]
+name = ["Eggman", "Dr. Eggman"]
+color = "#aa2020"
+
+[[character]]
+name = "Cream"
+color = "#ffffc8"
+
+[[character]]
+name = "Rouge"
+color = "#8000c8"
+
+[[character]]
+name = ["Shadow", "Super Shadow", "Sir Lancelot"]
+color = "#404040"
+
+[[character]]
+name = "Super Sonic"
+color = "#FFEF4E"
+
+[[character]]
+name = "Nights"
+color = "#a448e4"
+
+[[character]]
+name = "AiAi"
+color = "#a4602a"
+
+[[character]]
+name = "Ulala"
+color = "#cd48a6"
+
+[[character]]
+name = "E10G"
+color = "#4e8f1e"
+
+[[character]]
+name = ["E10R", "Mighty", "E10000R", "E-10000R"]
+color = "#cf4731"
+
+[[character]]
+name = ["E10B", "E10000B", "E-10000B"]
+color = "#2c35e8"
+
+[[character]]
+name = ["Silver", "Sir Galahad"]
+color = "#ebebeb"
+
+[[character]]
+name = ["Metal Sonic", "Neo Metal Sonic", "Metal Sonic (No scarf)"]
+color = "#1239b8"
+
+[[character]]
+name = "Emerl"
+color = "#bd9322"
+
+[[character]]
+name = ["Blaze", "Sir Percival"]
+color = "#ac7ff5"
+
+[[character]]
+name = "Chaos 0"
+color = "#5ecfff"
+
+[[character]]
+name = "Tikal"
+color = "#ff8138"
+
+[[character]]
+name = ["Miku", "Hatsune Miku", "Sonic Miku"]
+color = "#00ffe5"
+
+[[character]]
+name = "Cosmo"
+color = "#63b452"
+
+[[character]]
+name = "Espio"
+color = "#dc1cda"
+
+[[character]]
+name = ["Charmy", "Ristar"]
+color = "#ebc023"
+
+[[character]]
+name = "Vector"
+color = "#276611"
+
+[[character]]
+name = "Surge"
+color = "#94ff31"
+
+[[character]]
+name = "Zazz"
+color = "#ff61fc"
+
+[[character]]
+name = "Gemerl"
+color = "#858585"
+
+[[character]]
+name = "Honey"
+color = "#ffb829"
+
+[[character]]
+name = "Perfect Nazo"
+color = "#471394"
+
+[[character]]
+name = "Dark Sonic"
+color = "#101010"
+
+[[character]]
+name = "Hyper Sonic"
+color = "#c0c0c0"
+
+[[character]]
+name = ["Excalibur Sonic", "Excalibur"]
+color = "#ffcf0d"
+
+[[character]]
+name = "Seelkadoom"
+color = "#01056b"
+
+[[character]]
+name = "Jackle"
+color = "#ff5d00"
+
+[[character]]
+name = "SK8 Blaze"
+color = "#b452ff"
+
+[[character]]
+name = "Jet Set Sonic"
+color = "#8bff17"
+
+[[character]]
+name = ["E10Y", "E10000Y", "E-10000Y"]
+color = "#ffdc0f"
+
+[[character]]
+name = "Reala"
+color = "#4a0015"
+
+[[character]]
+name = "GonGon"
+color = "#210d00"
+
+[[character]]
+name = "Ray"
+color = "#f7da34"

@@ -1,54 +1,43 @@
 +++
 #date = '2026-01-08T21:38:43-05:00'
 draft = false
-title = 'EX Load'
+title = 'EX-Load'
 #description = " "
 showFullContent = false
+see_also = ["Character Archetypes", "Public Test Release Mode", "Level Up"]
 +++
 
 
-While on the character select screen, if you move the C-Stick while selecting a character/gear, you will get a different version of said character/gear changing their appearance only (cosmetic), or changes their fundamental gameplay (gameplay-altering). The current list of EX Loads are: 
-- Super Sonic into Perfect Nazo (Cosmetic)
-- Super Sonic into Hyper Sonic (Gameplay-altering, Gear)
-- Super Sonic into Dark Sonic (Cosmetic)
-- Super Sonic into Excaliber (Gameplay-altering, Gear)
-- Sonic into Super Sonic (Gameplay-altering, No Archetype Character)
-- Sonic into Extreme Riders Sonic (Cosmetic)
-- Sonic into Jet Set Sonic (Cosmetic)
-- Tails into Extreme Riders Tails (Cosmetic)
-- Tails into Ray (Gameplay-altering, All-Round Archetype Character)
-- Knuckles into Sir Gawain (Cosmetic)
-- Knuckles into Mighty (Gameplay-altering, Late Booster Archetype Character)
-- Amy into Extreme Riders Amy (Cosmetic)
-- Amy into Speed Amy (Gameplay-altering, Speed type instead of power)
-- Jet into Sir Lamorak (Cosmetic)
-- Shadow into Sir Lancelot (Cosmetic)
-- Shadow into Seelkadoom (Cosmetic)
-- Nights into Jackle (Cosmetic)
-- Nights into Reala (Gameplay-altering, Mid Weight)
-- AiAi into GonGon (Gameplay-altering, All-Round Archetype Character)
-- E10R/E10B/E10Y (Grants Power/Speed/Fly types)
-- Metal Sonic into Neo Metal Sonic (Cosmetic)
-- Metal Sonic with No Scarf (Cosmetic)
-- Blaze into Sir Percival (Cosmetic)
-- Blaze into SK8 Blaze (Cosmetic)
-- Hatsune Miku into Sonic Miku (Cosmetic)
+While on the character select screen, if you press L or move the C-Stick while selecting a character/gear, you will get a different version of said character/gear changing their appearance only (cosmetic), or changes their fundamental gameplay (gameplay-altering). The current list of EX Loads is split by which of the two it is, and each is written as the EX Load over the character it replaces.
 
+## Cosmetic
 
+- **Perfect Nazo** over Super Sonic (Gear)
+- **Dark Sonic** over Super Sonic (Gear)
+- **Extreme Riders Sonic** over Sonic
+- **Jet Set Sonic** over Sonic
+- **Extreme Riders Tails** over Tails
+- **Sir Gawain** over Knuckles
+- **Extreme Riders Amy** over Amy
+- **Sir Lamorak** over Jet
+- **Sir Lancelot** over Shadow
+- **Seelkadoom** over Shadow
+- **Reala** over Nights
+- **Jackle** over Nights
+- **Neo Metal Sonic** over Metal Sonic
+- **Metal Sonic (No scarf)** over Metal Sonic
+- **Sir Percival** over Blaze
+- **SK8 Blaze** over Blaze
+- **Sonic Miku** over Hatsune Miku
 
+## Gameplay-altering
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+- **Hyper Sonic** over Super Sonic (Gear)
+- **Excalibur** over Super Sonic (Gear)
+- **Super Sonic** over Sonic (No Archetype)
+- **Ray** over Tails (All-Round Archetype)
+- **Mighty** over Knuckles (Late Booster Archetype)
+- **Speed Amy** over Amy ([Speed type](/glossary/type/) instead of power)
+- **GonGon** over AiAi (All-Round Archetype)
+- **E10B** over E10R ([Speed type](/glossary/type/) instead of power)
+- **E10Y** over E10R ([Fly type](/glossary/type/) instead of power)

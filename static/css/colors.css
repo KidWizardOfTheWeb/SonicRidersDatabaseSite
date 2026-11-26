@@ -1,0 +1,20 @@
+/* Named colours for prose, used by the color shortcode:
+     {{< color accent >}}text{{< /color >}}
+   Values follow the theme's own variables so a word stays in step with the
+   rest of the page. Add a class here and its name to the palette list in
+   layouts/shortcodes/color.html. */
+.word-accent {
+  color: var(--accent, #eec35e);
+}
+
+.word-cyan {
+  color: #1ba39c;
+}
+
+.word-purple {
+  color: #b78bfa;
+}
+
+.word-muted {
+  color: color-mix(in srgb, var(--foreground, #eceae5) 55%, transparent);
+}

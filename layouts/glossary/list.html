@@ -1,0 +1,83 @@
+{{ define "main" }}
+{{/* Glossary index: every term on one page, grouped A–Z, with a search box that
+     matches titles and definitions. Each term keeps its own page so existing
+     direct links and anchors still work. */}}
+<link rel="stylesheet" href="{{ "css/glossary.css" | relURL }}?v={{ (os.Stat "static/css/glossary.css").ModTime.Unix }}">
+
+{{ $all := .Pages.ByTitle }}
+{{ $letters := slice }}
+{{ $byLetter := dict }}
+{{ range $all }}
+  {{ $letter := upper (substr .Title 0 1) }}
+  {{ $bucket := index $byLetter $letter | default slice }}
+  {{ $byLetter = merge $byLetter (dict $letter ($bucket | append .)) }}
+  {{ if not (in $letters $letter) }}{{ $letters = $letters | append $letter }}{{ end }}
+{{ end }}
+{{ $letters = sort $letters }}
+
+<div class="gloss" data-glossary>
+  <h1 class="post-title">{{ .Title }}</h1>
+
+  {{ with .Content }}<div class="gloss-intro">{{ . }}</div>{{ end }}
+
+  <div class="gloss-toolbar">
+    <label class="gloss-search" for="glossarySearch">
+      <span class="gloss-search__label">Search</span>
+      <input type="search" id="glossarySearch" class="gloss-search__input" autocomplete="off" spellcheck="false"
+             placeholder="Type a term, or a word from a definition — {{ len $all }} entries">
+    </label>
+    <button type="button" id="glossaryClear" class="gloss-clear" hidden>Clear</button>
+    <span id="glossaryCount" class="gloss-count">{{ len $all }} terms</span>
+  </div>
+
+  <div class="gloss-layout">
+    <nav class="gloss-toc" aria-label="All terms">
+      {{ range $letter := $letters }}
+        <div class="gloss-toc__group">
+          <p class="gloss-toc__letter">{{ $letter }}</p>
+          <ul class="gloss-toc__items">
+            {{ range $terms := index $byLetter $letter }}
+              {{/* safeURL keeps terms whose id contains a slash ("CPU Mode/Autopilot")
+                   as a literal fragment instead of an escaped one. */}}
+              <li><a class="gloss-toc__link" href="{{ printf "#%s" (.Title | urlize) | safeURL }}">{{ .Title }}</a></li>
+            {{ end }}
+          </ul>
+        </div>
+      {{ end }}
+    </nav>
+
+    <div class="gloss-list">
+      <p id="glossaryEmpty" class="gloss-empty" hidden>No terms match that search.</p>
+
+      {{ range $letter := $letters }}
+        {{ $terms := index $byLetter $letter }}
+        <section class="gloss-group" id="letter-{{ $letter }}" data-letter="{{ $letter }}">
+          <h2 class="gloss-group__title">{{ $letter }}</h2>
+          {{ range $terms }}
+            <article class="gloss-entry" id="{{ .Title | urlize }}" data-url="{{ .RelPermalink }}">
+              <h3 class="gloss-entry__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+              {{ with .Params.aka }}<p class="gloss-entry__aka"><span class="gloss-entry__aka-label">Also known as</span>{{ range $i, $a := . }}{{ if $i }}<span class="gloss-entry__aka-sep">·</span>{{ end }}<span class="gloss-entry__aka-term">{{ $a }}</span>{{ end }}</p>{{ end }}
+              {{/* Markers for terms that describe a specific game mechanic rather
+                   than a general concept: `special_flag = true` and
+                   `gear_ability = true` in the front matter. They sit in the
+                   same slot as the alternate names, above the definition. */}}
+              {{ $flags := slice }}
+              {{ if .Params.special_flag }}{{ $flags = $flags | append "Special Flag" }}{{ end }}
+              {{ if .Params.gear_ability }}{{ $flags = $flags | append "Gear Ability" }}{{ end }}
+              {{ with $flags }}<p class="gloss-entry__flags">{{ range . }}<span class="gloss-flag">{{ . }}</span>{{ end }}</p>{{ end }}
+              {{/* Sub-headings inside a definition ("## Drift" under Character
+                   Archetypes) would otherwise take the id the rail link uses
+                   for that term, and the browser jumps to whichever comes
+                   first on the page. The ids go: the term card keeps its own. */}}
+              <div class="gloss-entry__body">{{ .Content | partial "character-colors.html" | replaceRE "(<h[1-6]) id=\"[^\"]*\"" "$1" | safeHTML }}</div>
+              {{ partial "glossary-seealso.html" . }}
+            </article>
+          {{ end }}
+        </section>
+      {{ end }}
+    </div>
+  </div>
+</div>
+
+<script src="{{ "js/glossary.js" | relURL }}?v={{ (os.Stat "static/js/glossary.js").ModTime.Unix }}" defer></script>
+{{ end }}

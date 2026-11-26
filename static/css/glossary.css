@@ -1,0 +1,550 @@
+/* Glossary index: searchable A–Z list of terms. Colours come from the theme's
+   variables so the page follows the rest of the site. */
+.gloss {
+  --gloss-accent: var(--theme-color, #1ba39c);
+  --gloss-line: var(--border-color, rgba(255, 255, 255, 0.18));
+}
+
+/* A jump on this page lands on a term card in a dense list, not on a heading
+   with a paragraph under it, so the site-wide fifth-of-the-window offset would
+   leave the card well down the page with another term's text above it. Here
+   the offset only has to clear the sticky search bar, which puts the card the
+   reader picked directly under it. */
+/* Only the index scrolls to term cards under a sticky toolbar; term pages keep
+   the site-wide offset for their own headings. */
+html:has([data-glossary]) {
+  --anchor-offset: 96px;
+}
+
+/* Search stays reachable while scrolling a long list of definitions. */
+.gloss-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+  padding: 12px 0;
+  background: var(--background, #1a170f);
+  border-bottom: 1px solid var(--gloss-line);
+}
+
+.gloss-search {
+  flex: 1 1 280px;
+  display: block;
+  margin: 0;
+}
+
+/* The visible label would only repeat the placeholder, so it stays for
+   screen readers. */
+.gloss-search__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.gloss-search__input {
+  width: 100%;
+  margin: 0;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 4px;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  box-sizing: border-box;
+}
+
+.gloss-search__input::placeholder {
+  color: rgba(255, 255, 255, 0.62);
+  opacity: 1;
+}
+
+.gloss-search__input:focus {
+  border-color: var(--gloss-accent);
+  background: rgba(255, 255, 255, 0.10);
+  outline: none;
+}
+
+/* Chrome's own clear affordance would sit next to the explicit button. */
+.gloss-search__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.gloss-clear {
+  padding: 11px 14px;
+  background: transparent;
+  border: 1px solid var(--gloss-line);
+  color: inherit;
+  font-family: monospace;
+  font-size: 13px;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.gloss-clear:hover,
+.gloss-clear:focus-visible {
+  border-color: var(--gloss-accent);
+  color: var(--gloss-accent);
+}
+
+.gloss-count {
+  font-family: monospace;
+  font-size: 12px;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+/* Layout: a rail listing every term on the left, the definitions on the
+   right. The rail stays in view while the list scrolls. */
+.gloss-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.gloss-list {
+  min-width: 0;
+}
+
+.gloss-toc {
+  position: sticky;
+  top: 88px;
+  max-height: calc(100vh - 104px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 8px;
+  border-right: 1px solid var(--gloss-line);
+  font-family: monospace;
+  font-size: 12.5px;
+  scrollbar-width: thin;
+}
+
+.gloss-toc__group {
+  margin: 0 0 10px;
+}
+
+.gloss-toc__letter {
+  margin: 0 0 5px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--gloss-accent);
+  color: var(--gloss-accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.gloss-toc__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gloss-toc__link {
+  display: block;
+  padding: 2px 6px;
+  border-left: 2px solid transparent;
+  border-radius: 2px;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.85;
+  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.gloss-toc__link:hover,
+.gloss-toc__link:focus-visible {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--gloss-accent);
+  opacity: 1;
+}
+
+/* The term the page last jumped to keeps a bar in the rail, so the rail shows
+   where you are as well as where you can go. */
+.gloss-toc__link.is-current {
+  border-left-color: var(--gloss-accent);
+  color: var(--gloss-accent);
+  opacity: 1;
+}
+
+/* A search narrows the rail to the terms it left in the list, so a filtered-out
+   term has to actually leave: the display rules above would otherwise beat the
+   hidden attribute the search sets. */
+.gloss-toc__group[hidden],
+.gloss-toc__link[hidden] {
+  display: none;
+}
+
+.gloss-group {
+  margin: 0 0 28px;
+}
+
+.gloss-group__title {
+  margin: 0 0 12px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--gloss-accent);
+  color: var(--gloss-accent);
+  font-size: calc(var(--font-size, 1rem) * 1.1);
+  letter-spacing: 0.08em;
+}
+
+/* Anchor offsets come from the page-wide scroll-padding-top in terminal.css,
+   which clears the sticky toolbar above the list as well. */
+.gloss-entry {
+  margin: 0 0 10px;
+  padding: 10px 14px;
+  border-left: 3px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.02);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.gloss-entry:hover,
+.gloss-entry:target {
+  border-left-color: var(--gloss-accent);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.gloss-entry__title {
+  margin: 0 0 6px;
+  /* The term is what a reader scans the list for, so it sits a step above the
+     definition rather than matching it. */
+  font-size: 1.15rem;
+  letter-spacing: 0;
+}
+
+.gloss-entry__title a {
+  color: var(--foreground, #eceae5);
+  text-decoration: none;
+  border-bottom: 1px dotted transparent;
+}
+
+.gloss-entry__title a:hover,
+.gloss-entry__title a:focus-visible {
+  color: var(--gloss-accent);
+  border-bottom-color: currentColor;
+}
+
+/* Definitions are single paragraphs or short lists; the site's global 25px
+   margins would otherwise turn each entry into a column of gaps. */
+.gloss-entry__body {
+  font-size: 0.95rem;
+  /* The site runs full-width (fullWidthTheme), so without a cap a definition
+     stretches across the whole window and the eye loses its place on the way
+     back to the next line. 76ch uses a little more of the window while the line stays short enough to follow. */
+  max-width: 76ch;
+}
+
+.gloss-entry__body > *:first-child {
+  margin-top: 0;
+}
+
+.gloss-entry__body > *:last-child {
+  margin-bottom: 0;
+}
+
+.gloss-entry__body p {
+  margin: 8px 0;
+}
+
+/* A few fused entries separate related definitions with sub-headings; they sit
+   just above body size and at the term title's size, so the card reads as
+   sections without turning into a page. */
+.gloss-entry__body h2,
+.gloss-entry__body h3 {
+  margin: 14px 0 4px;
+  font-size: 1rem;
+  letter-spacing: 0;
+  color: var(--gloss-accent);
+}
+
+.gloss-entry__body ul,
+.gloss-entry__body ol {
+  margin: 8px 0 8px 4ch;
+}
+
+.gloss-entry__body li {
+  margin: 4px 0;
+}
+
+/* Terms cross-linked from a definition read as references, not as the same
+   weight as the entry's own title. */
+.gloss-entry__body a {
+  color: var(--gloss-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.gloss-entry__body a:hover,
+.gloss-entry__body a:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+/* A cross-link whose text is a coloured character name keeps its bar, but in
+   the name's own colour: the underline would otherwise stay accent-coloured
+   under a word that is no longer accent-coloured. */
+.gloss-entry__body a:has(.chr) {
+  text-decoration: none;
+}
+
+.gloss-entry__body a .chr {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  text-decoration-color: currentColor;
+}
+
+.gloss-entry__body a:hover .chr,
+.gloss-entry__body a:focus-visible .chr {
+  text-decoration-thickness: 2px;
+}
+
+/* Alternate names a term goes by. They are part of the card's text, so the
+   search box matches them too. */
+.gloss-entry__aka {
+  margin: -2px 0 6px;
+  font-family: monospace;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.gloss-entry__aka-label {
+  margin-right: 8px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.gloss-entry__aka-sep {
+  margin: 0 6px;
+  opacity: 0.5;
+}
+
+.gloss-entry__aka-term {
+  color: var(--gloss-accent);
+}
+
+/* Front-matter markers (special_flag / gear_ability). They read as a tag on
+   the term rather than as part of its definition, so they are boxed and sit
+   in the same slot as the alternate names. */
+.gloss-entry__flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: -2px 0 8px;
+}
+
+.gloss-flag {
+  padding: 1px 8px;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gloss-accent);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  opacity: 0.85;
+}
+
+.gloss-empty {
+  margin: 18px 0;
+  font-family: monospace;
+  opacity: 0.8;
+}
+
+.gloss-intro {
+  margin: 0 0 16px;
+}
+
+@media (max-width: 760px) {
+  .gloss-search {
+    flex-basis: 100%;
+  }
+
+  /* No room for a rail beside the text on a phone: the term list moves above
+     the definitions and stops sticking. */
+  .gloss-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .gloss-toc {
+    position: static;
+    max-height: 38vh;
+    padding: 0 0 10px;
+    border-right: 0;
+    border-bottom: 1px solid var(--gloss-line);
+  }
+
+  .gloss-entry {
+    padding: 9px 11px;
+  }
+
+  /* The search box and its buttons wrap onto a second row on a phone, so the
+     sticky bar is taller and the offset has to grow with it. */
+  html:has([data-glossary]) {
+    --anchor-offset: 140px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gloss-clear,
+  .gloss-toc__link,
+  .gloss-entry {
+    transition: none;
+  }
+}
+
+/* --- Term pages ----------------------------------------------------------
+   A term opened on its own page reuses the card's metadata styles (alternate
+   names, flag markers), so the colours they expect are set here too: the
+   index defines them on `.gloss`. */
+.gloss-term {
+  --gloss-accent: var(--theme-color, #1ba39c);
+  --gloss-line: var(--border-color, rgba(255, 255, 255, 0.18));
+}
+
+.gloss-term__back {
+  margin: 0 0 10px;
+  font-family: monospace;
+  font-size: 12.5px;
+}
+
+/* A term page is read like an entry, so it keeps the same measure as the
+   definitions on the index. */
+.gloss-term .post-content {
+  max-width: 76ch;
+}
+
+.gloss-term__back a {
+  color: var(--gloss-accent);
+  text-decoration: none;
+}
+
+.gloss-term__back a:hover,
+.gloss-term__back a:focus-visible {
+  text-decoration: underline;
+}
+
+/* Cross-references read as a footnote to the definition, not as part of it. */
+.gloss-seealso {
+  max-width: 76ch;
+  margin: 14px 0 0;
+  padding: 8px 0 0;
+  border-top: 1px dashed var(--gloss-line);
+  font-family: monospace;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* On an index card the line closes the card rather than a whole page. */
+.gloss-entry .gloss-seealso {
+  margin-top: 10px;
+  padding-top: 6px;
+}
+
+.gloss-seealso__label {
+  margin-right: 8px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gloss-accent);
+  opacity: 0.85;
+}
+
+.gloss-seealso__sep {
+  margin: 0 6px;
+  opacity: 0.45;
+}
+
+.gloss-seealso a {
+  color: var(--gloss-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.gloss-seealso a:hover,
+.gloss-seealso a:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+/* Previous/next in the A–Z order the index lists terms in. */
+.gloss-pager {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 28px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--gloss-line);
+  font-family: monospace;
+  font-size: 12.5px;
+}
+
+.gloss-pager a {
+  max-width: 48%;
+  color: var(--gloss-accent);
+  text-decoration: none;
+}
+
+.gloss-pager a:hover,
+.gloss-pager a:focus-visible {
+  text-decoration: underline;
+}
+
+.gloss-pager a span {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.gloss-pager__next {
+  margin-left: auto;
+  text-align: right;
+}
+
+@media (max-width: 760px) {
+  .gloss-pager {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .gloss-pager a {
+    max-width: 100%;
+  }
+
+  .gloss-pager__next {
+    margin-left: 0;
+    text-align: left;
+  }
+}
+
+/* --- Alternating cards ---------------------------------------------------
+   A list of 71 definitions scrolls as one continuous column of identical
+   cards, so the eye has nothing to fix on between entries. Alternating the
+   tint gives each definition a floor and a ceiling. */
+.gloss-group > .gloss-entry:nth-of-type(even) {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+/* Hover and target still read as the strongest state, tinted card or not. */
+.gloss-group > .gloss-entry:nth-of-type(even):hover,
+.gloss-group > .gloss-entry:nth-of-type(even):target {
+  background: rgba(255, 255, 255, 0.075);
+}

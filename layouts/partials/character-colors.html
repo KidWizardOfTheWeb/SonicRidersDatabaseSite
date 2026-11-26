@@ -1,0 +1,51 @@
+{{- /* Colours character names inside a chunk of rendered HTML, using the palette
+       in data/character_colors.toml. Add a name to a [[character]] entry there and
+       every glossary page picks it up.
+
+       An entry's `name` is either one name or a list of names that all take the
+       same colour, so the palette is flattened to one row per name before any
+       matching happens; a name listed twice would otherwise be matched twice.
+
+       Only text outside HTML tags is rewritten, so links, ids and attributes are
+       left alone. Names are applied longest first and swapped for placeholder
+       tokens before any markup is inserted, which keeps "Super Sonic" from
+       turning into "Super <span>Sonic</span>". */ -}}
+{{- $html := string . -}}
+{{- $rows := slice -}}
+{{- range hugo.Data.character_colors.character -}}
+  {{- $color := .color -}}
+  {{- $names := cond (reflect.IsSlice .name) .name (slice .name) -}}
+  {{- range $names -}}
+    {{- $rows = $rows | append (dict "name" . "color" $color "len" (len .)) -}}
+  {{- end -}}
+{{- end -}}
+{{- $ranked := sort $rows "len" "desc" -}}
+
+{{- /* Phrases that contain a name but are not a mention of that character. */ -}}
+{{- $skip := slice "Sonic Riders" "E10R/B/Y" "E10R/E10B/E10Y" -}}
+
+{{- $out := slice -}}
+{{- range $part := split (replaceRE `(<[^>]*>)` (printf "\x01${1}\x01") $html) "\x01" -}}
+  {{- if hasPrefix $part "<" -}}
+    {{- $out = $out | append $part -}}
+  {{- else -}}
+    {{- $text := $part -}}
+    {{- range $i, $phrase := $skip -}}
+      {{- $text = replace $text $phrase (printf "\x05%d\x05" $i) -}}
+    {{- end -}}
+    {{- range $i, $c := $ranked -}}
+      {{- /* Only "." (Dr. Eggman) is regex-special in the names we ship. */ -}}
+      {{- $text = replaceRE (printf `\b%s\b` (replace $c.name "." "\\.")) (printf "\x03%d\x03" $i) $text -}}
+    {{- end -}}
+    {{- range $i, $c := $ranked -}}
+      {{- $text = replace $text (printf "\x03%d\x03" $i) (printf `<span class="chr" style="color:%s">%s</span>` $c.color $c.name) -}}
+    {{- end -}}
+    {{- range $i, $phrase := $skip -}}
+      {{- $text = replace $text (printf "\x05%d\x05" $i) $phrase -}}
+    {{- end -}}
+    {{- $out = $out | append $text -}}
+  {{- end -}}
+{{- end -}}
+{{- /* safeHTML here, not at the call site: this partial runs in an HTML
+       context, so without it the markup below would be escaped on the way out. */ -}}
+{{- delimit $out "" | safeHTML -}}

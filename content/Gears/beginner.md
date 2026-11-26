@@ -30,7 +30,7 @@ flags = [
 ]
 abilities = [
   "Cannot air out",
-  "Drift Overcharge"
+  "[Drift Overcharge](/glossary/drift-overcharge/)"
 ]
 +++
 

@@ -29,7 +29,7 @@ drift_dash = ["+100"]
 weight = "0.1"
 flags = [
   "Airy Fingers",
-  "Tornado Boost"
+  "[Tornado Boost](/glossary/tornadoboost/)"
 ]
 abilities = [
   "Terminal Velocity",

@@ -4,6 +4,7 @@ draft = false
 title = 'Trick Cancel'
 #description = " "
 showFullContent = false
+see_also = ["Tricking", "Trick Rank", "L-Cancel"]
 +++
 
 

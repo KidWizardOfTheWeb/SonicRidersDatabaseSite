@@ -31,7 +31,7 @@ flags = [
 ]
 abilities = [
   "Power Slide: Gain speed while drifting",
-  "Cannot drift dash",
+  "Cannot [drift dash](/glossary/drift-dash/)",
   "No speed loss on wall bonk",
 ]
 +++

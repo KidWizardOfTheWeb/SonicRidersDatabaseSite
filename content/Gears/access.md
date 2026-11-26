@@ -29,7 +29,7 @@ weight = "-0.15"
 flags = [
 ]
 abilities = [
-  "Grants Fly Type",
+  "Grants [Fly Type](/glossary/type/)",
   "Monotype-Exclusive: +7.5% Speed from Fly Shortcuts",
 ]
 +++

@@ -29,7 +29,7 @@ flags = [
 ]
 abilities = [
   "Overdraft",
-  "Lap leveling",
+  "[Lap leveling](/glossary/lapleveling/)",
   "200 ring cap",
   "x1.5 ring pickup",
   "Trick Payout"

@@ -4,22 +4,8 @@ draft = false
 title = 'Braking'
 #description = " "
 showFullContent = false
+see_also = ["Cruise", "Drift"]
 +++
 
 
  By holding **DOWN** on your control stick and pressing **L/R**, you can slow down to a halt. After performing the input you don’t have to continue holding down.
-(**Note* It is still possible to drift even while braking.)
-
-
-
-
-
-
-
-
-
-
-
-
-
-

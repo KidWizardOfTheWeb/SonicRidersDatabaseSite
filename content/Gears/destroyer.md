@@ -29,8 +29,8 @@ weight = "0.35"
 flags = [
 ]
 abilities = [
-  "Grants Power Type",
-  "Monotype-Exclusive: +5 speed from power objects",
+  "Grants [Power Type](/glossary/type/)",
+  "Monotype-Exclusive: +5 speed from [power objects](/glossary/power-objects/)",
 ]
 +++
 

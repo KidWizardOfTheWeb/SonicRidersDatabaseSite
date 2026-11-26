@@ -4,53 +4,7 @@ draft = false
 title = 'Trick Spam'
 #description = " "
 showFullContent = false
+see_also = ["Tricking", "Trick Rank", "Trick Cancel"]
 +++
 
-
-The action of performing the maximum amount of tricks possible off of a ramp. A special sound will play when landing with 10 tricks or more.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+The action of performing the maximum amount of tricks possible off of a ramp via rotating the left control stick in a clockwise or counter-clockwise motion. A special sound will play when landing with 10 tricks or more. Certain gears like **Legend** benefit from trick spamming.

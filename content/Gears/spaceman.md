@@ -31,7 +31,7 @@ abilities = [
   "Slowfall",
   "Re-entry",
   "Passively gains air while airborne",
-  "50% increased fast fall speed",
+  "50% increased [fast fall](/glossary/fastfall/) speed",
 ]
 +++
 

@@ -29,8 +29,8 @@ drift_dash = ["+100"]
 weight = "0"
 flags = [
   "Starts with 50 rings",
-  "Cannot use pits",
-  "Sticky Fingers"
+  "Cannot use [pits](/glossary/air-pit/)",
+  "[Sticky Fingers](/glossary/stickyfingers/)"
 ]
 abilities = [
   "Speed/Fly/Power Type",

@@ -27,7 +27,7 @@ drift_cap = ["250", "260", "270"]
 drift_dash = ["+50", "+80", "+100"]
 weight = "-0.4"
 flags = [
-  "Cruise Control"
+  "[Cruise Control](/glossary/cruisecontrol/)"
 ]
 abilities = [
 ]

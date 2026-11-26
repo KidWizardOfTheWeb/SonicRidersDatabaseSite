@@ -30,7 +30,7 @@ flags = [
 ]
 abilities = [
   "Level 4",
-  "+10 drift dash cap at level 4",
+  "+10 [drift dash](/glossary/drift-dash/) cap at level 4",
   "Cannot level down",
 ]
 +++

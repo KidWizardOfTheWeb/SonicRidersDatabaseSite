@@ -4,27 +4,8 @@ draft = false
 title = 'Extreme Detach'
 #description = " "
 showFullContent = false
+see_also = ["Ramps", "Fly State", "Public Test Release Mode"]
 +++
 
 
-By pressing **L+R, Z and UP on the C-stick**, you can instantly air out. **Must be enabled with the toggle in Debug Menu**. (Note* Advantage-S and Beginner are unable to use this mechanic.) 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+By pressing **L+R, Z and UP on the C-stick**, you can instantly air out. **Must be enabled with the toggle in Debug Menu**.

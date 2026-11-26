@@ -55,7 +55,7 @@ Gear restrictions         |Cannot use type granting gears
     <td colspan="3">None</td>
   </tr>
   <tr>
-    <td>Boost Chain Multiplier (BCM)</td>
+    <td>Boost Chain Modifier (BCM)</td>
     <td colspan="3">+1%</td>
   </tr>
   <tr>

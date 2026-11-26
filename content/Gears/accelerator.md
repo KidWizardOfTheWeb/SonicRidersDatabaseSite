@@ -28,11 +28,11 @@ drift_dash = ["+100"]
 weight = "-0.05"
 flags = [
   "Starts with 50 rings",
-  "Cannot use pits",
-  "Sticky Fingers"
+  "Cannot use [pits](/glossary/air-pit/)",
+  "[Sticky Fingers](/glossary/stickyfingers/)"
 ]
 abilities = [
-  "Lap leveling",
+  "[Lap leveling](/glossary/lapleveling/)",
   "REV-Gauge",
   "REV-chain",
   "Overheat"

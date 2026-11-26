@@ -29,8 +29,8 @@ weight = "0.05"
 flags = [
 ]
 abilities = [
-  "+30 boost duration at Level 3",
-  "+8% boost chain multiplier"
+  "+30 [boost duration](/glossary/boost-duration/) at Level 3",
+  "+8% [boost chain modifier](/glossary/boost-chain-modifier/)"
 ]
 +++
 

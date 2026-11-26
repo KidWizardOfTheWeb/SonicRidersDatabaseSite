@@ -4,10 +4,11 @@ draft = false
 title = 'Top Speed'
 #description = " "
 showFullContent = false
+see_also = ["Acceleration", "Deceleration", "Boost Speed", "Cruise"]
 +++
 
 
-The speed your character will travel at while **cruising without boosting or drift dashing**. Your top speed is affected by both your character and your gear. Your top speed increases with your level. 
+The speed your character will travel at while **[cruising](/glossary/cruise/) without boosting or [drift dashing](/glossary/drift-dash/)**. Your top speed is affected by both your character and your gear. Your top speed increases with your level. 
 
 
 

@@ -28,7 +28,7 @@ drift_cap = ["250", "260", "270"]
 drift_dash = ["+50", "+80", "+100"]
 weight = "0"
 flags = [
-  "No speed loss while charging jump",
+  "[No speed loss while charging jump](/glossary/nslojc/)",
   "Immune to ice terrain"
 ]
 abilities = []

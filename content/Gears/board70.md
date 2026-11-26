@@ -29,9 +29,9 @@ weight = "-0.2"
 abilities = [
   "Kickdash",
   "Ollie-Burst",
-  "Halved boost duration",
+  "Halved [boost duration](/glossary/boost-duration/)",
 ]
-flags = ["No speed loss on jump charge", "no speed loss on tornado"]
+flags = []
 +++
 ## The ollie king gear
 Placeholder.

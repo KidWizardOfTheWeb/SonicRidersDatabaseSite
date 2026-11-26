@@ -28,10 +28,10 @@ weight = "0.25"
 flags = [
 ]
 abilities = [
-  "Lap leveling",
+  "[Lap leveling](/glossary/lapleveling/)",
   "Air Refill",
   "Nitrous Fuel",
-  "No air gain from QTEs"
+  "No air gain from [QTEs](/glossary/qte/)"
 ]
 +++
 

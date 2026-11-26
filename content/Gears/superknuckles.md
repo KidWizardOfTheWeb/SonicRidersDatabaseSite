@@ -29,12 +29,12 @@ drift_dash = ["+100"]
 weight = "0"
 flags = [
   "Starts with 30 rings",
-  "Cannot use pits",
+  "Cannot use [pits](/glossary/air-pit/)",
 ]
 abilities = [
   "Fly/Power Type",
   "+0.3 Speed/frame while drifting",
-  "Tornado Boost while boosting"
+  "[Tornado Boost](/glossary/tornadoboost/) while boosting"
 ]
 +++
 

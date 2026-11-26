@@ -31,7 +31,7 @@ flags = [
   "Various flags depending on mode"
 ]
 abilities = [
-  "Fly type in base/tailwind form",
+  "[Fly type](/glossary/type/) in base/tailwind form",
   "Speed/Fly type in super form",
   "Transformation",
   "Tailwind",

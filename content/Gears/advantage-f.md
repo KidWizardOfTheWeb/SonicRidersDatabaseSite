@@ -28,13 +28,13 @@ drift_dash = ["+100"]
 weight = "-0.25"
 flags = [
   "Starts with 30 rings",
-  "Cannot use pits",
-  "Sticky Fingers",
+  "Cannot use [pits](/glossary/air-pit/)",
+  "[Sticky Fingers](/glossary/stickyfingers/)",
   "Immune to ice terrain"
 ]
 abilities = [
-  "Lap leveling",
-  "Boost speed depends on ring count"
+  "[Lap leveling](/glossary/lapleveling/)",
+  "[Boost speed](/glossary/boost-speed/) depends on ring count"
 ]
 +++
 

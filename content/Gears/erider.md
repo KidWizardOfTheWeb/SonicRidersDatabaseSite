@@ -27,7 +27,7 @@ drift_cap = ["250", "260", "270"]
 drift_dash = ["+60", "+90", "+110"]
 weight = "0.35"
 abilities = [
-  "+20 frames of boost duration"
+  "+20 frames of [boost duration](/glossary/boost-duration/)"
 ]
 flags = []
 +++

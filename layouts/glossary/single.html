@@ -1,0 +1,90 @@
+{{ define "main" }}
+{{ $gloss := site.GetPage "/glossary" }}
+{{ $terms := $gloss.Pages.ByTitle }}
+<link rel="stylesheet" href="{{ "css/glossary.css" | relURL }}?v={{ (os.Stat "static/css/glossary.css").ModTime.Unix }}">
+<article class="post gloss-term">
+  <p class="gloss-term__back"><a href="{{ $gloss.RelPermalink }}">&larr; All {{ len $terms }} terms</a></p>
+  <h1 class="post-title">
+    <a href="{{ .Permalink }}">{{ .Title | markdownify }}</a>
+  </h1>
+  <div class="post-meta">
+    {{- if .Date -}}
+      <time class="post-date">
+        {{- partial "post-date" . -}}
+        {{- if and $.Site.Params.showLastUpdated .Lastmod -}}
+          &nbsp;{{- partial "post-lastmod" . -}}
+        {{- end -}}
+      </time>
+    {{- end -}}
+    {{- with .Params.Author -}}
+      <span class="post-author">{{ . }}</span>
+    {{- end -}}
+    {{- if and (.Param "readingTime") (eq (.Param "readingTime") true) -}}
+      <span class="post-reading-time">{{ .ReadingTime }} {{ $.Site.Params.minuteReadingTime | default "min read" }} ({{ .WordCount }} {{ $.Site.Params.words | default "words" }})</span>
+    {{- end -}}
+  </div>
+
+  {{/* The index card carries the alternate names and the flag/ability markers
+       above the definition; a term opened on its own page needs them for the
+       same reason, or a reader arriving from a gear page never learns the
+       term's short name or that it describes a flag. */}}
+  {{ with .Params.aka }}
+    <p class="gloss-entry__aka"><span class="gloss-entry__aka-label">Also known as</span>{{ range $i, $a := . }}{{ if $i }}<span class="gloss-entry__aka-sep">·</span>{{ end }}<span class="gloss-entry__aka-term">{{ $a }}</span>{{ end }}</p>
+  {{ end }}
+  {{ $flags := slice }}
+  {{ if .Params.special_flag }}{{ $flags = $flags | append "Special Flag" }}{{ end }}
+  {{ if .Params.gear_ability }}{{ $flags = $flags | append "Gear Ability" }}{{ end }}
+  {{ with $flags }}<p class="gloss-entry__flags">{{ range . }}<span class="gloss-flag">{{ . }}</span>{{ end }}</p>{{ end }}
+
+  {{ if .Params.tags }}
+    <span class="post-tags">
+      {{ range .Params.tags }}
+      #<a href="{{ (urlize (printf "tags/%s/" .)) | absLangURL }}">{{ . }}</a>&nbsp;
+      {{ end }}
+    </span>
+  {{ end }}
+  {{ partial "cover.html" . }}
+
+  {{ if (.Params.Toc | default .Site.Params.Toc) }}
+    <div class="table-of-contents">
+      <h2>
+        {{ (.Params.TocTitle | default .Site.Params.TocTitle) | default "Table of Contents" }}
+      </h2>
+      {{ .TableOfContents }}
+    </div>
+  {{ end }}
+
+  <div class="post-content">
+    {{- with .Content -}}
+      <div>
+        {{ . | partial "character-colors.html" | string | replaceRE "(<h[1-9] id=\"([^\"]+)\".+)(</h[1-9]+>)" `${1}<a href="#${2}" class="hanchor" ariaLabel="Anchor">#</a> ${3}` | safeHTML }}
+      </div>
+    {{- end -}}
+  </div>
+
+  {{ partial "glossary-seealso.html" . }}
+
+  {{/* Neighbouring terms in the same A–Z order the index uses, so a term page
+       leads somewhere instead of ending the visit. */}}
+  {{ $pos := -1 }}
+  {{ range $i, $t := $terms }}{{ if eq $t.RelPermalink $.RelPermalink }}{{ $pos = $i }}{{ end }}{{ end }}
+  {{ $prev := false }}
+  {{ $next := false }}
+  {{ if gt $pos 0 }}{{ $prev = index $terms (sub $pos 1) }}{{ end }}
+  {{ if lt (add $pos 1) (len $terms) }}{{ $next = index $terms (add $pos 1) }}{{ end }}
+  {{ if or $prev $next }}
+    <nav class="gloss-pager" aria-label="Glossary terms">
+      {{ with $prev }}<a class="gloss-pager__prev" href="{{ .RelPermalink }}" rel="prev"><span>Previous</span>{{ .Title }}</a>{{ end }}
+      {{ with $next }}<a class="gloss-pager__next" href="{{ .RelPermalink }}" rel="next"><span>Next</span>{{ .Title }}</a>{{ end }}
+    </nav>
+  {{ end }}
+
+  {{ if eq .Type $.Site.Params.contentTypeName }}
+    {{ partial "posts_pagination.html" . }}
+  {{ end }}
+
+  {{ if not (.Params.hideComments | default false) }}
+    {{ partial "comments.html" . }}
+  {{ end }}
+</article>
+{{ end }}

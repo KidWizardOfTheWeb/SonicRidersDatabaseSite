@@ -28,13 +28,13 @@ drift_cap = "260"
 drift_dash = ["+60"]
 weight = "0.3"
 flags = [
-  "Sticky Fingers"
+  "[Sticky Fingers](/glossary/stickyfingers/)"
 ]
 abilities = [
   "Money Crisis",
   "2x ring pickup",
   "200 ring cap",
-  "Weight Change",
+  "[Weight](/glossary/weight/) Change",
   "Locked at level 2"
 ]
 +++

@@ -31,7 +31,7 @@ flags = [
 abilities = [
   "Faster pit air gain and exit speed",
   "Increased turning",
-  "Halved jump charge",
+  "Halved [jump charge](/glossary/jumpcharge/)",
   "Cannot level down",
   "Tornado Tank",
 ]

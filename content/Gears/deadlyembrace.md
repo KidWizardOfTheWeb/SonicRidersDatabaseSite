@@ -28,7 +28,7 @@ weight = "0.25"
 flags = [
 ]
 abilities = [
-  "Lap leveling",
+  "[Lap leveling](/glossary/lapleveling/)",
   "Fuel Siphon"
 ]
 +++

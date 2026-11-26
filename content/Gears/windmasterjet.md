@@ -29,13 +29,13 @@ drift_dash = ["+100"]
 weight = "0"
 flags = [
   "Starts with 30 rings",
-  "Cannot use pits",
-  "Cruise Control",
+  "Cannot use [pits](/glossary/air-pit/)",
+  "[Cruise Control](/glossary/cruisecontrol/)",
 ]
 abilities = [
   "Speed/Fly Type",
   "Omega Stream",
-  "+5% boost chain multiplier",
+  "+5% [boost chain modifier](/glossary/boost-chain-modifier/)",
   "Locked at level 2"
 ]
 +++

@@ -29,8 +29,8 @@ weight = "-0.2"
 flags = [
 ]
 abilities = [
-  "Grants Speed Type",
-  "Monotype-Exclusive: +15 speed on grind rails",
+  "Grants [Speed Type](/glossary/type/)",
+  "Monotype-Exclusive: +15 speed on [grind](/glossary/grind/) rails",
 ]
 +++
 

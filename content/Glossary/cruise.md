@@ -4,22 +4,8 @@ draft = false
 title = 'Cruise'
 #description = " "
 showFullContent = false
+see_also = ["Top Speed", "Braking", "Running", "Cruise Control"]
 +++
 
 
-  Cruising refers to doing nothing, entirely dependent on your gear’s top speed, the only way to gain speed while cruising is either using drift dashes, boosting, or utilizing Slipstream. You will lose speed while cruising by turning (exception to cannonball), charging your jump (exception to gears with no speed loss on jump charge), or going offroad (exception to gears with high offroad stats).
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  Cruising refers to being on your Extreme Gear and doing nothing, with the speed being entirely dependent on your character and gear’s [top speed](/glossary/top-speed/). The only way to gain speed while cruising is either going downhill, using drift dashes, boosting, or utilizing [Slipstream](/glossary/slipstream/). You will lose speed while cruising by turning, charging your jump, going uphill, or going offroad.

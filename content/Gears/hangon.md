@@ -28,9 +28,9 @@ drift_dash = ["+50", "+80", "+100"]
 weight = "0.3"
 flags = [
   "Starts with 50 rings",
-  "Cannot use pits",
-  "Sticky Fingers",
-  "No speed loss while charging jump",
+  "Cannot use [pits](/glossary/air-pit/)",
+  "[Sticky Fingers](/glossary/stickyfingers/)",
+  "[No speed loss while charging jump](/glossary/nslojc/)",
 ]
 abilities = [
   "Manual Transmission",

@@ -29,7 +29,7 @@ drift_dash = ["+100"]
 weight = "0"
 flags = []
 abilities = [
-  "Speed type in positive form",
+  "[Speed type](/glossary/type/) in positive form",
   "Copied type in negative form",
   "Speed/copied type in super form",
   "Chaos Polarity",

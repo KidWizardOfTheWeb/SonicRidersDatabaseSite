@@ -4,10 +4,11 @@ draft = false
 title = 'Recipro'
 #description = " "
 showFullContent = false
+see_also = ["Turbulence", "Recipro Extend", "Tornado Slingshot"]
 +++
 
 
-When you’re using Turbulence, you can press the A button at the edge to perform a “**recipro**” giving you **+25** speed for every spin.
+When you’re using [Turbulence](/glossary/turb/), you can press the A button at the edge to perform a “**recipro**” giving you **+25** speed for every spin.
 
 
 

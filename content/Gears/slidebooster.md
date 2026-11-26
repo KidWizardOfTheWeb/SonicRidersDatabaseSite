@@ -5,7 +5,7 @@ title = 'Slide Booster'
 cover = "/img/gears/slidebooster.png"
 tags = ["Gear", "Board", "Air Gear", "Drifting"]
 #keywords = ["", ""]
-description = "The air lock gear."
+description = "The micro-drift gear."
 showFullContent = false
 readingTime = false
 hideComments = true
@@ -29,7 +29,7 @@ weight = "-0.1"
 flags = [
 ]
 abilities = [
-  "Halved boost duration"
+  "Halved [boost duration](/glossary/boost-duration/)"
 ]
 +++
 
