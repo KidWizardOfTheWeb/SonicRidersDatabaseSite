@@ -1,6 +1,6 @@
-{{/* Gear spreadsheet controls and data table. Comparison panel is a separate partial. */}}
-{{/* These assets live in static/, so Hugo copies them unhashed. Appending each
-     file's mtime makes browsers fetch the new copy when the file is edited. */}}
+{{/* gear spreadsheet controls and table. the comparison panel is its own partial */}}
+{{/* these live in static/ so hugo copies them without a hash. adding the mtime
+     makes the browser fetch the new file after an edit */}}
 <link rel="stylesheet" href="{{ "css/statmatrix.css" | relURL }}?v={{ (os.Stat "static/css/statmatrix.css").ModTime.Unix }}">
 <link rel="stylesheet" href="{{ "css/gearcompare.css" | relURL }}?v={{ (os.Stat "static/css/gearcompare.css").ModTime.Unix }}">
 
@@ -196,7 +196,7 @@
                 {{ else }}-{{ end }}
               </td>
 
-              <!-- Gear Specific Details (Abilities) -->
+              <!-- gear specific details (abilities) -->
               <td class="cell-details last-col">
                 {{ with .abilities }}
                   {{ range $i, $ability := . }}{{ if $i }}<br>{{ end }}• {{ $ability | markdownify | replaceRE "^<p>(.*)</p>\n?$" "$1" | safeHTML }}{{ end }}

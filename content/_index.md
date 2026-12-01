@@ -44,6 +44,6 @@ Characters                | In-depth descriptions, videos and gameplay breakdown
 Gears                     | In-depth descriptions of gear mechanics and how each gear plays.   
 Glossary                  | Search bar first, then the terms added into it.      
 Netplay                   | Setup instructions, hosting and joining rooms, and the remaining details.
-Patch notes               | Archive of every patch note (to be added).
+Patch notes               | Archive of every patch note, from 1.0 to 3.0.
 Tournament footage        | Approach to capture and formatting to be agreed before the section starts.
 Tournament ruleset        | Ruleset content to be added.

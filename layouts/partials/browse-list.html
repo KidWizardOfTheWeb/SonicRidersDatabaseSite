@@ -1,9 +1,8 @@
-{{/* Shared index for /gears/ and /characters/. Both sections hold enough
-     entries (64 and 32) that the theme's paginated post list — ten text cards
-     per page — put a name four to seven page loads away. Here every entry is on
-     one page as a small icon-and-name card, grouped A–Z, with a search box that
-     matches names and tags. Call it with: (dict "page" . "noun" "gear" "nouns"
-     "gears"). */}}
+{{/* shared index for /gears/ and /characters/. both sections have too many
+     entries (64 and 32) for the theme's paginated list, ten text cards a page put
+     a name four to seven page loads away. here everything is on one page as a
+     small icon and name card, grouped A–Z, with a search box that matches names
+     and tags. call it with: (dict "page" . "noun" "gear" "nouns" "gears") */}}
 {{ $page := .page }}
 {{ $noun := .noun }}
 {{ $nouns := .nouns }}
@@ -43,8 +42,8 @@
       <h2 class="browse-group__title">{{ $letter }}</h2>
       <ul class="browse-grid">
         {{ range $items := index $byLetter $letter }}
-          {{/* The section tag ("Gear" / "Character") is true of every card and
-               so carries no information about the one being looked at. */}}
+          {{/* the section tag ("Gear" / "Character") is the same on every card so it
+               doesn't say anything about the one you're looking at */}}
           {{ $tags := slice }}
           {{ range .Params.tags }}{{ if not (in (slice "Gear" "Character") .) }}{{ $tags = $tags | append . }}{{ end }}{{ end }}
           <li class="browse-card" data-name="{{ .Title | lower }}" data-tags="{{ delimit $tags " " | lower }}">

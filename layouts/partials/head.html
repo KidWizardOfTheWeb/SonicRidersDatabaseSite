@@ -18,7 +18,7 @@
   {{ $styles := . | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $styles.Permalink }}">
 {{ end }}
-<!-- Named word colours, used by the color shortcode -->
+<!-- named word colours for the color shortcode -->
 <link rel="stylesheet" href="{{ "css/colors.css" | relURL }}?v={{ (os.Stat "static/css/colors.css").ModTime.Unix }}">
 <!-- Custom Terminal.css styles -->
 {{ if (fileExists "static/terminal.css") -}}

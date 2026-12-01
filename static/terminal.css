@@ -14,12 +14,12 @@ html {
   box-sizing: border-box;
 }
 
-/* Jumping to an anchor used to park the target flush against the very top of
-   the window, with no text above it. This drops the target a little way down
-   the window instead — a fifth of it, not the middle — so the heading keeps
-   some of what came before it in view. A page whose anchors sit in a dense
-   list rather than under a heading can lower --anchor-offset, where a fifth of
-   the window would push the target past what the reader came to read. */
+/* jumping to an anchor used to park the target right at the top of the window
+   with no text above it. this drops it a little way down instead, a fifth of the
+   window and not the middle, so the heading keeps some of what came before it in
+   view. a page whose anchors sit in a dense list and not under a heading can
+   lower --anchor-offset, where a fifth of the window would push the target past
+   what you came to read */
 html {
   --anchor-offset: max(88px, 18vh);
   scroll-padding-top: var(--anchor-offset);
@@ -337,10 +337,10 @@ mark {
   color: var(--foreground);
 }
 
-/* Notes and quoted asides. The theme framed them with rules above and below and
-   put a literal ">" beside the text, which made an editorial note look like a
-   quotation of something else. A tinted panel with one accent edge reads as an
-   aside without boxing the words in. */
+/* notes and quoted asides. the theme framed them with rules above and below and
+   put a literal ">" next to the text, which made an editorial note look like a
+   quote of something else. a tinted panel with one accent edge reads as an aside
+   without boxing the words in */
 blockquote {
   position: relative;
   margin: 1.2em 0;
@@ -350,7 +350,7 @@ blockquote {
   background: color-mix(in srgb, var(--accent) 9%, transparent);
 }
 
-/* Cancels the theme's ">" marker (declared on ::before in the theme stylesheet). */
+/* cancels the theme's ">" marker (declared on ::before in the theme stylesheet) */
 blockquote::before {
   content: none;
 }

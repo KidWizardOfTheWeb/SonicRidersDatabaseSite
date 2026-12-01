@@ -16,10 +16,9 @@
   {{ end }}
 {{ end }}
 
-{{/* Level 4 gears hold a fourth reading in their stat arrays. Shorter arrays
-     repeat their last reading for the extra level, and readings that did not
-     change are merged into one cell so only the stats that grow at level 4
-     take up their own column. */}}
+{{/* level 4 gears have a fourth reading in their stat arrays. shorter arrays
+     repeat their last reading for the extra level, and stats that don't change
+     get merged into one cell so only the ones that grow at level 4 get a column */}}
 {{ define "statRow4" }}
   {{ $val := . }}
   {{ $raw := slice }}
@@ -82,9 +81,9 @@
     </span>
   {{ end }}
 
-  {{/* The gear's render and its details belong together at the top of the
-       page, the way a character's portrait sits beside its archetype; the
-       stylesheet puts them side by side when there is room. */}}
+  {{/* gear render and its details go together at the top, same way a character's
+       portrait sits beside its archetype. the css puts them side by side when
+       there's room */}}
   <div class="detail-top detail-top--gear">
     {{ partial "cover.html" . }}
     {{ partial "gear-details.html" . }}
@@ -99,9 +98,9 @@
 
     {{ if and (isset .Params "stats") (not .Params.stats.hide_table) }}
       {{ $stats := .Params.stats }}
-      {{/* Any stat array long enough for a fourth reading means a level 4 gear.
-             Flags, abilities and archetypes are prose lists, not level ladders,
-             so they never count. */}}
+      {{/* any stat array long enough for a fourth reading means a level 4 gear.
+             flags, abilities and archetypes are prose lists and not level
+             ladders so skip those */}}
       {{ $levels := 3 }}
       {{ range $key, $val := $stats }}
         {{ if and (reflect.IsSlice $val) (ge (len $val) 4) (not (in (slice "flags" "abilities" "archetype") $key)) }}

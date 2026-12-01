@@ -1,6 +1,6 @@
-/* Browse index for /gears/ and /characters/: filter cards by name or tag, keep
-   the letter bar in step with what is visible, and mirror the query in the URL
-   so a filtered view can be linked to. */
+/* browse index for /gears/ and /characters/: filter cards by name or tag, keep
+   the letter bar in step with what's visible, and put the query in the url so a
+   filtered view can be linked */
 document.addEventListener("DOMContentLoaded", () => {
   const root = document.querySelector("[data-browse]");
   if (!root) return;
@@ -14,8 +14,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const total = cards.length;
   if (!total) return;
 
-  /* The count has to read "12 of 64 gears", so the plural noun is taken from
-     what the server printed rather than guessed here. */
+  /* the count has to read "12 of 64 gears" so the plural comes from what the
+     server printed instead of being guessed here */
   const totalLabel = countEl ? countEl.textContent.trim() : "";
   const nouns = totalLabel.replace(/^\d+\s*/, "");
 
@@ -77,8 +77,8 @@ document.addEventListener("DOMContentLoaded", () => {
     apply("");
   });
 
-  /* "/" jumps to the search box, Escape clears it — the same shortcuts the
-     glossary and gear sheet use. */
+  /* "/" jumps to the search box and escape clears it, same as the glossary and
+     the gear sheet */
   document.addEventListener("keydown", event => {
     const target = event.target;
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName) || target.isContentEditable;

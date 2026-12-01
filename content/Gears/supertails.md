@@ -79,7 +79,8 @@ Placeholder
   </tr>
   <tr>
     <td>Fuel cap</td>
-    <td colspan="3">{{< stat "fuel_cap" >}}</td>
+    <td colspan="2">110 air</td>
+    <td>100 rings</td>
   </tr>
   <tr>
     <td>Passive fuel drain/sec</td>

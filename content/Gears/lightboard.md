@@ -30,6 +30,7 @@ flags = [
   "[Cruise Control](/glossary/cruisecontrol/)"
 ]
 abilities = [
+  "-2% [Deceleration](/glossary/deceleration/) bonus"
 ]
 +++
 

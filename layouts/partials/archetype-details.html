@@ -1,7 +1,6 @@
-{{/* The archetype a character page names in front matter. Effects live in
-     data/archetypes.toml, so a page only has to say which archetype it uses and
-     only the stats that archetype changes are printed — no "None" rows for the
-     stats it leaves alone. */}}
+{{/* the archetype a character page names in front matter. effects live in
+     data/archetypes.toml so a page only says which one it uses, and only the
+     stats it changes get printed, no "None" rows for the rest */}}
 {{ $wanted := .Params.archetype }}
 {{ if $wanted }}
   {{ $key := urlize (lower (string $wanted)) }}

@@ -1,22 +1,20 @@
-/* Glossary index: searchable A–Z list of terms. Colours come from the theme's
-   variables so the page follows the rest of the site. */
+/* glossary index: searchable A–Z list of terms. colours come from the theme so
+   the page matches the rest of the site */
 .gloss {
   --gloss-accent: var(--theme-color, #1ba39c);
   --gloss-line: var(--border-color, rgba(255, 255, 255, 0.18));
 }
 
-/* A jump on this page lands on a term card in a dense list, not on a heading
-   with a paragraph under it, so the site-wide fifth-of-the-window offset would
-   leave the card well down the page with another term's text above it. Here
-   the offset only has to clear the sticky search bar, which puts the card the
-   reader picked directly under it. */
-/* Only the index scrolls to term cards under a sticky toolbar; term pages keep
-   the site-wide offset for their own headings. */
+/* a jump here lands on a term card in a dense list and not on a heading with a
+   paragraph under it, so the site-wide fifth-of-the-window offset would leave the
+   card well down the page with another term's text above it. this only has to
+   clear the sticky search bar which puts the card you picked straight under it.
+   term pages keep the site-wide offset for their own headings */
 html:has([data-glossary]) {
   --anchor-offset: 96px;
 }
 
-/* Search stays reachable while scrolling a long list of definitions. */
+/* search stays reachable while you scroll a long list of definitions */
 .gloss-toolbar {
   position: sticky;
   top: 0;
@@ -37,8 +35,8 @@ html:has([data-glossary]) {
   margin: 0;
 }
 
-/* The visible label would only repeat the placeholder, so it stays for
-   screen readers. */
+/* the visible label would just repeat the placeholder so it's only there for
+   screen readers */
 .gloss-search__label {
   position: absolute;
   width: 1px;
@@ -75,7 +73,7 @@ html:has([data-glossary]) {
   outline: none;
 }
 
-/* Chrome's own clear affordance would sit next to the explicit button. */
+/* chrome's own clear button would sit right next to the explicit one */
 .gloss-search__input::-webkit-search-cancel-button {
   -webkit-appearance: none;
   appearance: none;
@@ -107,8 +105,8 @@ html:has([data-glossary]) {
   white-space: nowrap;
 }
 
-/* Layout: a rail listing every term on the left, the definitions on the
-   right. The rail stays in view while the list scrolls. */
+/* layout: a rail with every term on the left and the definitions on the right.
+   the rail stays in view while the list scrolls */
 .gloss-layout {
   display: grid;
   grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
@@ -171,17 +169,17 @@ html:has([data-glossary]) {
   opacity: 1;
 }
 
-/* The term the page last jumped to keeps a bar in the rail, so the rail shows
-   where you are as well as where you can go. */
+/* the term you last jumped to keeps a bar in the rail, so it shows where you
+   are and not just where you can go */
 .gloss-toc__link.is-current {
   border-left-color: var(--gloss-accent);
   color: var(--gloss-accent);
   opacity: 1;
 }
 
-/* A search narrows the rail to the terms it left in the list, so a filtered-out
-   term has to actually leave: the display rules above would otherwise beat the
-   hidden attribute the search sets. */
+/* a search narrows the rail to the terms left in the list, so a filtered out
+   term has to actually leave. the display rules above would beat the hidden
+   attribute otherwise */
 .gloss-toc__group[hidden],
 .gloss-toc__link[hidden] {
   display: none;
@@ -200,8 +198,8 @@ html:has([data-glossary]) {
   letter-spacing: 0.08em;
 }
 
-/* Anchor offsets come from the page-wide scroll-padding-top in terminal.css,
-   which clears the sticky toolbar above the list as well. */
+/* anchor offsets come from the page-wide scroll-padding-top in terminal.css,
+   which clears the sticky toolbar above the list too */
 .gloss-entry {
   margin: 0 0 10px;
   padding: 10px 14px;
@@ -218,8 +216,8 @@ html:has([data-glossary]) {
 
 .gloss-entry__title {
   margin: 0 0 6px;
-  /* The term is what a reader scans the list for, so it sits a step above the
-     definition rather than matching it. */
+  /* the term is what you scan the list for so it sits a step above the
+     definition instead of matching it */
   font-size: 1.15rem;
   letter-spacing: 0;
 }
@@ -236,13 +234,14 @@ html:has([data-glossary]) {
   border-bottom-color: currentColor;
 }
 
-/* Definitions are single paragraphs or short lists; the site's global 25px
-   margins would otherwise turn each entry into a column of gaps. */
+/* definitions are single paragraphs or short lists, the site's global 25px
+   margins would turn each entry into a column of gaps otherwise */
 .gloss-entry__body {
   font-size: 0.95rem;
-  /* The site runs full-width (fullWidthTheme), so without a cap a definition
-     stretches across the whole window and the eye loses its place on the way
-     back to the next line. 76ch uses a little more of the window while the line stays short enough to follow. */
+  /* the site runs full width (fullWidthTheme) so without a cap a definition
+     stretches across the whole window and you lose your place on the way back to
+     the next line. 76ch uses a bit more of the window while the line stays short
+     enough to follow */
   max-width: 76ch;
 }
 
@@ -258,9 +257,9 @@ html:has([data-glossary]) {
   margin: 8px 0;
 }
 
-/* A few fused entries separate related definitions with sub-headings; they sit
-   just above body size and at the term title's size, so the card reads as
-   sections without turning into a page. */
+/* a few fused entries split related definitions with sub headings. they sit just
+   above body size and at the term title's size so the card reads as sections
+   without turning into a page */
 .gloss-entry__body h2,
 .gloss-entry__body h3 {
   margin: 14px 0 4px;
@@ -278,8 +277,8 @@ html:has([data-glossary]) {
   margin: 4px 0;
 }
 
-/* Terms cross-linked from a definition read as references, not as the same
-   weight as the entry's own title. */
+/* terms cross linked from a definition read as references and not the same
+   weight as the entry's own title */
 .gloss-entry__body a {
   color: var(--gloss-accent);
   text-decoration: underline;
@@ -292,9 +291,8 @@ html:has([data-glossary]) {
   text-decoration-thickness: 2px;
 }
 
-/* A cross-link whose text is a coloured character name keeps its bar, but in
-   the name's own colour: the underline would otherwise stay accent-coloured
-   under a word that is no longer accent-coloured. */
+/* a cross link that's a coloured character name keeps its bar but in the name's
+   own colour, the underline would stay accent coloured under a word that isn't */
 .gloss-entry__body a:has(.chr) {
   text-decoration: none;
 }
@@ -311,8 +309,8 @@ html:has([data-glossary]) {
   text-decoration-thickness: 2px;
 }
 
-/* Alternate names a term goes by. They are part of the card's text, so the
-   search box matches them too. */
+/* other names a term goes by. they're part of the card's text so the search box
+   matches them too */
 .gloss-entry__aka {
   margin: -2px 0 6px;
   font-family: monospace;
@@ -337,9 +335,9 @@ html:has([data-glossary]) {
   color: var(--gloss-accent);
 }
 
-/* Front-matter markers (special_flag / gear_ability). They read as a tag on
-   the term rather than as part of its definition, so they are boxed and sit
-   in the same slot as the alternate names. */
+/* front matter markers (special_flag / gear_ability). they read as a tag on the
+   term and not part of its definition, so they're boxed and sit with the
+   alternate names */
 .gloss-entry__flags {
   display: flex;
   flex-wrap: wrap;
@@ -374,8 +372,8 @@ html:has([data-glossary]) {
     flex-basis: 100%;
   }
 
-  /* No room for a rail beside the text on a phone: the term list moves above
-     the definitions and stops sticking. */
+  /* no room for a rail next to the text on a phone, the term list moves above the
+     definitions and stops sticking */
   .gloss-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
@@ -393,8 +391,8 @@ html:has([data-glossary]) {
     padding: 9px 11px;
   }
 
-  /* The search box and its buttons wrap onto a second row on a phone, so the
-     sticky bar is taller and the offset has to grow with it. */
+  /* the search box and its buttons wrap onto a second row on a phone so the
+     sticky bar is taller and the offset grows with it */
   html:has([data-glossary]) {
     --anchor-offset: 140px;
   }
@@ -408,10 +406,10 @@ html:has([data-glossary]) {
   }
 }
 
-/* --- Term pages ----------------------------------------------------------
-   A term opened on its own page reuses the card's metadata styles (alternate
-   names, flag markers), so the colours they expect are set here too: the
-   index defines them on `.gloss`. */
+/* --- term pages ----------------------------------------------------------
+   a term on its own page reuses the card's metadata styles (alternate names, flag
+   markers) so the colours they expect are set here too, the index sets them on
+   `.gloss` */
 .gloss-term {
   --gloss-accent: var(--theme-color, #1ba39c);
   --gloss-line: var(--border-color, rgba(255, 255, 255, 0.18));
@@ -423,8 +421,8 @@ html:has([data-glossary]) {
   font-size: 12.5px;
 }
 
-/* A term page is read like an entry, so it keeps the same measure as the
-   definitions on the index. */
+/* a term page reads like an entry so it keeps the same measure as the
+   definitions on the index */
 .gloss-term .post-content {
   max-width: 76ch;
 }
@@ -439,7 +437,7 @@ html:has([data-glossary]) {
   text-decoration: underline;
 }
 
-/* Cross-references read as a footnote to the definition, not as part of it. */
+/* cross references read as a footnote to the definition and not part of it */
 .gloss-seealso {
   max-width: 76ch;
   margin: 14px 0 0;
@@ -450,7 +448,7 @@ html:has([data-glossary]) {
   color: rgba(255, 255, 255, 0.72);
 }
 
-/* On an index card the line closes the card rather than a whole page. */
+/* on an index card the line closes the card instead of a whole page */
 .gloss-entry .gloss-seealso {
   margin-top: 10px;
   padding-top: 6px;
@@ -482,7 +480,7 @@ html:has([data-glossary]) {
   text-decoration-thickness: 2px;
 }
 
-/* Previous/next in the A–Z order the index lists terms in. */
+/* previous and next in the A–Z order the index lists terms in */
 .gloss-pager {
   display: flex;
   align-items: flex-start;
@@ -535,15 +533,15 @@ html:has([data-glossary]) {
   }
 }
 
-/* --- Alternating cards ---------------------------------------------------
-   A list of 71 definitions scrolls as one continuous column of identical
-   cards, so the eye has nothing to fix on between entries. Alternating the
-   tint gives each definition a floor and a ceiling. */
+/* --- alternating cards ---------------------------------------------------
+   a list of 71 definitions scrolls as one long column of identical cards and your
+   eye has nothing to fix on between entries. alternating the tint gives each
+   definition a floor and a ceiling */
 .gloss-group > .gloss-entry:nth-of-type(even) {
   background: rgba(255, 255, 255, 0.045);
 }
 
-/* Hover and target still read as the strongest state, tinted card or not. */
+/* hover and target are still the strongest state, tinted card or not */
 .gloss-group > .gloss-entry:nth-of-type(even):hover,
 .gloss-group > .gloss-entry:nth-of-type(even):target {
   background: rgba(255, 255, 255, 0.075);

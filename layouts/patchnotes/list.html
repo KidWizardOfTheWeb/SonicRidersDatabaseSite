@@ -1,0 +1,36 @@
+{{ define "main" }}
+<link rel="stylesheet" href="{{ "css/patchnotes.css" | relURL }}?v={{ (os.Stat "static/css/patchnotes.css").ModTime.Unix }}">
+{{/* one card per release, newest first. the card is the picker, the version
+     number is what you come in knowing so it leads and the summary goes under
+     it. releases sort by weight because a version string ("2.4.6" against
+     "2.10") doesn't compare the way players expect */}}
+{{ $versions := sort .Pages "Weight" "desc" }}
+<div class="patch">
+  <h1 class="post-title">{{ .Title }}</h1>
+
+  {{ with .Content }}<div class="patch-intro">{{ . }}</div>{{ end }}
+
+  {{ if $versions }}
+    <ul class="patch-versions">
+      {{ range $versions }}
+        <li class="patch-card">
+          <a class="patch-card__link" href="{{ .RelPermalink }}">
+            {{/* a version can name a character and use its art on the card, the
+                 version number and summary stay as the text */}}
+            {{ with .Params.cover }}
+              <span class="patch-card__thumb"><img src="{{ . | relURL }}" alt="" loading="lazy" decoding="async"></span>
+            {{ end }}
+            <span class="patch-card__text">
+              <span class="patch-card__version">v{{ .Params.version | default .Title }}</span>
+              {{ with .Description }}<span class="patch-card__desc">{{ . }}</span>{{ end }}
+              <span class="patch-card__more">Read the notes</span>
+            </span>
+          </a>
+        </li>
+      {{ end }}
+    </ul>
+  {{ else }}
+    <p class="patch-empty">No patch notes have been added yet.</p>
+  {{ end }}
+</div>
+{{ end }}

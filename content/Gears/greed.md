@@ -2,7 +2,7 @@
 #date = '2026-11-24T00:00:00-05:00'
 draft = false
 title = 'Greed'
-cover = "/img/gears/Greed.png"
+cover = "/img/gears/greed.png"
 tags = ["Gear", "Board", "Air Gear", "High Boosting"]
 #keywords = ["", ""]
 description = "The ring hungry gear."

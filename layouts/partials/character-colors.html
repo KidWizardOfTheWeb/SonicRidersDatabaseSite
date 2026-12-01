@@ -1,15 +1,15 @@
-{{- /* Colours character names inside a chunk of rendered HTML, using the palette
-       in data/character_colors.toml. Add a name to a [[character]] entry there and
+{{- /* colours character names inside a chunk of rendered HTML using the palette
+       in data/character_colors.toml. add a name to a [[character]] entry there and
        every glossary page picks it up.
 
-       An entry's `name` is either one name or a list of names that all take the
-       same colour, so the palette is flattened to one row per name before any
-       matching happens; a name listed twice would otherwise be matched twice.
+       a `name` is either one name or a list of names that share a colour, so the
+       palette gets flattened to one row per name first. a name listed twice would
+       be matched twice otherwise.
 
-       Only text outside HTML tags is rewritten, so links, ids and attributes are
-       left alone. Names are applied longest first and swapped for placeholder
-       tokens before any markup is inserted, which keeps "Super Sonic" from
-       turning into "Super <span>Sonic</span>". */ -}}
+       only text outside html tags gets rewritten so links, ids and attributes
+       stay alone. names go longest first and get swapped for placeholder tokens
+       before any markup goes in, so "Super Sonic" can't turn into
+       "Super <span>Sonic</span>" */ -}}
 {{- $html := string . -}}
 {{- $rows := slice -}}
 {{- range hugo.Data.character_colors.character -}}
@@ -21,7 +21,7 @@
 {{- end -}}
 {{- $ranked := sort $rows "len" "desc" -}}
 
-{{- /* Phrases that contain a name but are not a mention of that character. */ -}}
+{{- /* phrases that contain a name but aren't talking about that character */ -}}
 {{- $skip := slice "Sonic Riders" "E10R/B/Y" "E10R/E10B/E10Y" -}}
 
 {{- $out := slice -}}
@@ -34,7 +34,7 @@
       {{- $text = replace $text $phrase (printf "\x05%d\x05" $i) -}}
     {{- end -}}
     {{- range $i, $c := $ranked -}}
-      {{- /* Only "." (Dr. Eggman) is regex-special in the names we ship. */ -}}
+      {{- /* only "." (Dr. Eggman) is regex special in the names we have */ -}}
       {{- $text = replaceRE (printf `\b%s\b` (replace $c.name "." "\\.")) (printf "\x03%d\x03" $i) $text -}}
     {{- end -}}
     {{- range $i, $c := $ranked -}}
@@ -46,6 +46,6 @@
     {{- $out = $out | append $text -}}
   {{- end -}}
 {{- end -}}
-{{- /* safeHTML here, not at the call site: this partial runs in an HTML
-       context, so without it the markup below would be escaped on the way out. */ -}}
+{{- /* safeHTML here and not where it gets called, this partial runs in an html
+       context so the markup below would come out escaped otherwise */ -}}
 {{- delimit $out "" | safeHTML -}}

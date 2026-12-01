@@ -1,27 +1,26 @@
-/* Details panel shared by character pages (the archetype a character uses) and
-   gear pages (the gear's own properties). Each fact is one line — label, value,
-   then the level or situation it applies to — so a panel that has nothing to say
-   about a stat simply has no line for it, instead of a table full of empty
-   cells. The classes are generic on purpose, so both pages read the same way. */
+/* details panel shared by character pages (the archetype) and gear pages (the
+   gear's own properties). each fact is one line, label, value, then the level or
+   situation it applies to, so a panel with nothing to say about a stat just has
+   no line instead of a table full of empty cells. the classes are generic on
+   purpose so both pages read the same */
 .detail-panel {
   --detail-accent: var(--theme-color, #1ba39c);
   --detail-line: color-mix(in srgb, var(--foreground, #eceae5) 14%, transparent);
-  /* Full width, like the table above: a narrower column here read as a card
-     dropped onto the page rather than as the next part of it. */
+  /* full width like the table above, a narrower column read as a card dropped
+     onto the page instead of the next part of it */
   margin: 0;
 }
 
-/* Same size as the markdown headings above, with no rule or colour of its own,
-   so the section continues the page instead of starting a new panel. */
+/* same size as the markdown headings above, no rule or colour of its own, so
+   the section continues the page and doesn't start a new panel */
 .detail-panel__title {
   margin: 25px 0 14px;
   font-size: calc(var(--font-size, 1rem) * 1.35);
   letter-spacing: 0;
 }
 
-/* What everything below describes, so it takes the title treatment the page
-   already gives its own title: accent-coloured, above body size, on a line of
-   its own rather than trailing a sentence. */
+/* what everything below describes, so it gets the title treatment: accent
+   coloured, above body size, on its own line instead of trailing a sentence */
 .detail-panel__name {
   margin: 0;
   font-size: calc(var(--font-size, 1rem) * 1.3);
@@ -47,8 +46,8 @@
   color: color-mix(in srgb, var(--foreground, #eceae5) 78%, transparent);
 }
 
-/* Hairlines between lines, the way the table rules its rows: the reader can
-   see where one fact ends without the section becoming a second table. */
+/* hairlines between lines like the table rules its rows, so you can see where
+   one fact ends without the section turning into a second table */
 .detail-panel__rows {
   margin: 16px 0 0;
   padding: 0;
@@ -65,8 +64,8 @@
   border-bottom: 1px solid var(--detail-line);
 }
 
-/* Labels borrow the table's header treatment — uppercase, tracked, a step down
-   in weight — so a fact reads as the same kind of information in both places. */
+/* labels borrow the table header treatment, uppercase and tracked and a step
+   down in weight, so a fact reads the same in both places */
 .detail-row__label {
   margin: 0;
   font-family: monospace;
@@ -81,7 +80,7 @@
   font-weight: 600;
 }
 
-/* The scope qualifies the value, so it follows it quietly on the same line. */
+/* the scope qualifies the value so it follows it quietly on the same line */
 .detail-row__scope {
   margin-left: 8px;
   font-family: monospace;
@@ -106,30 +105,30 @@
 }
 
 @media (max-width: 600px) {
-  /* No room for two columns: the scope drops under the value. */
+  /* no room for two columns, the scope drops under the value */
   .detail-row {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-/* --- Beside the image -----------------------------------------------------
-   On a wide window the panel sits next to the page's image, where there is room
-   for it: the image anchors the column and the panel fills the width beside it.
-   Narrow windows stack them, which the rules above already do. */
+/* --- beside the image -----------------------------------------------------
+   on a wide window the panel sits next to the page's image where there's room,
+   the image anchors the column and the panel fills the width beside it. narrow
+   windows stack them, which the rules above already do */
 @media (min-width: 900px) {
   .detail-top {
     display: grid;
-    /* The portraits are 320px wide plus the image frame, so this column holds
-       one at its natural size and the panel takes the rest of the page. */
+    /* portraits are 320px wide plus the frame, so this column holds one at its
+       natural size and the panel takes the rest */
     grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
     gap: 26px;
     align-items: start;
   }
 
-  /* Gear renders are 200px square, so a portrait-sized column would leave the
-     image floating in empty space. The column is narrower than a portrait's,
-     but the image fills it: at its natural size it read small beside the panel
-     rather than anchoring it. */
+  /* gear renders are 200px square so a portrait sized column would leave the
+     image floating in empty space. this column is narrower than a portrait's but
+     the image fills it, at natural size it looked small next to the panel instead
+     of anchoring it */
   .detail-top--gear {
     grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
   }
@@ -140,14 +139,14 @@
     height: auto;
   }
 
-  /* In the grid the column owns the spacing, so the image's own margins would
-     only push it out of line with the panel. */
+  /* in the grid the column owns the spacing, the image's own margins would just
+     push it out of line with the panel */
   .detail-top .post-cover {
     margin: 0;
   }
 
-  /* A tint and a hairline give the panel its own surface beside the image's
-     heavy frame without competing with it. */
+  /* a tint and a hairline give the panel its own surface next to the image's
+     heavy frame without fighting it */
   .detail-panel {
     padding: 16px 18px;
     background: rgba(255, 255, 255, 0.04);

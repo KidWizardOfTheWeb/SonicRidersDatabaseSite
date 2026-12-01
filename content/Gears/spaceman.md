@@ -15,7 +15,7 @@ archetype = ["Standard"]
 top_speed = [172, 185, 198]
 acceleration = "-5"
 boost_speed = [215, 235, 245]
-boost_cost = ["25 air", "30 air", "40 air"]
+boost_cost = ["30 air", "35 air", "45 air"]
 fuel_cap = ["100 air", "150 air", "200 air"]
 passive_drain = ["None", "0 air"]
 trick_modifier = []
@@ -30,7 +30,7 @@ flags = [
 abilities = [
   "Slowfall",
   "Re-entry",
-  "Passively gains air while airborne",
+  "Passively gains air while airborne, doubled when slowfalling",
   "50% increased [fast fall](/glossary/fastfall/) speed",
 ]
 +++

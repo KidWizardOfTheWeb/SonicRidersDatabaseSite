@@ -1,6 +1,6 @@
-/* Glossary index: filter terms by title or definition text, keep the A–Z bar
-   in step with what is visible, and mirror the query in the URL so a search
-   can be linked to. */
+/* glossary index: filter terms by title or definition text, keep the A–Z bar in
+   step with what's visible, and put the query in the url so a search can be
+   linked */
 document.addEventListener("DOMContentLoaded", () => {
   const root = document.querySelector("[data-glossary]");
   if (!root) return;
@@ -19,8 +19,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const normalize = text => text.toLowerCase().replace(/\s+/g, " ").trim();
 
-  /* The searchable text is captured once: each card holds its term and its
-     full definition, so a word from a definition finds the term. */
+  /* the searchable text is grabbed once, each card has its term and its full
+     definition so a word from a definition finds the term */
   entries.forEach(entry => {
     entry.dataset.text = normalize(entry.textContent);
   });
@@ -51,8 +51,8 @@ document.addEventListener("DOMContentLoaded", () => {
       group.hidden = !shownLetters.has(group.dataset.letter);
     });
 
-    /* The term rail mirrors the list, so a search hides the terms it filtered
-       out and drops the letter headings left with nothing under them. */
+    /* the term rail mirrors the list so a search hides the terms it filtered out
+       and drops letter headings left with nothing under them */
     tocLinks.forEach(link => {
       const entry = byId.get(link.getAttribute("href").slice(1));
       link.hidden = Boolean(entry && entry.hidden);
@@ -69,8 +69,8 @@ document.addEventListener("DOMContentLoaded", () => {
     syncUrl(query.trim());
   };
 
-  /* Cross-links in definitions point at the other term's own page. The target
-     is already on this page, so they jump to its card instead of leaving. */
+  /* cross links in definitions point at the other term's own page. the target is
+     already on this page so they jump to its card instead of leaving */
   const anchorsByUrl = new Map();
   entries.forEach(entry => {
     if (entry.dataset.url) anchorsByUrl.set(entry.dataset.url.replace(/\/+$/, ""), entry.id);
@@ -81,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const target = id && document.getElementById(id);
     if (!target) return;
     link.setAttribute("href", `#${id}`);
-    /* An active search can be hiding the target, so drop it before jumping. */
+    /* an active search might be hiding the target so clear it before jumping */
     link.addEventListener("click", () => {
       if (!input?.value || !target.hidden) return;
       input.value = "";
@@ -89,9 +89,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  /* A term jumped to from the rail stays marked in it, so the rail shows which
-     term the page is on. Hrefs are compared decoded: some term ids contain a
-     slash, which survives as written. */
+  /* a term you jumped to from the rail stays marked so the rail shows which term
+     the page is on. hrefs are compared decoded, some term ids have a slash which
+     survives as written */
   const railTargets = tocLinks.map(link => {
     const id = link.getAttribute("href").slice(1);
     try {
@@ -106,7 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       id = decodeURIComponent(id);
     } catch (error) {
-      /* A malformed escape cannot name a term; compare it as written. */
+      /* a malformed escape can't name a term, compare it as written */
     }
     tocLinks.forEach((link, index) => {
       link.classList.toggle("is-current", Boolean(id) && railTargets[index] === id);
@@ -135,8 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
     apply("");
   });
 
-  /* "/" jumps to the search box, Escape clears it — the same shortcuts the
-     gear sheet uses. */
+  /* "/" jumps to the search box and escape clears it, same as the gear sheet */
   document.addEventListener("keydown", event => {
     const target = event.target;
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName) || target.isContentEditable;

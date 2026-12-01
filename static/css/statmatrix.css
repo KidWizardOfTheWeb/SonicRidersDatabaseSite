@@ -1,4 +1,4 @@
-/* Spreadsheet controls and table styles; scoped to sheet components. */
+/* spreadsheet controls and table styles, scoped to the sheet */
 .sheet-controls-bar {
     display: flex;
     gap: 10px;
@@ -7,8 +7,8 @@
     flex-wrap: wrap;
   }
 
-  /* The search box carries the only visible prompt for how to use the sheet,
-     so it gets a fill and a stronger border than the surrounding controls. */
+  /* the search box is the only visible hint about how the sheet works so it gets
+     a fill and a stronger border than everything around it */
   .sheet-filter-box {
     flex: 1;
     min-width: 240px;
@@ -58,7 +58,7 @@
     font-weight: bold;
   }
 
-  /* Level Filter Segmented Toggle */
+  /* level filter toggle */
   .level-filter-group {
     display: inline-flex;
     align-items: center;
@@ -102,7 +102,7 @@
     white-space: nowrap;
   }
 
-  /* Column chooser panel */
+  /* column chooser panel */
   .column-panel {
     display: flex;
     flex-direction: column;
@@ -154,15 +154,15 @@
     cursor: not-allowed;
   }
 
-  /* Hidden columns keep their cells in the DOM so index lookups stay stable. */
+  /* hidden columns keep their cells in the dom so index lookups stay stable */
   .sheet-wrapper .sheet-table th.sheet-col-hidden,
   .sheet-wrapper .sheet-table td.sheet-col-hidden {
     display: none !important;
   }
 
-  /* Tier values as aligned slots: every level gets its own narrow column with
-     a hairline divider, so "177 / 190 / 210" becomes a small readable ladder
-     instead of a run of slashes. */
+  /* tier values as slots, every level gets its own narrow column with a hairline
+     between them so "177 / 190 / 210" is a small readable ladder and not a run of
+     slashes */
   .sheet-wrapper .sheet-table .level-text.tier-list {
     display: inline-flex;
     align-items: baseline;
@@ -172,8 +172,8 @@
     min-width: 3ch;
     text-align: right;
     font-variant-numeric: tabular-nums;
-    /* Slots never shrink below their content, so a range such as "171-245"
-       cannot be squeezed into the divider beside it. */
+    /* slots never shrink below their content so a range like "171-245" can't get
+       squeezed into the divider next to it */
     flex: 0 0 auto;
   }
 
@@ -183,8 +183,8 @@
     border-left: 1px solid rgba(255, 255, 255, 0.16);
   }
 
-  /* Lv1 -> Lv3 progression sparkline inside a stat cell. It is absolutely
-     positioned so it never widens the column or shifts the number off-centre. */
+  /* lv1 -> lv3 progression sparkline inside a stat cell. absolutely positioned so
+     it never widens the column or pushes the number off centre */
   .sheet-wrapper .sheet-table td.level-cell {
     position: relative;
   }
@@ -202,8 +202,8 @@
     pointer-events: none;
   }
 
-  /* Only meaningful once a single tier is shown; in "All" the cell already
-     lists every tier, and the overlay would collide with that longer text. */
+  /* only useful once a single tier is showing. in "All" the cell already lists
+     every tier and the overlay would sit on that longer text */
   .sheet-wrapper .sheet-table.tier-all .tier-spark {
     display: none;
   }
@@ -229,7 +229,7 @@
     .tier-spark i { transition: none; }
   }
 
-  /* Main Datasheet Table Styles */
+  /* main sheet table */
   .sheet-wrapper {
     overflow: auto;
     max-height: 75vh;
@@ -268,7 +268,7 @@
     text-align: center !important;
   }
 
-  /* Sticky Top Headers with Box-Shadow to prevent border bleed-through */
+  /* sticky top headers, the shadow stops the borders bleeding through */
   .sheet-wrapper .sheet-table th {
     position: sticky;
     top: 0;
@@ -287,7 +287,7 @@
     user-select: none;
   }
 
-  /* Sortable Header Styling */
+  /* sortable headers */
   .sheet-wrapper .sheet-table th.sortable {
     cursor: pointer;
     transition: background-color 0.15s ease;
@@ -316,7 +316,7 @@
     border-left: 0;
   }
 
-  /* Sticky Left Columns */
+  /* sticky left columns */
   .sheet-wrapper .sheet-table th.sticky-icon,
   .sheet-wrapper .sheet-table td.sticky-icon {
     position: sticky;
@@ -342,7 +342,7 @@
     will-change: transform;
   }
 
-  /* Highest z-index for top-left sticky corners */
+  /* top left sticky corners sit above everything else */
   .sheet-wrapper .sheet-table th.sticky-name,
   .sheet-wrapper .sheet-table th.sticky-icon {
     z-index: 20;
@@ -360,7 +360,7 @@
   }
 
 
-  /* Open table grid: quiet horizontal rules instead of boxed-in cells. */
+  /* open grid, quiet horizontal rules instead of boxed in cells */
   .sheet-wrapper .sheet-table tbody tr:nth-child(even) td:not(.sticky-icon):not(.sticky-name) {
     background: rgba(255, 255, 255, 0.018);
   }
@@ -385,7 +385,7 @@
     color: #fff;
   }
 
-  /* Wrapping cells for Flags and Abilities */
+  /* flags and abilities wrap */
   .sheet-wrapper .sheet-table td.cell-details {
     text-align: left;
     white-space: normal;
@@ -429,7 +429,7 @@
     .gear-sheet-icon { width: 68px; height: 46px; }
   }
 
-/* Refined spreadsheet borders: subtle row guides and deliberate column grouping. */
+/* subtler borders, light row guides, columns grouped on purpose */
 .sheet-wrapper {
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 5px;
@@ -451,7 +451,7 @@
   box-shadow: none;
 }
 
-/* Light vertical rules separate information groups, not every single cell. */
+/* thin vertical rules split information groups and not every cell */
 .sheet-wrapper .sheet-table th:nth-child(3),
 .sheet-wrapper .sheet-table td:nth-child(3),
 .sheet-wrapper .sheet-table th:nth-child(5),
@@ -463,7 +463,7 @@
   border-left: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* Stronger but restrained divider after the two sticky identity columns. */
+/* a stronger divider after the two sticky identity columns */
 .sheet-wrapper .sheet-table th.sticky-name,
 .sheet-wrapper .sheet-table td.sticky-name {
   border-right: 1px solid rgba(255, 255, 255, 0.22);
@@ -486,7 +486,7 @@
   .sheet-wrapper { border-radius: 3px; }
 }
 
-/* Consistent spreadsheet grid: every column and row gets the same separators. */
+/* every column and row gets the same grid now */
 .sheet-wrapper .sheet-table {
   border-collapse: separate;
   border-spacing: 0;
@@ -500,7 +500,7 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.11);
 }
 
-/* Remove the earlier selective group dividers; all columns now share a grid. */
+/* drops the earlier group dividers, all columns share one grid */
 .sheet-wrapper .sheet-table th:nth-child(3),
 .sheet-wrapper .sheet-table td:nth-child(3),
 .sheet-wrapper .sheet-table th:nth-child(5),
@@ -523,7 +523,7 @@
   box-shadow: none;
 }
 
-/* Keep the sticky identity columns in sync with the alternating row colors. */
+/* keep the sticky identity columns matching the alternating rows */
 .sheet-wrapper .sheet-table tbody tr:nth-child(odd) > td {
   background-color: rgba(255, 255, 255, 0.012);
 }
@@ -557,7 +557,7 @@
   background-color: rgba(255, 255, 255, 0.085);
 }
 
-/* A slightly clearer edge after the frozen gear name column. */
+/* a slightly clearer edge after the frozen gear name */
 .sheet-wrapper .sheet-table th.sticky-name,
 .sheet-wrapper .sheet-table td.sticky-name {
   border-right: 1px solid rgba(255, 255, 255, 0.24);
@@ -568,7 +568,7 @@
   border-bottom: 0;
 }
 
-/* Distinct teal category header row, including the sticky Icon and Name headers. */
+/* teal category header row, sticky icon and name headers included */
 .sheet-wrapper .sheet-table thead th,
 .sheet-wrapper .sheet-table thead th.sticky-icon,
 .sheet-wrapper .sheet-table thead th.sticky-name {
@@ -594,11 +594,11 @@
   opacity: 1;
 }
 
-/* Final sticky-column and category-header refinements. */
+/* last sticky column and category header fixes */
 .sheet-wrapper .sheet-table tbody tr:nth-child(odd) > td,
 .sheet-wrapper .sheet-table tbody tr:nth-child(odd) > td.sticky-icon,
 .sheet-wrapper .sheet-table tbody tr:nth-child(odd) > td.sticky-name {
-  /* Fully opaque so horizontally scrolling cells cannot show through. */
+  /* fully opaque so cells scrolling under it don't show through */
   background-color: #2C2C2C;
 }
 
@@ -611,7 +611,7 @@
 .sheet-wrapper .sheet-table tbody tr:hover > td,
 .sheet-wrapper .sheet-table tbody tr:hover > td.sticky-icon,
 .sheet-wrapper .sheet-table tbody tr:hover > td.sticky-name {
-  /* Keep the frozen cells opaque on hover as well. */
+  /* keep the frozen cells opaque on hover too */
   background-color: #3A3A3A;
 }
 
@@ -623,7 +623,7 @@
   border-bottom-color: #1BA39C;
 }
 
-/* Keep every header cell visually consistent with the sticky Icon and Name headers. */
+/* every header cell looks like the sticky icon and name headers */
 .sheet-wrapper .sheet-table thead th:not(.sticky-icon):not(.sticky-name) {
   background-color: #1BA39C;
   color: #ffffff;
@@ -643,7 +643,7 @@
   vertical-align: -1px;
 }
 
-/* Unified, subtle row striping across every column, including the sticky gear cells. */
+/* the same subtle striping on every column, sticky gear cells included */
 .sheet-wrapper .sheet-table tbody tr:nth-child(odd) > td,
 .sheet-wrapper .sheet-table tbody tr:nth-child(odd) > td.sticky-icon,
 .sheet-wrapper .sheet-table tbody tr:nth-child(odd) > td.sticky-name {
@@ -662,8 +662,8 @@
   background-color: #292929 !important;
 }
 
-/* Tighten the frame around the table: the site theme adds vertical table
-   margins globally, which otherwise create empty space inside this wrapper. */
+/* tighten the frame, the theme adds vertical table margins that leave empty
+   space inside this wrapper */
 .sheet-wrapper {
   box-sizing: border-box;
   height: auto;
@@ -674,9 +674,9 @@
   margin: 0 !important;
 }
 
-/* Remove the corner-only gap around the scrollable spreadsheet. The scroll
-   viewport must have no inner padding, and the table must start at its exact
-   top-left corner while retaining its natural content height/width. */
+/* no gap around the scrollable sheet. the scroll viewport can't have inner
+   padding and the table has to start at its exact top left corner while keeping
+   its natural height and width */
 .sheet-wrapper {
   padding: 0 !important;
   margin: 15px 0 25px 0;
@@ -703,8 +703,8 @@
 }
 
 
-/* Restore a close-fitting outer frame without adding space around the table.
-   An outline does not take up layout space, so the frame hugs the scroll viewport. */
+/* close fitting frame with no space around the table. an outline takes up no
+   layout space so the frame hugs the scroll viewport */
 .sheet-wrapper {
   border: 0 !important;
   outline: 1px solid rgba(255, 255, 255, 0.16);
@@ -718,7 +718,7 @@
   border: 0 !important;
 }
 
-/* Subtle gear-icon lift and glow when its spreadsheet row is hovered. */
+/* the gear icon lifts and glows a little when you hover its row */
 .sheet-wrapper .gear-sheet-icon {
   position: relative;
   z-index: 1;
@@ -741,10 +741,9 @@
   }
 }
 
-/* Slightly compact the spreadsheet, similar to viewing the browser at 90% zoom.
-   The table is sized to its content instead of being stretched to the viewport,
-   so every column keeps the width its own content needs and hiding columns in
-   the column chooser does not widen the remaining ones. */
+/* compact the sheet a bit, like the browser at 90% zoom. the table sizes to its
+   content instead of stretching to the viewport so every column keeps the width it
+   needs and hiding a column doesn't widen the rest */
 .sheet-wrapper > .sheet-table {
   zoom: 0.9;
   table-layout: auto;
@@ -753,7 +752,7 @@
 }
 
 
-/* Restore the missing left edge beside the sticky gear-icon column. */
+/* puts the left edge back next to the sticky gear icon column */
 .sheet-wrapper .sheet-table {
   border-left: 0;
 }
@@ -763,10 +762,10 @@
   border-left: 1px solid rgba(255, 255, 255, 0.11);
 }
 
-/* Rank badge beside the gear name, shown only while a stat column is sorted.
-   Smaller, dimmer, and set off from the name so the leaderboard order reads at
-   a glance, with the top three taking medal colors. The colors are marked
-   important so no broader sheet rule can flatten them back to plain text. */
+/* rank badge next to the gear name, only while a stat column is sorted. smaller
+   and dimmer and set off from the name so the order reads at a glance, top three
+   get medal colours. marked important so no other sheet rule flattens them back
+   to plain text */
 .rank-badge {
   display: inline-block;
   min-width: 2ch;

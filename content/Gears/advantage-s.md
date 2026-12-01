@@ -16,13 +16,13 @@ archetype = ["Standard"]
 top_speed = ["172*", "185*", "198*"]
 acceleration = "-3.525"
 boost_speed = [200, 230, 250]
-boost_cost = ["33 air", "40 air", "50 air"]
+boost_cost = ["35 air", "45 air", "55 air"]
 fuel_cap = ["100 air", "150 air", "200 air"]
 passive_drain = ["None", "0 air"]
 trick_modifier = []
 shortcut_modifier = []
-tornado_cost = ["33 air", "40 air", "50 air"]
-drift_cost = ["6.96 air", "12 air", "16.98 air"]
+tornado_cost = ["35 air", "50 air", "60 air"]
+drift_cost = ["10.86 air", "15.9 air", "20.88 air"]
 dd_frames = ["60"]
 drift_cap = ["250", "260", "270"]
 drift_dash = ["+50", "+80", "+100"]
@@ -30,7 +30,7 @@ weight = "-0.25"
 flags = [
 ]
 abilities = [
-  "Runs Faster: 190/210/220",
+  "Runs Faster: 195/205/225",
   "Can Charge Jump and Drift while Running",
   "Constantly in Run State"
 ]
@@ -56,9 +56,9 @@ placeholder
 <tbody>
   <tr>
     <td class="tg-v1h3">Running Speed</td>
-    <td>190</td>
+    <td>195</td>
+    <td>205</td>
     <td>225</td>
-    <td>240</td>
   </tr>
   <tr>
     <td>Top speed</td>

@@ -1,14 +1,13 @@
-/* Browse index for /gears/ and /characters/: a searchable A–Z grid of icon
-   cards. Colours come from the theme's variables so the page follows the rest
-   of the site. */
+/* browse index for /gears/ and /characters/: a searchable A–Z grid of icon
+   cards. colours come from the theme so the page matches the rest of the site */
 .browse {
   --browse-accent: var(--theme-color, #1ba39c);
   --browse-line: var(--border-color, rgba(255, 255, 255, 0.18));
 }
 
-/* Group anchors sit right under the sticky search bar, so they only need to
-   clear it — the site-wide fifth-of-the-window offset would drop the letter
-   heading halfway down the page. */
+/* group anchors sit right under the sticky search bar so they only have to
+   clear it. the site-wide fifth-of-the-window offset would drop the letter
+   heading halfway down the page */
 html:has([data-browse]) {
   --anchor-offset: 96px;
 }
@@ -17,7 +16,7 @@ html:has([data-browse]) {
   scroll-margin-top: 104px;
 }
 
-/* Search and count stay reachable while scrolling the grid. */
+/* search and count stay reachable while you scroll the grid */
 .browse-toolbar {
   position: sticky;
   top: 0;
@@ -38,8 +37,8 @@ html:has([data-browse]) {
   margin: 0;
 }
 
-/* The visible label would only repeat the placeholder, so it stays for screen
-   readers. */
+/* the visible label would just repeat the placeholder so it's only there for
+   screen readers */
 .browse-search__label {
   position: absolute;
   width: 1px;
@@ -76,7 +75,7 @@ html:has([data-browse]) {
   outline: none;
 }
 
-/* Chrome's own clear affordance would sit next to the explicit button. */
+/* chrome's own clear button would sit right next to the explicit one */
 .browse-search__input::-webkit-search-cancel-button {
   -webkit-appearance: none;
   appearance: none;
@@ -132,8 +131,8 @@ html:has([data-browse]) {
   margin: 0;
 }
 
-/* The icon carries the recognition, so it sits beside the name rather than
-   above it: two or three cards fit per row and the whole cast stays scannable. */
+/* the icon is what you recognise so it sits beside the name and not above it,
+   that way two or three cards fit per row and you can scan the whole cast */
 .browse-card__link {
   display: flex;
   align-items: center;
@@ -192,8 +191,8 @@ html:has([data-browse]) {
   line-height: 1.25;
 }
 
-/* The one-line summary from each entry's front matter: it says what the gear
-   or character does, which the type tags alone do not. */
+/* the one line summary from each entry's front matter, says what the gear or
+   character does which the type tags don't */
 .browse-card__desc {
   margin: 2px 0 0;
   font-size: 0.9rem;

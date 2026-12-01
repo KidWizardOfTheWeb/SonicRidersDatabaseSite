@@ -1,14 +1,14 @@
-{{/* Renders one gear stat from the page's [stats] table.
+{{/* renders one gear stat from the page's [stats] table.
      {{< stat "top_speed" >}}   every value, joined
      {{< stat "top_speed" 1 >}} one value, by index
 
-     Flags, abilities and archetypes hold prose rather than numbers, so they
-     render their markdown (abilities often contain links) and join with commas. */}}
+     flags, abilities and archetypes are prose and not numbers, so they render
+     their markdown (abilities often have links) and join with commas */}}
 {{- $key := .Get 0 -}}
 {{- $val := index .Page.Params.stats $key -}}
 {{- $prose := or (eq $key "flags") (eq $key "abilities") (eq $key "archetype") -}}
-{{- /* .Get returns an empty value rather than nil for a missing index, so the
-       presence of the index has to come from .Params. */ -}}
+{{- /* .Get gives an empty value instead of nil for a missing index, so whether
+       the index was there has to come from .Params */ -}}
 {{- $hasIdx := gt (len .Params) 1 -}}
 {{- $out := "" -}}
 

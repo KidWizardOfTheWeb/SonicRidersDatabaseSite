@@ -1,7 +1,7 @@
-{{- /* Colours a few words: {{< color accent >}}text{{< /color >}}.
-       The palette lives in static/css/colors.css — add a class there, then add
-       its name to $palette below. Inner content is rendered as inline markdown,
-       so **bold** and [links](...) still work inside the span. */ -}}
+{{- /* colours a few words: {{< color accent >}}text{{< /color >}}.
+       the palette is in static/css/colors.css, add a class there then add the
+       name to $palette below. inner content is rendered as inline markdown so
+       **bold** and [links](...) work inside the span */ -}}
 {{- $name := lower (string (.Get 0 | default "")) -}}
 {{- $palette := slice "accent" "cyan" "purple" "muted" -}}
 {{- if not (in $palette $name) -}}

@@ -13,9 +13,9 @@ hideComments = true
 fuel_type = "Rings"
 archetype = ["Drifting", "High Boosting"]
 top_speed = [177]
-acceleration = "+46.328"
+acceleration = "+46.328 | -5"
 boost_speed = ["240 - 270 - 280 - 290"]
-boost_cost = ["10 - 15 - 20 - 30 rings"]
+boost_cost = ["15 - 20 - 25 - 35 rings"]
 fuel_cap = ["100 rings"]
 passive_drain = ["Normal", "0.54 rings"]
 trick_modifier = []
@@ -27,7 +27,7 @@ drift_cap = "260"
 drift_dash = ["+80"]
 weight = "-0.25"
 flags = [
-  "Starts with 30 rings",
+  "Starts with 50 rings",
   "Cannot use [pits](/glossary/air-pit/)",
   "[Sticky Fingers](/glossary/stickyfingers/)",
 ]

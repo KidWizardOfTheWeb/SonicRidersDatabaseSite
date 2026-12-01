@@ -24,10 +24,10 @@
     {{- end -}}
   </div>
 
-  {{/* The index card carries the alternate names and the flag/ability markers
-       above the definition; a term opened on its own page needs them for the
-       same reason, or a reader arriving from a gear page never learns the
-       term's short name or that it describes a flag. */}}
+  {{/* the index card shows the alternate names and the flag/ability markers
+       above the definition. a term on its own page needs them too, otherwise
+       someone coming from a gear page never sees the short name or that it's a
+       flag */}}
   {{ with .Params.aka }}
     <p class="gloss-entry__aka"><span class="gloss-entry__aka-label">Also known as</span>{{ range $i, $a := . }}{{ if $i }}<span class="gloss-entry__aka-sep">·</span>{{ end }}<span class="gloss-entry__aka-term">{{ $a }}</span>{{ end }}</p>
   {{ end }}
@@ -64,8 +64,8 @@
 
   {{ partial "glossary-seealso.html" . }}
 
-  {{/* Neighbouring terms in the same A–Z order the index uses, so a term page
-       leads somewhere instead of ending the visit. */}}
+  {{/* previous and next term in the same A–Z order the index uses, so a term
+       page doesn't just end */}}
   {{ $pos := -1 }}
   {{ range $i, $t := $terms }}{{ if eq $t.RelPermalink $.RelPermalink }}{{ $pos = $i }}{{ end }}{{ end }}
   {{ $prev := false }}

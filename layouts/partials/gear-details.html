@@ -1,6 +1,6 @@
-{{/* A gear's own properties, read from the page's [stats] front matter so the
-     page never has to repeat them in a table. Empty values simply have no line,
-     and flags and mechanics keep their glossary links. */}}
+{{/* a gear's own properties, read from the page's [stats] front matter so the
+     page doesn't repeat them in a table. empty values just get no line, and flags
+     and mechanics keep their glossary links */}}
 {{ $page := . }}
 {{ $stats := .Params.stats }}
 {{ if $stats }}

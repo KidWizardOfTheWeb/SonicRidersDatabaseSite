@@ -1,8 +1,8 @@
-/* Named colours for prose, used by the color shortcode:
+/* named colours for prose, used by the color shortcode:
      {{< color accent >}}text{{< /color >}}
-   Values follow the theme's own variables so a word stays in step with the
-   rest of the page. Add a class here and its name to the palette list in
-   layouts/shortcodes/color.html. */
+   values follow the theme variables so a word stays in step with the rest of
+   the page. add a class here and its name to the palette in
+   layouts/shortcodes/color.html */
 .word-accent {
   color: var(--accent, #eec35e);
 }

@@ -26,6 +26,7 @@ drift_cap = ["250", "260", "270"]
 drift_dash = "+100"
 weight = "0.25"
 flags = [
+  "Cannot use [pits](/glossary/air-pit/)",
 ]
 abilities = [
   "[Lap leveling](/glossary/lapleveling/)",

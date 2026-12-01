@@ -1,7 +1,7 @@
 {{ define "main" }}
-{{/* Glossary index: every term on one page, grouped A–Z, with a search box that
-     matches titles and definitions. Each term keeps its own page so existing
-     direct links and anchors still work. */}}
+{{/* glossary index: every term on one page, grouped A–Z, with a search box that
+     matches titles and definitions. each term still has its own page so old
+     links and anchors keep working */}}
 <link rel="stylesheet" href="{{ "css/glossary.css" | relURL }}?v={{ (os.Stat "static/css/glossary.css").ModTime.Unix }}">
 
 {{ $all := .Pages.ByTitle }}
@@ -37,8 +37,8 @@
           <p class="gloss-toc__letter">{{ $letter }}</p>
           <ul class="gloss-toc__items">
             {{ range $terms := index $byLetter $letter }}
-              {{/* safeURL keeps terms whose id contains a slash ("CPU Mode/Autopilot")
-                   as a literal fragment instead of an escaped one. */}}
+              {{/* safeURL keeps ids with a slash in them ("CPU Mode/Autopilot") as a
+                   literal fragment and not an escaped one */}}
               <li><a class="gloss-toc__link" href="{{ printf "#%s" (.Title | urlize) | safeURL }}">{{ .Title }}</a></li>
             {{ end }}
           </ul>
@@ -57,18 +57,18 @@
             <article class="gloss-entry" id="{{ .Title | urlize }}" data-url="{{ .RelPermalink }}">
               <h3 class="gloss-entry__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
               {{ with .Params.aka }}<p class="gloss-entry__aka"><span class="gloss-entry__aka-label">Also known as</span>{{ range $i, $a := . }}{{ if $i }}<span class="gloss-entry__aka-sep">·</span>{{ end }}<span class="gloss-entry__aka-term">{{ $a }}</span>{{ end }}</p>{{ end }}
-              {{/* Markers for terms that describe a specific game mechanic rather
-                   than a general concept: `special_flag = true` and
-                   `gear_ability = true` in the front matter. They sit in the
-                   same slot as the alternate names, above the definition. */}}
+              {{/* markers for terms that are about a game mechanic and not a general
+                   concept: `special_flag = true` and `gear_ability = true` in
+                   front matter. sits in the same spot as the alternate names,
+                   above the definition */}}
               {{ $flags := slice }}
               {{ if .Params.special_flag }}{{ $flags = $flags | append "Special Flag" }}{{ end }}
               {{ if .Params.gear_ability }}{{ $flags = $flags | append "Gear Ability" }}{{ end }}
               {{ with $flags }}<p class="gloss-entry__flags">{{ range . }}<span class="gloss-flag">{{ . }}</span>{{ end }}</p>{{ end }}
-              {{/* Sub-headings inside a definition ("## Drift" under Character
-                   Archetypes) would otherwise take the id the rail link uses
-                   for that term, and the browser jumps to whichever comes
-                   first on the page. The ids go: the term card keeps its own. */}}
+              {{/* sub headings inside a definition ("## Drift" under Character
+                   Archetypes) would steal the id the rail link uses for the term
+                   and the browser jumps to whichever comes first. drop the ids
+                   so the term card keeps its own */}}
               <div class="gloss-entry__body">{{ .Content | partial "character-colors.html" | replaceRE "(<h[1-6]) id=\"[^\"]*\"" "$1" | safeHTML }}</div>
               {{ partial "glossary-seealso.html" . }}
             </article>

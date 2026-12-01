@@ -1,6 +1,6 @@
-{{/* "See also" cross-references. The terms are named in the page's
-     `see_also` front-matter list and matched against the section's pages, so a
-     renamed or removed entry drops out instead of leaving a broken link. */}}
+{{/* "see also" links. the terms come from the page's `see_also` list and get
+     matched against the section's pages, so a renamed or deleted term drops out
+     instead of leaving a broken link */}}
 {{ $gloss := site.GetPage "/glossary" }}
 {{ $items := slice }}
 {{ range .Params.see_also }}

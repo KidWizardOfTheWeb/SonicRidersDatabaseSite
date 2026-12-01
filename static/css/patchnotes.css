@@ -1,0 +1,429 @@
+/* patch notes: /patchnotes/ lists the releases and each version has its own
+   page. colours come from the theme so both pages match the rest of the site */
+.patch,
+.patch-version {
+  --patch-accent: var(--accent, #1ba39c);
+  --patch-line: rgba(255, 255, 255, 0.18);
+}
+
+.patch-intro {
+  max-width: 90ch;
+  margin: 0 0 20px;
+}
+
+/* one card per release. the grid only adds columns when there's room for a card
+   wide enough for a portrait, a version and its summary */
+.patch-versions {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.patch-card {
+  margin: 0;
+}
+
+.patch-card__link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 16px 18px;
+  border: 1px solid var(--patch-line);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.patch-card__link:hover,
+.patch-card__link:focus-visible {
+  border-color: var(--patch-accent);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* character art sits beside the version and not above it, the card is short and a
+   portrait on top pushes the version off the first line you look at. the box is
+   portrait shaped so a wide gear render and a tall portrait both fit without
+   stretching */
+.patch-card__thumb {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 120px;
+  margin: 0;
+}
+
+/* the site frames every image with a thick accent border. a portrait inside a card
+   is content and not a picture on its own, so the frame, the padding and the
+   shadow go */
+.patch-card__thumb img {
+  display: block;
+  max-width: 84px;
+  max-height: 120px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: contain;
+}
+
+.patch-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* the version is what you came to pick so it leads the card, like a gear's name
+   leads its card in the browse lists */
+.patch-card__version {
+  font-family: monospace;
+  font-size: calc(var(--font-size, 1rem) * 1.7);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--patch-accent);
+}
+
+.patch-card__desc {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  opacity: 0.82;
+}
+
+/* pinned to the bottom so the call to action lines up across a row of cards with
+   summaries of different lengths */
+.patch-card__more {
+  margin-top: auto;
+  padding-top: 10px;
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--patch-accent);
+}
+
+.patch-empty {
+  font-family: monospace;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+/* --- A single version --------------------------------------------------- */
+
+.patch-back {
+  margin: 0 0 10px;
+  font-family: monospace;
+  font-size: 12.5px;
+}
+
+.patch-back a {
+  color: var(--patch-accent);
+  text-decoration: none;
+}
+
+.patch-back a:hover,
+.patch-back a:focus-visible {
+  text-decoration: underline;
+}
+
+/* takes the slot other pages give a date. before you commit to a long page it
+   says what the release changed */
+.patch-summary {
+  max-width: 90ch;
+  margin: 8px 0 22px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  opacity: 0.82;
+}
+
+/* version chips, every release in the same order as the index so you can jump to
+   a neighbour without going back to the list.
+
+   they also stay at the top of the window while the notes scroll under them. a
+   version page is long and by the middle of it the title is gone, so the marked
+   chip answers "which version is this" and the other releases stay one click
+   away */
+.patch-picker {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 10px 0;
+  background: var(--background, #1a170f);
+  border-top: 1px solid var(--patch-line);
+  border-bottom: 1px solid var(--patch-line);
+}
+
+.patch-picker__label {
+  margin-right: 2px;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.patch-chip {
+  padding: 2px 10px;
+  border: 1px solid var(--patch-line);
+  border-radius: 999px;
+  font-family: monospace;
+  font-size: 12.5px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+a.patch-chip:hover,
+a.patch-chip:focus-visible {
+  border-color: var(--patch-accent);
+  color: var(--patch-accent);
+}
+
+.patch-chip.is-current {
+  border-color: var(--patch-accent);
+  color: var(--patch-accent);
+  background: color-mix(in srgb, var(--patch-accent) 12%, transparent);
+}
+
+/* the summary is the page's intro so the notes start under it and not after the
+   full paragraph margin */
+.patch-version .post-content > div > :first-child {
+  margin-top: 0;
+}
+
+/* a patch note is a document and not a card. without a measure the paragraphs run
+   the width of a wide window and you lose your place on the way back. the measure
+   stops at the top level so nested points stay inside their parent, and tables
+   keep the width their columns need */
+.patch-version .post-content > div > p,
+.patch-version .post-content > div > ul,
+.patch-version .post-content > div > ol,
+.patch-version .post-content > div > blockquote {
+  max-width: 90ch;
+}
+
+/* the notes are mostly nested lists. the site's 25px between list levels spreads
+   one numbered point over half a screen so the levels sit closer here while top
+   level lists keep their normal spacing */
+.patch-version .post-content li > ul,
+.patch-version .post-content li > ol {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+/* --- contents rail ------------------------------------------------------
+   a version page is long and you usually arrive looking for one gear or one
+   mechanic. the rail keeps the sections and what's inside them in view while
+   the notes scroll */
+.patch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 24px;
+  align-items: start;
+}
+
+/* only a document with headings gets a rail, and only then does it take a column
+   of its own. notes without headings keep the full width */
+.patch-layout:has(.patch-toc) {
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+}
+
+.patch-main {
+  min-width: 0;
+}
+
+.patch-toc {
+  position: sticky;
+  top: 88px;
+  max-height: calc(100vh - 104px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0 0 18px;
+  padding-right: 8px;
+  border-right: 1px solid var(--patch-line);
+  font-family: monospace;
+  font-size: 12.5px;
+  line-height: 1.35;
+  scrollbar-width: thin;
+}
+
+.patch-toc__title {
+  margin: 0 0 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--patch-accent);
+  color: var(--patch-accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.patch-toc__items,
+.patch-toc__sublist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.patch-toc__group {
+  margin: 0;
+}
+
+/* only sections get the gap between them, the entries inside read as one list and
+   would drift apart if each one had it too */
+.patch-toc > .patch-toc__items > .patch-toc__group {
+  margin: 0 0 10px;
+}
+
+/* sections are the rail's landmarks so they get the accent, the entries inside
+   stay body colour until hovered */
+.patch-toc__section {
+  display: block;
+  padding: 2px 6px;
+  color: var(--patch-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.patch-toc__sublist {
+  margin-left: 7px;
+  padding-left: 8px;
+  border-left: 1px solid var(--patch-line);
+}
+
+.patch-toc__sublink {
+  display: block;
+  padding: 2px 6px;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.82;
+  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.patch-toc__section:hover,
+.patch-toc__section:focus-visible,
+.patch-toc__sublink:hover,
+.patch-toc__sublink:focus-visible {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--patch-accent);
+  opacity: 1;
+}
+
+/* the heading you're currently under. stays marked while scrolling so the rail
+   answers "where am i" as well as "what's in here", like the glossary rail marks
+   the term you jumped to */
+.patch-toc__section.is-current,
+.patch-toc__sublink.is-current {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--patch-accent);
+  opacity: 1;
+}
+
+/* previous and next release, same as a glossary term page */
+.patch-pager {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 32px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--patch-line);
+  font-family: monospace;
+  font-size: 12.5px;
+}
+
+.patch-pager a {
+  max-width: 48%;
+  color: var(--patch-accent);
+  text-decoration: none;
+}
+
+.patch-pager a:hover,
+.patch-pager a:focus-visible {
+  text-decoration: underline;
+}
+
+.patch-pager a span {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.patch-pager__older {
+  margin-left: auto;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  /* no room for a rail next to the notes on a phone or narrow window, it moves
+     above the document and stops sticking */
+  .patch-layout:has(.patch-toc) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .patch-toc {
+    position: static;
+    max-height: 40vh;
+    margin-bottom: 22px;
+    padding: 0 0 10px;
+    border-right: 0;
+    border-bottom: 1px solid var(--patch-line);
+  }
+}
+
+@media (max-width: 600px) {
+  .patch-versions {
+    grid-template-columns: 1fr;
+  }
+
+  /* wrapped the chips would be four rows on a phone, too much of a small screen.
+     they become one row that scrolls sideways so the pinned bar stays one line */
+  .patch-picker {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .patch-picker > * {
+    flex: 0 0 auto;
+  }
+
+  .patch-pager {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .patch-pager a {
+    max-width: 100%;
+  }
+
+  .patch-pager__older {
+    margin-left: 0;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .patch-card__link,
+  .patch-chip,
+  .patch-toc__sublink {
+    transition: none;
+  }
+}

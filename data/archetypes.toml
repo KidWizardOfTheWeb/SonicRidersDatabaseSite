@@ -1,17 +1,17 @@
-# Archetype effects, transcribed from content/Glossary/archetype.md.
+# archetype effects, copied from content/Glossary/archetype.md.
 #
-# A character page names its archetype in front matter (`archetype = "Late Booster"`);
+# a character page names its archetype in front matter (`archetype = "Late Booster"`),
 # layouts/partials/archetype-details.html looks it up here and prints the effects as a
-# short list on that character's page. Only the stats an archetype actually changes are
-# listed, so an archetype that ignores drift or top speed never produces an empty row.
+# short list on the page. only the stats an archetype actually changes are listed so one
+# that ignores drift or top speed never shows an empty row.
 #
-#   name             display name, matched against the page's front-matter value
-#   aka              other spellings a page may use for the same archetype
+#   name             display name, matched against the front-matter value
+#   aka              other spellings a page might use
 #   glossary_anchor  heading id on /glossary/archetype/ that the name links to
 #   summary          one line on what the archetype is for
-#   note             optional caveat printed under the effect list
-#   effects.stat     the stat or rule the archetype touches
-#   effects.value    the number or rule itself
+#   note             optional caveat under the effect list
+#   effects.stat     the stat or rule it touches
+#   effects.value    the number or rule
 #   effects.when     optional scope: which levels, or what triggers it
 
 [[archetypes]]

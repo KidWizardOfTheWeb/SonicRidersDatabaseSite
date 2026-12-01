@@ -1,4 +1,4 @@
-/* Spreadsheet search, tier filtering, sorting, column visibility, and URL state. */
+/* spreadsheet search, tier filtering, sorting, column visibility and url state */
 document.addEventListener("DOMContentLoaded", () => {
   const table = document.getElementById("gearSheetTable");
   if (!table) return;
@@ -34,9 +34,9 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentSortDir = 1;
   let currentLevel = "all";
 
-  /* Which readings a cell shows at the selected level, each with the tier it
-     belongs to. Level 3 is the last rung of the ladder, so a level 4 gear keeps
-     its fourth reading on screen there instead of dropping one of them. */
+  /* which readings a cell shows at the selected level, each with its tier. level 3
+     is the last rung so a level 4 gear keeps its fourth reading on screen instead
+     of dropping one */
   const getTierSlots = (fullText, level) => {
     const parts = (fullText || "").split("/").map(part => part.trim()).filter(Boolean);
     if (!parts.length) return [];
@@ -49,15 +49,15 @@ document.addEventListener("DOMContentLoaded", () => {
     return [{ label: `Lv. ${at + 1}`, text: parts[at] }];
   };
 
-  /* The same readings as plain text, which is what sorting compares. */
+  /* the same readings as plain text, which is what sorting compares */
   const getTierDisplayText = (fullText, level) => {
     const slots = getTierSlots(fullText, level);
     return slots.length ? slots.map(slot => slot.text).join(" / ") : fullText;
   };
 
-  /* "177 / 190 / 210" reads poorly in a dense sheet, so each tier gets its own
-     slot with a hairline divider: the values line up row to row and the
-     progression is visible without slash noise. */
+  /* "177 / 190 / 210" reads badly in a dense sheet so each tier gets its own slot
+     with a hairline between them, the values line up row to row and you see the
+     progression without the slashes */
   const setLevelCell = (span, fullText, level) => {
     const slots = getTierSlots(fullText, level);
     span.textContent = "";
@@ -76,9 +76,9 @@ document.addEventListener("DOMContentLoaded", () => {
     span.title = slots.map(slot => `${slot.label}: ${slot.text}`).join("  ·  ");
   };
 
-  /* Every number in a reading, e.g. [145, 195] for "145-195". A hyphen between
-     digits is a range, not a sign: it is spaced out first so "145-195" does not
-     read as "145, -195" and "-45% - +15%" keeps both of its signs. */
+  /* every number in a reading, [145, 195] for "145-195". a hyphen between digits is
+     a range and not a sign so it gets spaced out first, and then "145-195" doesn't
+     read as "145, -195" and "-45% - +15%" keeps both signs */
   const numbersIn = value => {
     const cleaned = (value || "")
       .replace(/[\u2013\u2014]/g, "-")
@@ -87,8 +87,8 @@ document.addEventListener("DOMContentLoaded", () => {
     return matches ? matches.map(Number) : [];
   };
 
-  /* One number per tier in a cell such as "177 / 190 / 210". A range counts by
-     its high end, matching how the max-sorted columns are ranked. */
+  /* one number per tier in a cell like "177 / 190 / 210". a range counts by its
+     high end, same as how the max sorted columns get ranked */
   const splitTierValues = value => {
     const text = (value || "").trim();
     if (!text || text === "-") return [];
@@ -100,8 +100,8 @@ document.addEventListener("DOMContentLoaded", () => {
       .filter(number => number !== null && !Number.isNaN(number));
   };
 
-  /* Tier progression sparklines: bars are scaled against the best gear in
-     the sheet so heights stay comparable between rows. */
+  /* tier progression sparklines, bars are scaled against the best gear in the
+     sheet so heights compare between rows */
   const SPARK_COLUMNS = ["top_speed", "drift_cap"];
   const sparkMax = {};
   SPARK_COLUMNS.forEach(key => {
@@ -129,8 +129,8 @@ document.addEventListener("DOMContentLoaded", () => {
     return spark;
   };
 
-  /* Wrap level cells in a span so the level filter can rewrite the number
-     without destroying the sparkline beside it. */
+  /* wrap level cells in a span so the level filter can rewrite the number without
+     wiping the sparkline next to it */
   rowCache.forEach(item => {
     item.textEls = [];
     item.cellEls.forEach((cell, c) => {
@@ -152,8 +152,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   table.classList.add("tier-all");
 
-  /* Column visibility. Cells are hidden with a class rather than removed so
-     any index-based lookup (e.g. the comparison panel) stays stable. */
+  /* column visibility. cells are hidden with a class instead of removed so any
+     index lookup (the comparison panel) stays stable */
   const STORAGE_KEY = "sonicriders:sheetColumns";
   const allColumns = headers.filter(th => th.dataset.col).map(th => th.dataset.col);
   const lockedColumns = new Set(["name"]);
@@ -165,7 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (visibleColumns.size === allColumns.length) localStorage.removeItem(STORAGE_KEY);
       else localStorage.setItem(STORAGE_KEY, JSON.stringify([...visibleColumns]));
     } catch (error) {
-      /* Private browsing or a full quota: column choice just stays session-only. */
+      /* private browsing or a full quota, column choice just stays session only */
     }
   };
 
@@ -179,7 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
       lockedColumns.forEach(key => next.add(key));
       if (next.size) visibleColumns = next;
     } catch (error) {
-      /* Ignore unreadable storage and fall back to every column. */
+      /* unreadable storage, fall back to every column */
     }
   };
 
@@ -222,7 +222,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* Single point for the menu's open state so other actions can dismiss it. */
+  /* one place for the menu's open state so other actions can close it */
   const setColumnPanel = open => {
     if (!columnPanel) return;
     columnPanel.hidden = !open;
@@ -286,10 +286,10 @@ document.addEventListener("DOMContentLoaded", () => {
     return mode === "max" || mode === "signed" ? Math.max(...nums) : nums[0];
   };
 
-  /* Sorting a stat column turns the sheet into a leaderboard, so the frozen
-     name column shows where each gear placed. Ties share a rank and rows the
-     sort cannot place (no reading for that column) stay unranked. Ranks cover
-     the whole sheet, so searching never renumbers them. */
+  /* sorting a stat column turns the sheet into a leaderboard so the frozen name
+     column shows where each gear placed. ties share a rank and rows with no
+     reading stay unranked. ranks cover the whole sheet so searching never
+     renumbers them */
   const nameColIndex = colSlugToIndex.name;
 
   const clearRankBadges = () => {
@@ -305,8 +305,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const sortMode = th.dataset.sortMode || "first";
     const label = th.firstChild ? th.firstChild.textContent.trim() : th.dataset.col;
 
-    /* Ranks read by value, not by row order: the best reading is always #1, so
-       flipping the sort direction reverses the list without renumbering it. */
+    /* ranks go by value and not row order, the best reading is always #1 so flipping
+       the sort reverses the list without renumbering it */
     const ranked = rowCache
       .map(item => {
         const value = item.cells[currentSortCol];
@@ -412,7 +412,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  /* The comparison panel drives the same tier state so both stay in sync. */
+  /* the comparison panel drives the same tier state so both stay in sync */
   document.addEventListener("sheet:setlevel", event => {
     const level = event.detail?.level ?? "all";
     applyLevelFilter(level);

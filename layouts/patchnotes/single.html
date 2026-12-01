@@ -1,0 +1,92 @@
+{{ define "main" }}
+{{ $section := .CurrentSection }}
+{{ $versions := sort $section.Pages "Weight" "desc" }}
+<link rel="stylesheet" href="{{ "css/patchnotes.css" | relURL }}?v={{ (os.Stat "static/css/patchnotes.css").ModTime.Unix }}">
+<article class="post patch-version">
+  <p class="patch-back"><a href="{{ $section.RelPermalink }}">&larr; All patch notes</a></p>
+
+  <h1 class="post-title">{{ .Title }}</h1>
+
+  {{ with .Description }}<p class="patch-summary">{{ . }}</p>{{ end }}
+
+  {{/* switcher between releases. with only one version the picker would just
+       link to the page you're on so it only shows up when there's a choice */}}
+  {{ if gt (len $versions) 1 }}
+    <nav class="patch-picker" aria-label="Patch note versions">
+      <span class="patch-picker__label">Versions</span>
+      {{ range $versions }}
+        {{ if eq .RelPermalink $.RelPermalink }}
+          <span class="patch-chip is-current" aria-current="page">v{{ .Params.version | default .Title }}</span>
+        {{ else }}
+          <a class="patch-chip" href="{{ .RelPermalink }}">v{{ .Params.version | default .Title }}</a>
+        {{ end }}
+      {{ end }}
+    </nav>
+  {{ end }}
+
+  <div class="patch-layout">
+    {{/* contents rail. two levels only, the top level sections and the headings
+         straight inside them. anything deeper is a third level heading in the
+         source ("### ...") and stays out, repeating those made it a third column
+         of headings that was harder to scan than the list. a document with no
+         headings gets no rail and the content takes the full width */}}
+    {{ with .Fragments.Headings }}
+      <nav class="patch-toc" aria-label="Contents" data-patch-toc>
+        <p class="patch-toc__title">Contents</p>
+        <ul class="patch-toc__items">
+          {{ range . }}
+            <li class="patch-toc__group">
+              <a class="patch-toc__section" href="#{{ .ID }}">{{ .Title | safeHTML }}</a>
+              {{/* direct headings only, their own sub headings are the
+                   document's third level and the rail leaves those out */}}
+              {{ with .Headings }}
+                <ul class="patch-toc__sublist">
+                  {{ range . }}
+                    <li><a class="patch-toc__sublink" href="#{{ .ID }}">{{ .Title | safeHTML }}</a></li>
+                  {{ end }}
+                </ul>
+              {{ end }}
+            </li>
+          {{ end }}
+        </ul>
+      </nav>
+    {{ end }}
+
+    <div class="patch-main">
+      <div class="post-content">
+        {{- with .Content -}}
+          <div>
+            {{/* the notes are written as their own document with one "#" per top level
+                 section. left alone those headings sit at the same level as the
+                 page title, so the whole document moves down a level and the page
+                 keeps one h1. highest first so nothing gets shifted twice */}}
+            {{ $body := . }}
+            {{ range $from := (slice 5 4 3 2 1) }}
+              {{ $body = replaceRE (printf "(<h)%d([^>]*>)" $from) (printf "${1}%d${2}" (add $from 1)) $body }}
+              {{ $body = replaceRE (printf "(</h)%d>" $from) (printf "${1}%d>" (add $from 1)) $body }}
+            {{ end }}
+            {{ $body | replaceRE `(<h[1-9] id="([^"]+)".+)(</h[1-9]+>)` `${1}<a href="#${2}" class="hanchor" aria-label="Anchor">#</a> ${3}` | safeHTML }}
+          </div>
+        {{- end -}}
+      </div>
+
+      {{/* previous and next release in the same newest first order as the
+           picker, so you can read forward through the patches in one click */}}
+      {{ $pos := -1 }}
+      {{ range $i, $v := $versions }}{{ if eq $v.RelPermalink $.RelPermalink }}{{ $pos = $i }}{{ end }}{{ end }}
+      {{ $newer := false }}
+      {{ $older := false }}
+      {{ if gt $pos 0 }}{{ $newer = index $versions (sub $pos 1) }}{{ end }}
+      {{ if lt (add $pos 1) (len $versions) }}{{ $older = index $versions (add $pos 1) }}{{ end }}
+      {{ if or $newer $older }}
+        <nav class="patch-pager" aria-label="Patch versions">
+          {{ with $newer }}<a class="patch-pager__newer" href="{{ .RelPermalink }}" rel="prev"><span>Newer version</span>{{ .Title }}</a>{{ end }}
+          {{ with $older }}<a class="patch-pager__older" href="{{ .RelPermalink }}" rel="next"><span>Older version</span>{{ .Title }}</a>{{ end }}
+        </nav>
+      {{ end }}
+    </div>
+  </div>
+</article>
+
+<script src="{{ "js/patchnotes.js" | relURL }}?v={{ (os.Stat "static/js/patchnotes.js").ModTime.Unix }}" defer></script>
+{{ end }}

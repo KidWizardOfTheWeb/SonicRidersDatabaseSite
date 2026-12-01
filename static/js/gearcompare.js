@@ -1,4 +1,5 @@
-/* Independent gear comparison behavior. Reads the rendered spreadsheet rows as its data source. */
+/* gear comparison panel. reads the spreadsheet rows already on the page as its
+   data */
 document.addEventListener("DOMContentLoaded", () => {
   const table = document.getElementById("gearSheetTable");
   const panel = document.getElementById("comparePanel");
@@ -14,8 +15,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const body = document.getElementById("compareBody");
   const tierButtons = Array.from(panel.querySelectorAll(".compare-tier-btn"));
 
-  /* Column positions come from the header markup, so adding, reordering, or
-     hiding sheet columns cannot silently shift these readings. */
+  /* column positions come from the header markup so adding, reordering or hiding
+     sheet columns can't silently shift these readings */
   const colIndex = {};
   table.querySelectorAll("thead th").forEach((th, idx) => {
     if (th.dataset.col) colIndex[th.dataset.col] = idx;
@@ -68,21 +69,21 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!text || text === "-") return "-";
     return /%$/.test(text) ? text : `${text}%`;
   };
-  /* The readings a ladder keeps on screen at the selected level. Level 3 is the
-     last rung, so a level 4 gear shows its third and fourth readings together
-     rather than hiding the top one. */
+  /* the readings a ladder keeps on screen at the selected level. level 3 is the
+     last rung so a level 4 gear shows its third and fourth readings together
+     instead of hiding the top one */
   const tierKeep = parts => {
     if (tier === "all" || parts.length <= 1) return parts;
     if (parseInt(tier, 10) === 2 && parts.length > 3) return parts.slice(2);
     return [parts[Math.min(parseInt(tier, 10), parts.length - 1)]];
   };
 
-  /* Readings that span levels get one slot each, so the panel matches the
-     spreadsheet's ladder instead of slash-separated numbers. */
+  /* readings that span levels get one slot each so the panel matches the
+     spreadsheet's ladder and not slash separated numbers */
   const tierSlots = (value, percent = false) => {
     const parts = (value || "").split("/").map(part => part.trim()).filter(Boolean);
-    /* Only genuine tier lists ("177 / 190 / 210") get slots; readings such as
-       passive drain keep their label/value pair as plain text. */
+    /* only real tier lists ("177 / 190 / 210") get slots. readings like passive
+       drain keep their label/value pair as plain text */
     if (parts.length <= 1 || !parts.every(part => /\d/.test(part))) return null;
     const shown = tierKeep(parts);
     if (shown.length <= 1) return null;
@@ -93,7 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return `<span class="tier-list">${slots.join("")}</span>`;
   };
 
-  /* Reduce "177 / 190 / 210" to the tier the sheet is currently showing. */
+  /* cuts "177 / 190 / 210" down to the tier the sheet is showing */
   const tierValue = value => {
     if (tier === "all") return value;
     const parts = (value || "").split("/").map(part => part.trim()).filter(Boolean);
@@ -104,7 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (tier === "all" || tiers.length <= 1) return tiers;
     return tierKeep(tiers);
   };
-  /* Readings carry their unit ("45 air", "7 rings"); the delta should too. */
+  /* readings carry their unit ("45 air", "7 rings") and the delta should too */
   const unitOf = value => {
     const text = String(value || "");
     if (!/\d/.test(text)) return "";
@@ -127,8 +128,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const min = aa[0] - bb[0], max = aa[aa.length - 1] - bb[bb.length - 1];
         const color = d => neutral || d === 0 ? "diff-neu" : ((lower ? d < 0 : d > 0) ? "diff-pos" : "diff-neg");
         const span = d => `<span class="${color(d)}">${formatDelta(d, percent)}</span>`;
-        /* The bar is scaled by the largest change in the row, which the panel
-           then compares against the largest change in the whole table. */
+        /* the bar is scaled by the biggest change in the row, which the panel then
+           compares against the biggest change in the table */
         const magnitude = Math.max(Math.abs(min), Math.abs(max));
         if (magnitude >= peak) {
           peak = magnitude;
@@ -142,21 +143,21 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       parts.push(length > 1 ? `<span class="tier-val">${slot}</span>` : slot);
     }
-    /* Only an unambiguous single reading dims a side: laddered or ranged
-       readings can swing both ways between levels. */
+    /* only an unambiguous single reading dims a side, laddered or ranged readings
+       can swing both ways between levels */
     let winner = null;
     if (!neutral && tiersA.length === 1 && tiersB.length === 1 && tiersA[0] && tiersB[0]
         && tiersA[0].length === 1 && tiersB[0].length === 1) {
       const delta = tiersA[0][0] - tiersB[0][0];
       if (delta !== 0) winner = (lower ? delta < 0 : delta > 0) ? "a" : "b";
     }
-    /* Slots stay adjacent so the shared .tier-val + .tier-val rule draws the
-       divider here exactly as it does in the value columns. */
+    /* slots stay adjacent so the shared .tier-val + .tier-val rule draws the
+       divider here the same as in the value columns */
     const html = length === 1 ? parts[0] : `<span class="tier-list">${parts.join("")}</span>`;
     return { html, peak, good, winner };
   };
-  /* One scale for the whole column: the largest gap fills half the track, so a
-     "+2" and a "+45" read as different sizes. */
+  /* one scale for the whole column, the biggest gap fills half the track so a
+     "+2" and a "+45" look different */
   const barHtml = (peak, scale, good) => {
     const width = Math.max(4, Math.round((peak / scale) * 50));
     return `<span class="diff-bar" aria-hidden="true"><span class="diff-bar-fill ${good ? "bar-pos" : "bar-neg"}" style="width:${width}%"></span></span>`;
@@ -167,9 +168,9 @@ document.addEventListener("DOMContentLoaded", () => {
     { label: "Acceleration", key: "acceleration", type: "num", signed: true },
     { label: "Boost Speed", key: "boost_speed", type: "num" },
     { label: "Boost Cost", key: "boost_cost", type: "num", lower: true, cost: true },
-    /* Fuel cap is a capacity, not a spend: more is better, and an air tank
-       cannot be subtracted from a ring tank, so it keeps the cost row's
-       unit and cross-fuel guard without its "lower is better" reading. */
+    /* fuel cap is a capacity and not a spend, more is better, and an air tank can't
+       be subtracted from a ring tank so it keeps the cost row's unit and
+       cross-fuel guard without the "lower is better" part */
     { label: "Fuel Cap", key: "fuel_cap", type: "num", cost: true },
     { label: "Passive Drain", key: "passive_drain", type: "num", lower: true, cost: true },
     { label: "Trick Air Gain", key: "trick_modifier", type: "num", signed: true, percent: true },
@@ -208,8 +209,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const sliced = tierValue(raw);
     return config.percent ? formatPercentValue(sliced) : sliced;
   };
-  /* Fuel type and archetype live in the gear headers as chips, so the table
-     starts at the first reading instead of repeating each gear's identity. */
+  /* fuel type and archetype are chips in the gear headers so the table starts at
+     the first reading and doesn't repeat each gear's identity */
   const makeHeader = (gear, fallback) => {
     if (!gear) return `<div class="compare-gear-header"><span class="compare-gear-title">${fallback}</span></div>`;
     const chips = [];
@@ -229,12 +230,12 @@ document.addEventListener("DOMContentLoaded", () => {
     selectA.value = gearA; selectB.value = gearB;
     headerA.innerHTML = makeHeader(a, "Gear A");
     headerB.innerHTML = makeHeader(b, "Gear B");
-    /* Nothing to swap while both sides are still empty. */
+    /* nothing to swap while both sides are empty */
     if (vsSwap) vsSwap.hidden = !a && !b;
     const fuelIndex = colIndex.fuel_type;
     const mismatch = Boolean(a && b && fuelIndex !== undefined && a.values[fuelIndex].toLowerCase() !== b.values[fuelIndex].toLowerCase());
-    /* Cost deltas keep the reading's unit, as long as both sides spend the
-       same one: air costs cannot be meaningfully subtracted from ring costs. */
+    /* cost deltas keep the reading's unit as long as both sides spend the same
+       one, air costs can't be subtracted from ring costs */
     const unitFor = config => {
       if (!config.cost) return "";
       const unitA = unitOf(cellRaw(a, config)), unitB = unitOf(cellRaw(b, config));
@@ -287,8 +288,8 @@ document.addEventListener("DOMContentLoaded", () => {
   vsSwap?.addEventListener("click", () => { [gearA, gearB] = [gearB, gearA]; render(); });
   document.addEventListener("gearcompare:reset", () => { gearA = ""; gearB = ""; close(); render(); });
 
-  /* Tier buttons mirror the spreadsheet's level filter rather than keeping a
-     second, conflicting state. */
+  /* tier buttons drive the spreadsheet's level filter instead of keeping a second
+     state that can disagree with it */
   tierButtons.forEach(btn => btn.addEventListener("click", () => {
     tier = btn.dataset.level;
     syncTierButtons();
