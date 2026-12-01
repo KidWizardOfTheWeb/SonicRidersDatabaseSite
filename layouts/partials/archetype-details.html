@@ -5,7 +5,7 @@
 {{ if $wanted }}
   {{ $key := urlize (lower (string $wanted)) }}
   {{ $entry := false }}
-  {{ range hugo.Data.archetypes.archetypes }}
+  {{ range site.Data.archetypes.archetypes }}
     {{ $names := slice (urlize (lower .name)) }}
     {{ range (default (slice) .aka) }}{{ $names = $names | append (urlize (lower .)) }}{{ end }}
     {{ if in $names $key }}{{ $entry = . }}{{ end }}

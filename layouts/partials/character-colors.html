@@ -12,7 +12,7 @@
        "Super <span>Sonic</span>" */ -}}
 {{- $html := string . -}}
 {{- $rows := slice -}}
-{{- range hugo.Data.character_colors.character -}}
+{{- range site.Data.character_colors.character -}}
   {{- $color := .color -}}
   {{- $names := cond (reflect.IsSlice .name) .name (slice .name) -}}
   {{- range $names -}}
