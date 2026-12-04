@@ -27,7 +27,7 @@ drift_cap = ["260", "270", "280"]
 drift_dash = ["+50", "+80", "+100"]
 weight = "0.3"
 flags = [
-  "Starts with 50 rings",
+  "Starts with 30 rings",
   "Cannot use [pits](/glossary/air-pit/)",
   "[Sticky Fingers](/glossary/stickyfingers/)",
 ]
