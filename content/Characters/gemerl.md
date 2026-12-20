@@ -16,6 +16,6 @@ Info                      |Specific details
 Shortcut type (Type Skill)|No Type
 Weight                    |1.15, Midweight
 Attack Type               |Basic at level 1, AoE Spinout at level 2, Shock at level 3 (90 stun frames)
-Attack Range              |3 range (4 attack range at level 3)
+Attack Range              |3 range
 Usage restrictions        |None
 Gear restrictions         |Cannot use type granting gears
